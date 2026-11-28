@@ -26,11 +26,13 @@
   };
 
   /* ---------- data ---------- */
+  /* explizite Spaltenliste ohne storage_path (gesperrt, tools/34-hide-storage-path.sql); neue Spalten hier ergaenzen UND per GRANT freigeben */
+  const PRODUCT_COLS = "id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview";
   const cache = new Map(); let allP = null;
   const loadAll = () => allP || (allP = (async () => {
     const d = getDb(); if (!d) return [];
     try {
-      const { data, error } = await d.from("shop_products").select("*").eq("published", true);
+      const { data, error } = await d.from("shop_products").select(PRODUCT_COLS).eq("published", true);
       if (error || !Array.isArray(data)) return [];
       data.forEach(p => cache.set(String(p.id), p)); return data;
     } catch (_) { return []; }

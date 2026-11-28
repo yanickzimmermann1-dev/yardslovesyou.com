@@ -223,11 +223,12 @@
     }catch(_){return [];}
   }
 
+  const PRODUCT_COLS="id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview";
   let barBound=false;
   async function load() {
     $("products").setAttribute("aria-busy","true"); $("products").className="product-grid"; $("products").innerHTML=skCard.repeat(2);
-    // select("*"): neue Spalten (badge, compare_at_cents, category …) werden automatisch mitgeladen
-    const {data,error}=await db.from("shop_products").select("*").eq("published",true).order("created_at",{ascending:false});
+    // explizite Spaltenliste ohne storage_path (gesperrt, tools/34-hide-storage-path.sql); neue Spalten hier ergaenzen UND per GRANT freigeben
+    const {data,error}=await db.from("shop_products").select(PRODUCT_COLS).eq("published",true).order("created_at",{ascending:false});
     if(error){$("products").removeAttribute("aria-busy");$("products").className="product-grid";S($("products"),{icon:"alert",title:"Products could not be loaded",text:"Something went wrong on our side or your connection dropped. Please try again.",error:true,actions:[{label:"Retry",onClick:()=>load()},{label:"Back to home",href:"index.html"}]});return;}
     products=data;
     if(document.readyState==="loading") await new Promise(r=>document.addEventListener("DOMContentLoaded",r)); // defer-Skripte (product3d.js) sind danach bereit

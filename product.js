@@ -84,9 +84,10 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
   const CUBE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg>';
 
   if(!root.querySelector("[data-static]")) root.innerHTML='<section class="product-detail sk-pd" aria-hidden="true"><div class="pd-media"><div class="pd-main sk"></div></div><div class="pd-info"><div class="sk sk-line w40"></div><div class="sk sk-h1"></div><div class="sk sk-line"></div><div class="sk sk-line w80"></div><div class="sk sk-line w60"></div><div class="sk sk-btn" style="margin-top:18px"></div></div></section>';
+  const PRODUCT_COLS="id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview,file_kind";
   async function load(){
-    // select("*"): neue Spalten (badge, specs, preview_tracks …) werden automatisch mitgeladen
-    const {data:p,error}=await db.from("shop_products").select("*").eq("id",id).eq("published",true).maybeSingle();
+    // explizite Spaltenliste ohne storage_path (gesperrt, tools/34-hide-storage-path.sql); neue Spalten hier ergaenzen UND per GRANT freigeben
+    const {data:p,error}=await db.from("shop_products").select(PRODUCT_COLS).eq("id",id).eq("published",true).maybeSingle();
     if(error) return fail("Product could not be loaded.");
     if(!p) return fail("Product not found.");
 
@@ -143,7 +144,7 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
             <button class="button" id="buy-btn" type="button">Buy now</button>
             ${cartBtn("outline","add-cart-btn",p,images)}
           </div>
-          <p class="fineprint">Instant ${/\.pdf$/i.test(String(p.storage_path||""))?"PDF":"ZIP"} download after payment.</p>
+          <p class="fineprint">Instant ${String(p.file_kind||"").toLowerCase()==="pdf"?"PDF":"ZIP"} download after payment.</p>
           ${trustLine(p)}
           ${MIX_LINE}
           ${p.royalty_free?`<p class="license-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m5 12.5 4.5 4.5L19 7"/></svg> 100% royalty-free – use in your beats, releases &amp; placements. <a href="license.html">License</a></p>`:""}

@@ -9,7 +9,9 @@
   if (!m.admin) { $("oa-guard").textContent = "No access. This page is for admins only."; return; }
   $("oa-guard").classList.add("hidden"); $("pa-body").classList.remove("hidden");
 
-  const READONLY = ["id", "created_at", "updated_at"];
+  const READONLY = ["id", "created_at", "updated_at", "file_kind"]; /* file_kind ist eine generierte Spalte (nie schreiben) */
+  /* storage_path ist fuer die API gesperrt (tools/34-hide-storage-path.sql): Liste ohne storage_path, der Pfad kommt per RPC */
+  const COLS = "id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview,file_kind";
   const MAIN = ["title", "price_cents", "currency", "published", "badge", "description", "long_description", "image_url"];
   const LONG = ["description", "long_description"];
   const LINES = ["gallery", "features"];
@@ -40,9 +42,12 @@
 
   async function load(keepId) {
     status("Loading …");
-    const { data, error } = await db.from("shop_products").select("*").order("created_at", { ascending: false });
+    const { data, error } = await db.from("shop_products").select(COLS).order("created_at", { ascending: false });
     if (error) { status("Could not load products: " + error.message, true); return; }
     rows = data || [];
+    const pr = await db.rpc("admin_product_paths");
+    if (pr.error) status("Could not load file paths: " + pr.error.message, true);
+    else { const pm = new Map((pr.data || []).map(x => [String(x.id), x.storage_path])); rows.forEach(r => { r.storage_path = pm.get(String(r.id)) ?? null; }); }
     status(rows.length + " product" + (rows.length === 1 ? "" : "s"));
     renderList();
     const keep = keepId && rows.find(r => String(r.id) === String(keepId));
@@ -133,14 +138,15 @@
     if (errs.length) { msg.classList.add("danger"); msg.textContent = errs[0]; return; }
     if (!Object.keys(out).length) { msg.textContent = "Nothing changed."; return; }
     const btn = $("pa-save"); btn.disabled = true; msg.textContent = "Saving …";
-    const { data, error } = await db.from("shop_products").update(out).eq("id", cur.id).select("*");
+    const { data, error } = await db.from("shop_products").update(out).eq("id", cur.id).select(COLS);
     btn.disabled = false;
     if (error) { msg.classList.add("danger"); msg.textContent = "Save failed: " + error.message; return; }
     if (!data || !data.length) { msg.classList.add("danger"); msg.textContent = "Not saved: no permission. Run 21-product-admin.sql in Supabase first."; return; }
+    const saved = { ...data[0], storage_path: "storage_path" in out ? out.storage_path : cur.storage_path }; /* storage_path kommt nie aus der Antwort */
     const i = rows.findIndex(r => String(r.id) === String(cur.id));
-    if (i > -1) rows[i] = data[0];
-    cur = data[0]; dirty = false;
-    openEdit(data[0], true);
+    if (i > -1) rows[i] = saved;
+    cur = saved; dirty = false;
+    openEdit(saved, true);
     $("pa-msg").textContent = "Saved: " + Object.keys(out).map(label).join(", ") + ".";
   }
 
@@ -152,10 +158,11 @@
     copy.title = String(copy.title || "Product") + " (copy)";
     if ("published" in copy) copy.published = false;
     msg.classList.remove("danger"); msg.textContent = "Creating copy …";
-    const { data, error } = await db.from("shop_products").insert(copy).select("*");
+    const { data, error } = await db.from("shop_products").insert(copy).select(COLS);
     if (error || !data || !data.length) { msg.classList.add("danger"); msg.textContent = "Could not create copy: " + (error ? error.message : "no permission. Run 21-product-admin.sql in Supabase first."); return; }
-    rows.unshift(data[0]); dirty = false;
-    openEdit(data[0], true);
+    const made = { ...data[0], storage_path: copy.storage_path ?? null };
+    rows.unshift(made); dirty = false;
+    openEdit(made, true);
     $("pa-msg").textContent = "Copy created as hidden draft.";
   }
 
@@ -163,11 +170,12 @@
     const r = rows.find(x => String(x.id) === String(id)); if (!r) return;
     const next = !r.published;
     if (next && !confirm("Publish \"" + (r.title || "product") + "\" now? It becomes visible in the shop.")) return;
-    const { data, error } = await db.from("shop_products").update({ published: next }).eq("id", r.id).select("*");
+    const { data, error } = await db.from("shop_products").update({ published: next }).eq("id", r.id).select(COLS);
     if (error) { status("Failed: " + error.message, true); return; }
     if (!data || !data.length) { status("Not saved: no permission. Run 21-product-admin.sql in Supabase first.", true); return; }
-    const i = rows.findIndex(x => String(x.id) === String(id)); rows[i] = data[0];
-    if (cur && String(cur.id) === String(id)) openEdit(data[0], true); else renderList();
+    const i = rows.findIndex(x => String(x.id) === String(id));
+    const upd = { ...data[0], storage_path: r.storage_path }; rows[i] = upd;
+    if (cur && String(cur.id) === String(id)) { cur = upd; openEdit(upd, true); } else renderList();
     status((next ? "Published: " : "Hidden: ") + (data[0].title || ""));
   }
 
