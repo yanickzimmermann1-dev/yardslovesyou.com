@@ -223,7 +223,7 @@
     }catch(_){return [];}
   }
 
-  const PRODUCT_COLS="id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview";
+  const PRODUCT_COLS="id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview,file_kind";
   let barBound=false;
   async function load() {
     $("products").setAttribute("aria-busy","true"); $("products").className="product-grid"; $("products").innerHTML=skCard.repeat(2);
@@ -233,6 +233,9 @@
     products=data;
     if(document.readyState==="loading") await new Promise(r=>document.addEventListener("DOMContentLoaded",r)); // defer-Skripte (product3d.js) sind danach bereit
     cats=products.length?await loadCategories():[];
+    // Crate-Digging (crate.js): bereits geladene Produkte weitergeben statt zweiter Abfrage
+    window.YLYShop={products:products.slice(),cats:cats.slice(),img,link,money};
+    try{ window.dispatchEvent(new CustomEvent("yly:shop-products")); }catch(_){}
     const bar=$("cat-bar");
     if(bar&&!barBound){ barBound=true; bar.addEventListener("click",e=>{
       const a=e.target.closest&&e.target.closest("[data-cat]");

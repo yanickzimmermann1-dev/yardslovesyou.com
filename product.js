@@ -272,6 +272,9 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
   // Ein Audio-Element für alle Hörproben: es spielt immer nur eine gleichzeitig
   function setupPlayers(tracks){
     const audio=new Audio(); audio.preload="none";
+    // Nur eine Audioquelle auf der Seite (Sequencer in soundpads.js usw.): Event yly:audio
+    audio.addEventListener("play",()=>{ try{ window.dispatchEvent(new CustomEvent("yly:audio",{detail:{who:"preview"}})); }catch(_){} });
+    window.addEventListener("yly:audio",e=>{ if(e.detail&&e.detail.who!=="preview"&&!audio.paused) audio.pause(); });
     const rows=[...root.querySelectorAll(".pd-track")];
     let current=-1;
 
