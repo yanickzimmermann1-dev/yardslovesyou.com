@@ -1,5 +1,4 @@
 /* hero-audio.js – Hero der Startseite: Zufalls-Track ("Play a beat"), Oszilloskop-Linie, Headline pumpt auf den Kick,
-   plus der 808-Hit fuer den greifbaren Diamanten (home-scroll.js ruft window.YLYHeroAudio.hit(v) auf).
    Tracks kommen aus window.YLYPortfolio.tracks (portfolio.js). Es spielt immer nur eine Quelle: Event 'yly:audio'.
    CORS: audio.yardslovesyou.com erlaubt nur die Produktiv-Domains. Schlaegt das Laden mit crossOrigin fehl (z. B. localhost),
    laeuft derselbe Track ohne Web-Audio-Routing weiter und Linie/Headline folgen dem BPM-Raster (kein Stummschalten).
@@ -15,7 +14,7 @@
     var noop = function () {};
 
     /* ---------- gemeinsamer AudioContext (nur nach Nutzergeste) ---------- */
-    var ctx = null, analyser = null, out808 = null, noiseBuf = null, lastHit = -1;
+    var ctx = null, analyser = null;
     var playing = false;
     function ensureCtx() {
       if (!AC) return null;
@@ -24,50 +23,12 @@
         analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.3;
         analyser.minDecibels = -75; analyser.maxDecibels = 0;   // sonst saettigt der Bass-Bereich bei lauten Tracks
         analyser.connect(ctx.destination);
-        // 808: Gain -> weicher Begrenzer (tanh) -> Ausgang
-        var sh = ctx.createWaveShaper(), curve = new Float32Array(1024), i, k = 2.2, n = Math.tanh(k);
-        for (i = 0; i < 1024; i++) curve[i] = Math.tanh(k * (i / 511.5 - 1)) / n;
-        sh.curve = curve; sh.oversample = '2x';
-        var master = ctx.createGain(); master.gain.value = 0.75;
-        out808 = ctx.createGain(); out808.gain.value = 1;
-        out808.connect(sh); sh.connect(master); master.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') { try { ctx.resume().catch(noop); } catch (e) {} }
       return ctx;
     }
 
-    /* ---------- 808-Hit: Sinus mit schnellem Pitch-Drop auf F1 (43.65 Hz) + kurzer Klick ---------- */
-    function hit(vel) {
-      if (reduce) return;
-      var c = ensureCtx();
-      if (!c || c.state !== 'running') return;
-      var now = c.currentTime;
-      if (lastHit >= 0 && now - lastHit < 0.12) return;
-      lastHit = now;
-      var v = clamp(+vel || 0, 0, 1);
-      var level = (0.25 + 0.75 * Math.pow(v, 1.2)) * (playing ? 0.355 : 1);   // laeuft ein Track: -9 dB
-      var osc = c.createOscillator(), g = c.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(135, now);
-      osc.frequency.exponentialRampToValueAtTime(43.65, now + 0.11);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.9 * level, now + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
-      osc.connect(g); g.connect(out808);
-      osc.start(now); osc.stop(now + 0.66);
-      // Klick: 12 ms Rauschen, hochpassgefiltert
-      if (!noiseBuf) {
-        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.012), c.sampleRate);
-        var d = noiseBuf.getChannelData(0);
-        for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-      }
-      var ns = c.createBufferSource(), hp = c.createBiquadFilter(), cg = c.createGain();
-      ns.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = 1800;
-      cg.gain.value = 0.3 * level;
-      ns.connect(hp); hp.connect(cg); cg.connect(out808); ns.start(now);
-    }
-
-    win.YLYHeroAudio = { hit: hit, unlock: ensureCtx, isPlaying: function () { return playing; }, stop: function () { if (playing) stop(); } };
+    win.YLYHeroAudio = { unlock: ensureCtx, isPlaying: function () { return playing; }, stop: function () { if (playing) stop(); } };
 
     /* ---------- Hero-Elemente ---------- */
     var hero = doc.getElementById('hero');

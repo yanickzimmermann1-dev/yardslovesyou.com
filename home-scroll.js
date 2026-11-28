@@ -27,7 +27,7 @@
        ausgeschnittene Sprites (hero-chain.png, hero-gem.png) auf einem Hintergrund ohne Diamant (bg-clean-*.jpg).
        Sprite-Koordinaten = Pixel des 1920x1080-Hintergrunds, verschoben um (1237,0). */
     var hero = $('.hero'), dia = null, pend = null, chainEl = null, gemEl = null, gemBright = null, glowEl = null, spkHost = null;
-    var grabEl = null, dragging = false, grabbed = false, dragT = 0, dragOm = 0, lastDragT = 0, pivX = 0, pivY = 0, gemCX = 0, gemCY = 0, atClamp = false;
+    var grabEl = null, dragging = false, dragT = 0, dragOm = 0, lastDragT = 0, pivX = 0, pivY = 0, gemCX = 0, gemCY = 0;
     var theta = 0, omega = 0, gemVisible = false, lastMoveT = 0, heroKey = '', heroHidden = false;
     var PX = 453, GX = 158, GY = 595, GBOX_Y = 448, GLX = 158, GLY = 147;   // Drehpunkt Kette, Mitte des Diamanten
     var SPK_COLS = ['#cae6de', '#92bfb5', '#67988e', '#ffffff', '#ffffff', '#ecf7f4'];
@@ -47,7 +47,6 @@
     /* Effekt: Diamant greifen. Eigener unsichtbarer Kreis ueber dem Inhalt, folgt dem Diamanten (er selbst liegt hinter dem Inhalt).
        Pendelwinkel kommt aus der Zeigerposition relativ zum Aufhaenger; beim Loslassen bleibt die Winkelgeschwindigkeit erhalten. */
     var GEM_ANG = Math.atan2(PX - GX, GY) * 180 / Math.PI;   // Ruhewinkel des Diamanten zur Senkrechten (CSS-Drehsinn), ~26.4 deg
-    function hit808(v) { try { window.YLYHeroAudio && window.YLYHeroAudio.hit(v); } catch (e) {} }
     function pointerTheta(e) {
       var dx = e.clientX - pivX, dy = e.clientY - pivY;
       if (dy < 8) dy = 8;
@@ -60,8 +59,7 @@
         if (reduce || (e.pointerType === 'mouse' && e.button !== 0)) return;
         e.preventDefault();
         try { grabEl.setPointerCapture(e.pointerId); } catch (x) {}
-        try { window.YLYHeroAudio && window.YLYHeroAudio.unlock(); } catch (x) {}   // AudioContext in der Geste freigeben
-        dragging = true; grabbed = true; omega = 0; dragOm = 0; lastDragT = performance.now(); atClamp = false;
+        dragging = true; omega = 0; dragOm = 0; lastDragT = performance.now();
         dragT = theta; grabEl.classList.add('is-grabbing');
         dragMove(e); schedule();
       });
@@ -78,9 +76,6 @@
       var raw = pointerTheta(e), nt = clamp(raw, -26, 26), now = performance.now(), dtm = (now - lastDragT) / 1000;
       if (dtm > 0.004) { dragOm = dragOm * 0.5 + ((nt - theta) / dtm) * 0.5; lastDragT = now; }
       theta = nt;
-      var over = Math.abs(raw) >= 26;
-      if (over && !atClamp) hit808(clamp(Math.abs(dragOm) / 300, 0.35, 1));   // Anschlag erreicht
-      atClamp = over;
       schedule();
     }
     /* Position des Greifkreises (Bildschirm) aus Skalierung, Aufhaenger und Winkel, ohne Layout-Lesen */
@@ -111,13 +106,8 @@
       var k = 1 - 0.6 * us;
       var th0 = reduce ? 0 : 4 * Math.sin(y / 120) * k;
       if (!reduce && !dragging) {
-        var pOm = omega, pTh = theta;
         omega += (-40 * (theta - th0) - 2.4 * omega) * dt - dy * 1.0 * (0.3 + 0.7 * k);
         theta = clamp(theta + omega * dt, -26, 26);
-        if (grabbed) {   // 808 nur, nachdem der Diamant einmal gegriffen wurde: Umkehrpunkt mit genug Ausschlag oder Anschlag
-          if (pOm * omega < 0 && Math.abs(theta - th0) > 5) hit808(clamp(Math.abs(theta - th0) / 26, 0.25, 1));
-          else if (Math.abs(theta) >= 25.99 && Math.abs(pTh) < 25.99 && Math.abs(omega) > 30) hit808(clamp(Math.abs(omega) / 300, 0.35, 1));
-        }
       }
       var sc = G.s * (1 - 0.18 * us), gx = G.bx, gy = G.by + 60 * us;
       var ry = reduce ? 0 : 24 * Math.sin(y / 230) * k;
