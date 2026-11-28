@@ -100,8 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const body = productId ? { session_id: sessionId, product_id: productId } : { session_id: sessionId };
         const r = await db.functions.invoke("download-zip", { body });
         btn.disabled = false;
+        let serverMsg = "";
+        if (r.error && r.error.context && typeof r.error.context.json === "function") {
+          try { const j = await r.error.context.json(); serverMsg = (j && j.error) || ""; } catch (e) {}
+        }
         if (r.error || !r.data?.url) {
-          status.textContent = "Download not available: " + (r.data?.error || r.error?.message || "Please try again.") + " You can press Download to retry, or check your email for the link.";
+          status.textContent = "Download not available: " + (r.data?.error || serverMsg || r.error?.message || "Please try again.") + " You can press Download to retry, or check your email for the link.";
           return;
         }
         if (!/^https:\/\//i.test(String(r.data.url))) { status.textContent = "Download not available."; return; }
