@@ -232,9 +232,45 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!inquiryForm) return;
     const d = inquiryForm.closest("details");
     if (!d) return;
-    const sync = () => { if (location.hash === "#custom-beat") { d.open = true; const sec = document.getElementById("custom-beat"); if (sec) sec.scrollIntoView(); } };
-    sync();
-    window.addEventListener("hashchange", sync);
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const align = (smooth) => {
+      const sec = document.getElementById("custom-beat");
+      if (!sec) return;
+      const bar = document.querySelector(".topbar");
+      // the sticky step bar (.up-stepper) also covers the section when they share a container
+      const step = document.querySelector(".up-stepper");
+      const stepH = step && step.parentElement && step.parentElement.contains(sec) ? step.getBoundingClientRect().height : 0;
+      const off = (bar ? bar.getBoundingClientRect().height : 0) + stepH + 16;
+      const top = Math.max(0, Math.round(sec.getBoundingClientRect().top + window.pageYOffset - off));
+      if (Math.abs(top - window.pageYOffset) < 2) return;
+      window.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "instant" });
+    };
+    let stopHold = null;
+    // keep the section at the top while late content (prices, reviews...) shifts the layout; stop on any user input
+    const hold = () => {
+      if (stopHold) stopHold();
+      const evs = ["wheel", "touchstart", "keydown", "pointerdown"];
+      let ro = null, done = false, quiet = null;
+      const end = () => {
+        if (done) return; done = true;
+        evs.forEach(e => window.removeEventListener(e, end, true));
+        if (ro) ro.disconnect();
+        clearTimeout(quiet); clearTimeout(maxT); stopHold = null;
+      };
+      const kick = () => { if (done) return; align(false); clearTimeout(quiet); quiet = setTimeout(end, 600); };
+      evs.forEach(e => window.addEventListener(e, end, { capture: true, passive: true }));
+      const maxT = setTimeout(end, 4000);
+      stopHold = end;
+      if (window.ResizeObserver) { ro = new ResizeObserver(kick); ro.observe(document.body); }
+      else [100, 400, 900, 1600, 2500].forEach(t => setTimeout(() => { if (!done) align(false); }, t));
+      kick();
+    };
+    const open = () => { d.open = true; };
+    const initial = () => { if (location.hash !== "#custom-beat") return; open(); hold(); };
+    const onHash = () => { if (location.hash !== "#custom-beat") return; open(); if (stopHold) stopHold(); align(true); };
+    if (document.readyState === "complete") initial(); else { open_pre(); window.addEventListener("load", () => { initial(); }); }
+    function open_pre() { if (location.hash === "#custom-beat") open(); }
+    window.addEventListener("hashchange", onHash);
   })();
   if (inquiryForm) {
     inquiryForm.addEventListener("submit", async (e) => {
