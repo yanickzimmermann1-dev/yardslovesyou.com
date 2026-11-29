@@ -159,3 +159,58 @@
     });
   })();
 })();
+
+/* Latest approved customer review on the home page (hidden when there is none) */
+(function () {
+  "use strict";
+  var cfg = window.APP_CONFIG || {};
+  var sec = document.getElementById("quote");
+  if (!sec || String(cfg.SUPABASE_URL || "").indexOf("https://") !== 0 || !window.fetch) return;
+
+  var KEY = "yly_hq_v1", TTL = 10 * 60 * 1000;
+  var LABEL = { "mastering": "Mastering", "mix-master": "Mix + Master", "stem-mastering": "Stem Mastering", "mixing": "Mixing", "vocal-hook": "Vocal Hook", "vocal-mix": "Vocal Mix", "mix-feedback": "Mix Feedback" };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function month(iso) { try { return new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" }); } catch (_) { return ""; } }
+  function trim(t) {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t.length <= 240) return t;
+    var c = t.slice(0, 240), i = c.lastIndexOf(" ");
+    if (i > 120) c = c.slice(0, i);
+    return c.replace(/[\s.,;:!?-]+$/, "") + "\u2026";
+  }
+  function readCache() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (c && Array.isArray(c.rows) && Date.now() - c.t < TTL) return c;
+    } catch (_) {}
+    return null;
+  }
+  function writeCache(rows) { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), rows: rows })); } catch (_) {} }
+
+  function fetchRows() {
+    var h = { apikey: cfg.SUPABASE_PUBLISHABLE_KEY };
+    if (String(cfg.SUPABASE_PUBLISHABLE_KEY).split(".").length === 3) h.Authorization = "Bearer " + cfg.SUPABASE_PUBLISHABLE_KEY;
+    var url = cfg.SUPABASE_URL + "/rest/v1/service_reviews?status=eq.approved&select=service_type,rating,body,display_name,created_at&order=created_at.desc&limit=1";
+    return fetch(url, { headers: h }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (d) { return Array.isArray(d) ? d : []; });
+    });
+  }
+
+  function render(rows) {
+    var x = rows && rows[0];
+    var body = x && trim(x.body);
+    if (!body) return;
+    var m = month(x.created_at);
+    sec.innerHTML = '<figure class="hv3-q"><blockquote><p>\u201c' + esc(body) + '\u201d</p></blockquote>' +
+      '<figcaption><span class="hv3-q-name">' + esc(x.display_name || "Verified client") + '</span>' +
+      '<span class="hv3-q-meta">' + esc(LABEL[x.service_type] || "Service") + (m ? " \u00b7 " + esc(m) : "") + '</span></figcaption>' +
+      '<a class="hv3-q-more" href="/mixing#artists-say">More reviews \u2192</a></figure>';
+    sec.hidden = false;
+  }
+
+  var c = readCache();
+  if (c) { render(c.rows); return; }
+  fetchRows().then(function (rows) { writeCache(rows); render(rows); }).catch(function () {});
+})();

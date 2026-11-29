@@ -83,3 +83,12 @@ body[data-area="home"]{--area-hue:268;--area-c:#bca0e9;--area-rgb:188,160,233;--
 .hv3-cbx .status.danger{color:#f2c5cf}
 .up-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:760px){.up-opts{grid-template-columns:1fr}}
+
+/* Latest customer quote (home) */
+.hv3-q{margin:0;padding:clamp(18px,3vw,28px);background:var(--surface);border:1px solid var(--line);border-left:3px solid #d3a1ce;border-radius:10px}
+.hv3-q blockquote{margin:0}
+.hv3-q blockquote p{margin:0;font:500 clamp(18px,2.2vw,22px)/1.4 'DM Sans',sans-serif;color:var(--text)}
+.hv3-q figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px}
+.hv3-q-name{font-weight:600}
+.hv3-q-meta{color:var(--muted);font-size:14px}
+.hv3-q-more{color:#d3a1ce;font-weight:600;display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
