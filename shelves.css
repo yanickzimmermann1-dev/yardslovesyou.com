@@ -1,5 +1,5 @@
 /* shelves.css - shop categories as record-store shelves: label tab, one row per shelf, flat shelf line.
-   Loaded after shop-v2.css/crate.css, before unslop/mobile-space; selectors are specific enough to win. */
+   Loaded after shop-v2.css, before unslop/mobile-space; selectors are specific enough to win. */
 
 .cat-groups .cat-section{margin:0 0 34px}
 .cat-groups .cat-head{display:flex;align-items:flex-end;gap:6px 14px;flex-wrap:nowrap;margin:0}
@@ -16,22 +16,10 @@
 
 /* cards: lighter text block */
 .cat-groups .product .product-link p:not(.tag-line){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:6px 0 0}
-.product .cover-link{position:relative}
-.product .cover-link .cover{position:relative;z-index:1}
 
 /* price as a flat tag */
 .product .price-row .price{display:inline-block;font:600 14px/1 'Archivo',sans-serif;letter-spacing:0;color:#c1ad81;padding:6px 9px;border:1px solid var(--line-strong);border-radius:3px}
 .product .price-row .was-price{font-size:13px}
-
-/* sleeve edge: record (kits) or paper (guides), hover on desktop only */
-.sleeve-edge{position:absolute;z-index:0;pointer-events:none;display:none}
-@media (hover:hover) and (min-width:760px) and (prefers-reduced-motion:no-preference){
-  .sleeve-edge{display:block;transition:transform .2s ease}
-  .sleeve-edge.edge-disc{inset:0;border-radius:50%;background:#1b1620;border:1px solid #493b57;transform:translateX(0)}
-  .sleeve-edge.edge-paper{inset:3% 0;border-radius:3px;background:rgba(245,242,249,.2);border:1px solid #493b57;transform:translateX(0)}
-  .product:hover .edge-disc,.product:focus-within .edge-disc{transform:translateX(12%)}
-  .product:hover .edge-paper,.product:focus-within .edge-paper{transform:translateX(7%)}
-}
 
 /* desktop: one row per shelf (3 columns, 4 from 1000px), expandable in place */
 @media (min-width:760px){
@@ -79,4 +67,13 @@
   .cat-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cat-groups .cat-section[data-n="3"]{grid-column:span 3}
   .cat-groups .cat-section[data-n="3"] .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* desktop/tablet: price on its own line, actions below; no "Details" (cover + title already link) - nothing overlaps */
+@media (min-width:760px){
+  body[data-area="shop"] #products .product .price-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px}
+  body[data-area="shop"] #products .product .price-wrap{display:flex;align-items:baseline;gap:8px;min-width:0}
+  body[data-area="shop"] #products .product .row-actions{display:flex;gap:8px;width:100%;min-width:0}
+  body[data-area="shop"] #products .product .row-actions .outline{display:none}
+  body[data-area="shop"] #products .product .row-actions .button{flex:1 1 auto;min-width:0;justify-content:center}
 }

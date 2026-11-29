@@ -146,7 +146,6 @@
     wantPlay = !!autoplay; render();
     meta();
     if (autoplay) tryPlay();
-    var C = window.YLYCrate; if (C && C.go) { try { C.go(t.id); } catch (_) {} }
     save();
   }
   function tryPlay() {
@@ -193,7 +192,7 @@
   });
   window.addEventListener("pagehide", function () { leaving = true; save(); if (audio) { try { audio.pause(); } catch (_) {} } });
 
-  /* ---------- crate hook ---------- */
+  /* ---------- API ---------- */
   window.YLYRadio = {
     active: function () { return active; },
     jumpTo: function (id) {
@@ -202,21 +201,21 @@
     }
   };
 
-  /* ---------- start button in the crate header ---------- */
+  /* ---------- start button in the "All products" header ---------- */
   var startBtn = null;
   function syncBtn() { if (startBtn) startBtn.hidden = active; }
   function inject(tries) {
-    var head = document.querySelector("#crate .crate-head");
-    if (!head) return;
-    var crate = document.getElementById("crate");
-    if (crate && crate.hidden && tries < 20) { setTimeout(function () { inject(tries + 1); }, 150); return; }
-    if (startBtn) return;
+    var head = document.querySelector("#downloads"); // Kopf "All products", Knopf neben der Anzahl
+    if (!head || startBtn) return;
     var S = window.YLYShop; if (!S || !Array.isArray(S.products)) return;
     var q = buildQueue(S); if (!q.length) return;
     startBtn = document.createElement("button");
     startBtn.type = "button"; startBtn.className = "yr-start"; startBtn.textContent = "Play the shop";
     startBtn.setAttribute("aria-label", "Play the shop: " + q.length + (q.length === 1 ? " preview" : " previews") + ", one after another");
-    head.appendChild(startBtn); syncBtn();
+    var cnt = document.getElementById("shop-count");
+    var wrap = document.createElement("div"); wrap.className = "yr-head";
+    if (cnt && cnt.parentNode === head) { head.insertBefore(wrap, cnt); wrap.appendChild(startBtn); wrap.appendChild(cnt); } else { head.appendChild(wrap); wrap.appendChild(startBtn); }
+    syncBtn();
     startBtn.addEventListener("click", function () { startRadio(buildQueue(window.YLYShop), 0, 0, true); });
   }
 

@@ -40,13 +40,11 @@
     });
   };
 
-  // Sleeve-Kante nur bei Bild-Covern (nicht bei 3D-Canvas); Guides: Papier, sonst Schallplatte
-  const edge=p=>p.image_url&&!model(p)?`<span class="sleeve-edge ${p.guide||p.file_kind==="pdf"?"edge-paper":"edge-disc"}" aria-hidden="true"></span>`:"";
   // Badge weglassen, wenn er nur den Kategorienamen wiederholt (das Regal-Etikett sagt es schon)
   const dupBadge=p=>{ const b=String(p.badge||"").trim().toLowerCase(); if(!b) return false; const c=cats.find(x=>x.slug===p.category); return !!c&&(b===String(c.name||"").toLowerCase()||b===String(c.slug||"").toLowerCase()); };
   const card=p=>`
       <article class="product" data-pid="${esc(p.id)}">
-        <a class="product-link cover-link" href="${link(p.id)}" aria-label="${esc(p.title)}">${edge(p)}
+        <a class="product-link cover-link" href="${link(p.id)}" aria-label="${esc(p.title)}">
           <div class="cover"${model(p)?` data-p3d="${esc(p.id)}"`:""}>
             ${p.image_url?`<img src="${esc(img(p.image_url))}" alt="${esc(p.title)}" width="600" height="600" class="bu" loading="lazy" decoding="async">`:esc(p.cover_emoji||"")}
           </div>
@@ -244,7 +242,7 @@
     products=data;
     if(document.readyState==="loading") await new Promise(r=>document.addEventListener("DOMContentLoaded",r)); // defer-Skripte (product3d.js) sind danach bereit
     cats=products.length?await loadCategories():[];
-    // Crate-Digging (crate.js): bereits geladene Produkte weitergeben statt zweiter Abfrage
+    // Shop-Radio (radio.js): bereits geladene Produkte weitergeben statt zweiter Abfrage
     window.YLYShop={products:products.slice(),cats:cats.slice(),img,link,money};
     try{ window.dispatchEvent(new CustomEvent("yly:shop-products")); }catch(_){}
     const bar=$("cat-bar");

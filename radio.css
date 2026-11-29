@@ -24,7 +24,8 @@ body:has(.pd-sticky.visible) .yly-radio{bottom:calc(var(--tabbar-space,0px) + va
 .yr-view:hover{border-color:#493b57;background:#282030}
 .yr-line{position:absolute;left:0;right:0;top:-1px;height:2px;background:#372c41}
 .yr-fill{display:block;height:100%;width:0;background:#c1ad81}
-.yr-start{margin-top:12px;min-height:44px;padding:0 16px;background:transparent;border:1px solid #493b57;border-radius:8px;color:#f5f2f9;font:inherit;font-size:14px;letter-spacing:0;cursor:pointer}
+.yr-head{display:flex;align-items:center;gap:14px}
+.yr-start{min-height:44px;padding:0 16px;background:transparent;border:1px solid #493b57;border-radius:8px;color:#f5f2f9;font:inherit;font-size:14px;letter-spacing:0;cursor:pointer}
 .yr-start:hover{background:#282030}
 .yr-start[hidden]{display:none}
 body.radio-on{padding-bottom:calc(var(--tabbar-space,0px) + 64px)}
