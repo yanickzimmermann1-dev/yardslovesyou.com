@@ -61,8 +61,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
-  <!-- css-src: fx.css styles.css beforeafter.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css -->
-  <link rel="stylesheet" href="css/b-e224a8cbda.css" data-css="fx.css styles.css beforeafter.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css">
+  <!-- css-src: fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css -->
+  <link rel="stylesheet" href="css/b-39907ba47e.css" data-css="fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css">
   <script src="fx-gate.js?v=20261113g"></script>
   <!-- WICHTIG: UMD-Build für globales window.supabase -->
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -86,7 +86,6 @@
     <svg class="hx-wave" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M0 100H1000" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
     <div class="hx-persp">
       <div class="hx-tilt">
-        <p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>Producer · Mix engineer · Switzerland</p>
         <h1 id="hero-title" class="hx-h1">
           <span class="hl hl-a"><span class="hw">yards &mdash;</span></span>
           <span class="hl hl-b"><span class="hw">hip-hop &amp; trap from Switzerland.</span></span>
@@ -107,16 +106,13 @@
     <p class="hv3-allwork"><a class="hv-link" href="work.html">All work <span aria-hidden="true">&rarr;</span></a></p>
   </section>
 
-  <!-- Before / after player (beforeafter.js, same data as /mixing#hear); stays hidden if nothing is published -->
-  <section class="home-section ba-section" id="hear" data-beforeafter hidden></section>
-
   <!-- Four areas -->
   <section class="home-section hv3-areas" id="areas" aria-labelledby="areas-title">
     <h2 id="areas-title" class="sr-only">What you can do here</h2>
     <div class="hv3-tiles">
       <article class="hv3-tile" style="--t:#d3a1ce;--t-rgb:211,161,206;--t-ink:#271e2c">
         <h3>Mixing &amp; Mastering</h3>
-        <p>Mastering from CHF 60, mixing from CHF 180.</p>
+        <p>Mastering from CHF 60, mixing from CHF 180. <a class="hv3-sub" href="/mixing#hear">Hear before / after →</a></p>
         <a class="hv3-go" href="/mixing">Work with me</a>
       </article>
       <article class="hv3-tile" style="--t:#C1AD81;--t-rgb:193,173,129;--t-ink:#221823">
@@ -134,13 +130,11 @@
 
   <!-- Custom beat inquiry (moved here from the mixing page; home-v3.js sends it to the service-inquiry function) -->
   <section class="home-section" id="custom-beat" aria-labelledby="cb-title">
-    <div class="upload-card custom-card hv3-cb">
-      <div class="hv3-cb-text">
-        <p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>Custom production</p>
-        <h2 id="cb-title">Need a custom beat?</h2>
-        <p class="muted cb-price">from CHF 300 &middot; quote by email &middot; no payment now</p>
-        <p class="muted">Tell me what you have in mind and I'll get back to you by email with a quote. Nothing is charged now.</p>
-      </div>
+    <details class="hv3-cbx">
+      <summary>
+        <span class="hv3-cbx-t"><h2 id="cb-title">Need a custom beat?</h2><span class="muted cb-price">from CHF 300 &middot; quote by email</span></span>
+        <span class="button hv3-cbx-btn">Ask for a quote</span>
+      </summary>
       <form id="inquiry-form" class="upload-form" novalidate>
         <div class="up-opts">
           <div class="field">
@@ -174,16 +168,7 @@
         <button id="inq-btn" class="button" type="submit">Send inquiry</button>
         <p id="inq-status" class="status" role="status"></p>
       </form>
-    </div>
-  </section>
-
-  <!-- Lab: short link only (the full Chord Starter lives on chords.html) -->
-  <section class="home-section hv3-lab-slim" id="lab" aria-label="The Lab">
-    <a class="hv3-lab-link" href="chords.html">
-      <span class="eyebrow">The Lab</span>
-      <strong>Try a chord progression in your browser, free and without sign-up.</strong>
-      <span class="hv3-lab-go">Open Chord Starter <span aria-hidden="true">&rarr;</span></span>
-    </a>
+    </details>
   </section>
 
   <!-- About (short) -->
@@ -201,14 +186,6 @@
         <p class="muted"><a href="about.html">More about me &rarr;</a></p>
       </div>
       <div class="contact-list">
-        <a href="https://www.instagram.com/yardslovesyou/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle></svg>
-          Instagram
-        </a>
-        <a href="https://www.youtube.com/@yardslovesyou" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10,9 15,12 10,15" fill="currentColor"></polygon></svg>
-          YouTube
-        </a>
         <a href="mailto:hello@yardslovesyou.com">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><polyline points="2,6 12,13 22,6"></polyline></svg>
           hello@yardslovesyou.com
@@ -264,10 +241,9 @@
 <script defer src="config.js?v=20261114zl"></script>
   <script defer src="products-map.js?v=20261117a"></script>
   <script defer src="media.js?v=20261119b"></script>
-  <script defer src="beforeafter.js?v=20261126w"></script>
 <script defer src="community-core.js?v=20261126h"></script>
 <script defer src="portfolio.js?v=20261126w"></script>
-<script defer src="home-v3.js?v=20261126c"></script>
+<script defer src="home-v3.js?v=20261129a"></script>
 <script defer src="home-scroll.js?v=20261128a"></script>
 <script defer src="hero.js?v=20261125y"></script>
 <script defer src="hero-audio.js?v=20261128a"></script>

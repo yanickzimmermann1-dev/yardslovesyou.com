@@ -125,6 +125,7 @@
   /* ---------- custom beat inquiry (same edge function and checks as before on /mixing) ---------- */
   (function () {
     var form = $('inquiry-form'); if (!form) return;
+    var d = form.closest('details'); if (d && location.hash === '#custom-beat') d.open = true;
     var btn = $('inq-btn'), statusEl = $('inq-status');
     function v(id) { return $(id) ? $(id).value.trim() : ''; }
     function fail(m) { statusEl.textContent = m; statusEl.classList.add('danger'); }

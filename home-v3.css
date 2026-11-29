@@ -70,20 +70,16 @@ body[data-area="home"]{--area-hue:268;--area-c:#bca0e9;--area-rgb:188,160,233;--
 /* Startseite: 3 neueste Tracks ohne Ueberschrift, kleiner Link darunter */
 .hv3-allwork{margin:14px 0 0;text-align:right}
 
-/* Lab: nur noch ein schmaler Link */
-.hv3-lab-link{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:16px 20px;background:var(--surface,var(--panel));border:1px solid var(--line);border-left:3px solid #a4b0ea;border-radius:10px;transition:border-color .2s}
-.hv3-lab-link:hover,.hv3-lab-link:focus-visible{border-color:#a4b0ea}
-.hv3-lab-link .eyebrow{margin:0;color:#a4b0ea}
-.hv3-lab-link strong{font-weight:500;font-size:15px;flex:1 1 260px}
-.hv3-lab-go{color:#a4b0ea;font-weight:600;font-size:14px;white-space:nowrap}
-
-/* Custom Beat auf der Startseite */
-.hv3-cb{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:start;margin:0}
-.hv3-cb h2{font:600 clamp(24px,3vw,30px)/1.15 'Archivo';letter-spacing:-.4px;margin:8px 0 10px}
-.hv3-cb .eyebrow{margin:0}
-.hv3-cb .muted{margin:0 0 10px}
-.hv3-cb .button{align-self:flex-start}
-.hv3-cb .status{margin:0}
-.hv3-cb .status.danger{color:#f2c5cf}
+/* Custom Beat auf der Startseite: eingeklappt */
+.hv3-cbx{background:var(--surface,var(--panel));border:1px solid var(--line);border-left:3px solid #d3a1ce;border-radius:10px;padding:clamp(16px,3vw,24px)}
+.hv3-cbx summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;list-style:none;cursor:pointer;min-height:44px}
+.hv3-cbx summary::-webkit-details-marker{display:none}
+.hv3-cbx-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.hv3-cbx h2{font:600 clamp(20px,2.4vw,26px)/1.15 'Archivo';letter-spacing:-.4px;margin:0}
+.hv3-cbx .cb-price{margin:0}
+.hv3-cbx summary:focus-visible{outline:2px solid #d3a1ce;outline-offset:4px;border-radius:6px}
+.hv3-cbx[open] form{margin-top:18px}
+.hv3-cbx .status{margin:0}
+.hv3-cbx .status.danger{color:#f2c5cf}
 .up-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:760px){.hv3-cb{grid-template-columns:1fr}.up-opts{grid-template-columns:1fr}}
+@media(max-width:760px){.up-opts{grid-template-columns:1fr}}
