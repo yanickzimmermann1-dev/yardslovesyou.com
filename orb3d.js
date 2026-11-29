@@ -65,17 +65,21 @@
     if (!el || !model || model.type !== "orb" || !window.CanvasRenderingContext2D) { if (opts.onfail) try { opts.onfail(); } catch (e) {} return noop; }
     var small = opts.size === "small", still = !!opts.still;
     var reduce = false; try { reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
-    /* CALM (anti-slop pass 2026-11-17): no floating/spinning/twinkling. Small = one static frame, large = still until dragged.
-       Set CALM = false to restore the animated orb. */
-    var CALM = true;
-    if (CALM) { reduce = true; if (small) still = true; }
+    /* FLOAT mode (owner request 2026-11-29, replaces CALM): the orb hovers (CSS bob + floor shadow on wrappers) and drifts slowly.
+       No twinkle, no pulsing ring notes. Reduced motion / still: one static frame. Only visible orbs animate. */
+    var moving = !reduce && !still;
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
 
     var stage = document.createElement("div");
     stage.className = "p3d p3d-orb " + (small ? "p3d-small" : "p3d-large");
     if (!small) { stage.tabIndex = 0; stage.setAttribute("role", "img"); stage.setAttribute("aria-label", opts.alt || "3D product model"); } else stage.setAttribute("aria-hidden", "true");
     var cv = document.createElement("canvas"); cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
-    stage.appendChild(cv); el.appendChild(stage);
+    var fl = document.createElement("div"); fl.className = "p3d-float"; fl.appendChild(cv);
+    var fo = document.createElement("div"); fo.className = "p3d-floor"; fo.innerHTML = '<div class="p3d-shadow"></div>';
+    stage.appendChild(fo); stage.appendChild(fl); el.appendChild(stage);
+    if (!moving) stage.classList.add("p3d-static");
+    stage.style.setProperty("--fd", "-" + (Math.random() * 5.6).toFixed(2) + "s");
+    var shEl = fo.firstChild;
     var ctx = cv.getContext("2d");
     var S = build(model, small), W = 0, H = 0, dpr = 1;
     var st = { yaw: 0.5, pitch: -0.18, vy: 0, vp: 0, drag: false, lx: 0, ly: 0, last: 0, t0: performance.now(), visible: false, hidden: false, dead: false, idleAt: 0 };
@@ -84,32 +88,37 @@
     function size() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false;
       dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; H = h; return true;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; H = h;
+      var m = Math.min(w, h), fy = h * 0.46 + m * 0.44 * FIT + m * 0.045; /* floor shadow under the orb */
+      shEl.style.width = (m * 0.46) + "px"; shEl.style.height = (m * 0.06) + "px"; shEl.style.left = "50%"; shEl.style.opacity = ".4"; shEl.style.top = fy + "px";
+      fo.style.transformOrigin = "50% " + fy + "px";
+      return true;
     }
+    var FIT = 0.82; /* orb scaled down a bit so the floor shadow and the bob fit inside the stage */
     var order = [], zs = new Float32Array(S.P.length), xs = new Float32Array(S.P.length), ys = new Float32Array(S.P.length);
     for (var oi = 0; oi < S.P.length; oi++) order.push(oi);
     function draw(t) {
       if (!W) return;
-      var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.44 / S.ext, f = R * 3.2; /* alles passt mit Rand in die Flaeche, nichts wird abgeschnitten */
+      var cx = W / 2, cy = H * 0.46, R = Math.min(W, H) * 0.44 * FIT / S.ext, f = R * 3.2; /* alles passt mit Rand in die Flaeche, nichts wird abgeschnitten */
       var cyw = Math.cos(st.yaw), syw = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
       var breathe = 1 + Math.sin(t / 1900) * 0.03;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "source-over"; /* kein Hintergrund, kein Leuchten: alles ausser den Teilchen bleibt transparent */
-      var lim = Math.min(W, H) * 0.485; /* harte Grenze: nichts reicht bis an den Rand */
+      var lim = Math.min(W, H) * 0.485 * FIT; /* harte Grenze: nichts reicht bis an den Rand */
       var i, p, x, y, z, x1, z1, y2, z2, k, s, a;
       // Wolken: weiche Teilchen, hinten nach vorn (echte Tiefe, keine Ueberbelichtung)
       var C = S.C, pc = [], j, c2, ang2, ca, sa, pulse;
       for (j = 0; j < C.length; j++) { // Wolkenballen schweben, kreisen und atmen (lebendige Materie)
         c2 = C[j];
         var bx = c2[0] + c2[4] * Math.sin(t * c2[7] + c2[10]), by = c2[1] + c2[5] * Math.sin(t * c2[8] + c2[10] * 1.7), bz = c2[2] + c2[6] * Math.sin(t * c2[9] + c2[10] * 2.3);
-        ang2 = t * 0.00016 * c2[11] * (S.spin || 1) * (reduce ? 0 : 1); ca = Math.cos(ang2); sa = Math.sin(ang2);
-        pc.push([bx * ca + bz * sa, by, -bx * sa + bz * ca, 1 + 0.13 * Math.sin(t / 820 + c2[10]), ca, sa]);
+        ang2 = t * 0.00016 * c2[11] * (S.spin || 1) * (moving ? 1 : 0); ca = Math.cos(ang2); sa = Math.sin(ang2);
+        pc.push([bx * ca + bz * sa, by, -bx * sa + bz * ca, 1 + (moving ? 0.05 * Math.sin(t / 1600 + c2[10]) : 0), ca, sa]);
       }
-      var hang = t * 0.00011 * (reduce ? 0 : 1), hc = Math.cos(hang), hs = Math.sin(hang);
+      var hang = t * 0.00011 * (moving ? 1 : 0), hc = Math.cos(hang), hs = Math.sin(hang);
       for (i = 0; i < S.P.length; i++) {
         p = S.P[i];
-        var wob = Math.sin(t / 1100 + p[5]) * 0.024 * (reduce ? 0 : 1);
+        var wob = Math.sin(t / 1100 + p[5]) * 0.024 * (moving ? 1 : 0);
         if (p[7] >= 0) { var q2 = pc[p[7]]; x = q2[0] + (p[0] * q2[4] + p[2] * q2[5]) * q2[3]; y = q2[1] + p[1] * q2[3]; z = q2[2] + (-p[0] * q2[5] + p[2] * q2[4]) * q2[3]; }
         else { x = p[0] * hc + p[2] * hs; y = p[1]; z = -p[0] * hs + p[2] * hc; }
         var ln = Math.sqrt(x * x + y * y + z * z); if (ln > 1) { var sc = (1 + (ln - 1) * 0.3) / ln; x *= sc; y *= sc; z *= sc; } /* weiche Grenze: bleibt nah am Orb */
@@ -122,7 +131,7 @@
       for (i = 0; i < order.length; i++) {
         var q = order[i]; p = S.P[q]; z2 = zs[q];
         k = f / (f + z2); s = p[3] * R * 0.1 * k;
-        a = clamp((0.42 + 0.5 * p[6]) * (0.45 + 0.55 * (z2 / R + 1) / 2) * (reduce ? 1 : 0.86 + 0.14 * Math.sin(t / 520 + p[5] * 3)), 0.1, 0.95);
+        a = clamp((0.42 + 0.5 * p[6]) * (0.45 + 0.55 * (z2 / R + 1) / 2) * 1, 0.1, 0.95);
         ctx.globalAlpha = a;
         var px = xs[q] * k, py = ys[q] * k, dd = Math.sqrt(px * px + py * py), mx = lim - s, soft = mx * 0.86;
         if (dd > soft) { var d2 = Math.min(soft + (dd - soft) * 0.3, mx); px *= d2 / dd; py *= d2 / dd; }
@@ -143,7 +152,7 @@
         };
         for (i = 0; i < S.R.length; i++) {
           p = S.R[i];
-          var ang = p[0] + t / 9000 * (1 + p[1] * 0.2) * (S.spin || 1), dl = p[4] * 0.5 / p[1] * (reduce ? 1 : 1 + 0.4 * Math.sin(t / 700 + p[0] * 3));
+          var ang = p[0] + t / 9000 * (1 + p[1] * 0.2) * (S.spin || 1), dl = p[4] * 0.5 / p[1] * 1;
           var A = pos(ang - dl, p[1], p[2], p[3]), B = pos(ang + dl, p[1], p[2], p[3]);
           ctx.globalAlpha = clamp(0.12 + 0.5 * p[5] * (A[2] / R + 1.4) / 2.4, 0.06, 0.75);
           ctx.lineWidth = Math.max(1, R * 0.016 * A[3]);
@@ -154,17 +163,18 @@
     }
     function active() {
       if (still || !st.visible || st.hidden || st.dead || document.hidden) return false;
-      return !CALM || st.drag || Math.abs(st.vy) + Math.abs(st.vp) > 0.002 || (performance.now() - (st.idleAt || 0)) < 2500;
+      return moving || st.drag || Math.abs(st.vy) + Math.abs(st.vp) > 0.002 || (performance.now() - (st.idleAt || 0)) < 2500;
     }
     function loop(now) {
       raf = 0;
+      if (small && now - st.last < 32) { if (active()) raf = requestAnimationFrame(loop); return; } /* small cards: ~30 fps */
       var dt = Math.min(0.05, Math.max(0, (now - st.last) / 1000)); st.last = now;
       if (!st.drag) {
         var idle = (now - st.idleAt) > 1500;
-        var base = (reduce || !S.spin) ? 0 : (small ? 0.16 : 0.3) * S.spin;
+        var base = (!moving || !S.spin) ? 0 : (small ? 0.1 : 0.15) * S.spin;
         st.yaw += (st.vy + (idle ? base : 0)) * dt; st.pitch = clamp(st.pitch + st.vp * dt, -0.9, 0.9);
         st.vy *= Math.pow(0.04, dt); st.vp *= Math.pow(0.04, dt);
-        if (idle) st.pitch += ((-0.18 + (reduce ? 0 : 0.14 * Math.sin(now / 4300))) - st.pitch) * Math.min(1, dt * 1.2);
+        if (idle) st.pitch += ((-0.18 + (moving ? 0.1 * Math.sin(now / 5200) : 0)) - st.pitch) * Math.min(1, dt * 1.2);
       }
       draw(now);
       if (active()) raf = requestAnimationFrame(loop);
@@ -190,7 +200,7 @@
     }
     var onVis = function () { if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; } else wake(); };
     document.addEventListener("visibilitychange", onVis);
-    if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (en) { st.visible = !!en[0].isIntersecting; if (st.visible) { if (!W) size(); wake(); } }, { rootMargin: "80px" }); io.observe(stage); } else st.visible = true;
+    if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (en) { st.visible = !!en[0].isIntersecting; stage.classList.toggle("p3d-paused", !st.visible); if (st.visible) { if (!W) size(); wake(); } }, { rootMargin: "80px" }); io.observe(stage); } else st.visible = true;
     if ("ResizeObserver" in window) { ro = new ResizeObserver(function () { if (size()) { draw(performance.now()); wake(); } }); ro.observe(stage); }
 
     var readyP = new Promise(function (res) {

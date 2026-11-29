@@ -36,18 +36,22 @@
     if(!window.Product3D) return;
     box.querySelectorAll(".cover[data-p3d]").forEach(c=>{
       const p=products.find(x=>String(x.id)===c.dataset.p3d), m=model(p);
-      if(m) handles.push(window.Product3D.mount(c,m,{size:"small",still:true,alt:p.title}));
+      if(m) handles.push(window.Product3D.mount(c,m,{size:"small",alt:p.title}));
     });
   };
 
+  // Sleeve-Kante nur bei Bild-Covern (nicht bei 3D-Canvas); Guides: Papier, sonst Schallplatte
+  const edge=p=>p.image_url&&!model(p)?`<span class="sleeve-edge ${p.guide||p.file_kind==="pdf"?"edge-paper":"edge-disc"}" aria-hidden="true"></span>`:"";
+  // Badge weglassen, wenn er nur den Kategorienamen wiederholt (das Regal-Etikett sagt es schon)
+  const dupBadge=p=>{ const b=String(p.badge||"").trim().toLowerCase(); if(!b) return false; const c=cats.find(x=>x.slug===p.category); return !!c&&(b===String(c.name||"").toLowerCase()||b===String(c.slug||"").toLowerCase()); };
   const card=p=>`
       <article class="product" data-pid="${esc(p.id)}">
-        <a class="product-link cover-link" href="${link(p.id)}" aria-label="${esc(p.title)}">
+        <a class="product-link cover-link" href="${link(p.id)}" aria-label="${esc(p.title)}">${edge(p)}
           <div class="cover"${model(p)?` data-p3d="${esc(p.id)}"`:""}>
             ${p.image_url?`<img src="${esc(img(p.image_url))}" alt="${esc(p.title)}" width="600" height="600" class="bu" loading="lazy" decoding="async">`:esc(p.cover_emoji||"")}
           </div>
         </a>
-        <div class="p-under${(model(p)||{}).type==="orb"?" p-keep":""}">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</div>
+        <div class="p-under${(model(p)||{}).type==="orb"?" p-keep":""}">${p.badge&&!dupBadge(p)?`<span class="badge">${esc(p.badge)}</span>`:""}</div>
         <a class="product-link" href="${link(p.id)}">
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.description||"Digital download as ZIP file.")}</p>
@@ -73,7 +77,7 @@
         <a class="product-link cover-link" href="#free-kit" data-free="kit" aria-label="Essentials Lite, free percussion kit">
           <div class="cover free-cover"><img src="3d-essentials-front.png" alt="Essentials Lite" width="530" height="725" loading="lazy" decoding="async"></div>
         </a>
-        <div class="p-under"><span class="badge">Free</span></div>
+        <div class="p-under"></div>
         <a class="product-link" href="#free-kit" data-free="kit">
           <h3>Essentials Lite</h3>
           <p>20 percussion one-shots. The download link lands in your inbox.</p>
@@ -89,7 +93,7 @@
         <a class="product-link cover-link" href="${catUrl(g)}" data-free="guides" aria-label="Free sample pages of every guide">
           <div class="cover free-cover free-cover-text" aria-hidden="true"><span>FREE<small>sample pages</small></span></div>
         </a>
-        <div class="p-under"><span class="badge">Free</span></div>
+        <div class="p-under"></div>
         <a class="product-link" href="${catUrl(g)}" data-free="guides">
           <h3>Free sample pages of every guide</h3>
           <p>Open any guide and have a sample page sent to your inbox before you buy.</p>
@@ -134,6 +138,13 @@
     if(on&&on.scrollIntoView) { const sc=bar.firstElementChild; sc.scrollLeft=Math.max(0,on.offsetLeft-16); }
   }
 
+  // Regal-Etikett: Name + Anzahl, Tagline gedaempft, "Show all" nur wenn mehr als eine Reihe (CSS blendet es je nach Spaltenzahl aus)
+  const shelfHead=(name,n,tagline)=>`<div class="cat-head"><h3>${esc(name)}<span class="shelf-n"> · ${n}</span></h3>${tagline?`<p class="muted">${esc(tagline)}</p>`:""}${n>3?`<button class="shelf-more" type="button" aria-expanded="false" data-all="Show all ${n}">Show all ${n}</button>`:""}</div>`;
+  const bindShelves=box=>box.querySelectorAll(".shelf-more").forEach(b=>b.addEventListener("click",()=>{
+    const sec=b.closest(".cat-section"), open=sec.classList.toggle("is-open");
+    b.setAttribute("aria-expanded",open?"true":"false"); b.textContent=open?"Show less":b.dataset.all;
+  }));
+
   function renderGrid(animate){
     const box=$("products"); box.removeAttribute("aria-busy");
     if(!products.length){handles.forEach(h=>{ try{h.destroy();}catch(_){} }); handles=[];box.className="product-grid";$("shop-count").textContent="";S(box,{icon:"box",title:"No products yet",text:"New packs are on the way. Check back soon, or reload to see if something just landed.",actions:[{label:"Retry",onClick:()=>load()},{label:"Back to home",href:"index.html"}]});return;}
@@ -156,19 +167,19 @@
       if(rest.length) groups.push({name:"More",tagline:"",items:rest});
       box.className="cat-groups";
       box.innerHTML=groups.filter(g=>g.items.length).map(g=>`
-        <section class="cat-section">
-          <div class="cat-head"><h3>${esc(g.name)}</h3>${g.tagline?`<p class="muted">${esc(g.tagline)}</p>`:""}</div>
+        <section class="cat-section" data-n="${g.items.length}">
+          ${shelfHead(g.name,g.items.length,g.tagline)}
           <div class="product-grid">${g.items.map(card).join("")}</div>
         </section>`).join("")+`
-        <section class="cat-section">
-          <div class="cat-head"><h3>Free</h3><p class="muted">Free kit and guide samples</p></div>
+        <section class="cat-section" data-n="${freeN()}">
+          ${shelfHead("Free",freeN(),"Free kit and guide samples")}
           <div class="product-grid">${freeCards()}</div>
         </section>`;
     }else{
       box.className="product-grid";
       box.innerHTML=ordered(list).map(card).join("")+(sel?"":freeCards());
     }
-    bindFree(box);
+    bindFree(box); bindShelves(box);
     box.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
     mount3d(box); applyRatings(box);
     // "Play sounds" kommt aus soundpads.js: nur Produkte mit gueltigem shop_products.sound_preview

@@ -16,6 +16,11 @@
 .crate-sleeve .cs-title{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;font-weight:700;font-size:18px;line-height:1.25;color:#f5f2f9}
 .crate-sleeve.is-guide{width:calc(var(--s) * .76);height:calc(var(--s) * 1.02);margin-left:calc(var(--s) * -.38);border-left:6px solid #f5f2f9;background:#f5f2f9}
 .crate-sleeve.is-guide .cs-title{background:#282030}
+/* 3D model floats above the active sleeve (own layer, outside the transformed sleeves; does not catch clicks) */
+.crate-model{position:absolute;left:50%;width:calc(var(--s) * 1.02);margin-left:calc(var(--s) * -.51);top:2%;bottom:calc(var(--s) * .2);z-index:450;pointer-events:none}
+.crate-model-in{position:absolute;inset:0;animation:crate-rise .6s cubic-bezier(.2,.7,.3,1) both}
+.crate-model .p3d-float,.crate-model .p3d-floor{--fa:8px}
+@keyframes crate-rise{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
 .crate-lip{position:absolute;left:-2%;right:-2%;bottom:0;height:22%;z-index:500;background:#372c41;border:1px solid #493b57;border-radius:3px 3px 8px 8px;box-shadow:0 -6px 10px rgba(0,0,0,.35);pointer-events:none}
 .crate-lip::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:#493b57;border-radius:2px 2px 0 0}
 .crate-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
@@ -48,4 +53,8 @@
   .crate-lip{display:none}
   .crate-stage{height:calc(var(--s) * 1.1)}
   .crate-sleeve{bottom:0}
+  .crate-model-in{animation:none}
 }
+/* aktive Huelle mit 3D-Modell: Cover ausblenden, damit das schwebende Modell wirkt */
+.crate-sleeve.has-model img,.crate-sleeve.has-model .cs-title{opacity:0;transition:opacity .3s linear}
+.crate-sleeve.has-model,.crate-sleeve.is-guide.has-model{background:#231d2a;border-left-color:#493b57}

@@ -5,11 +5,11 @@
   "use strict";
   function esc3d(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
   var D2R = Math.PI / 180;
-  var REST_PITCH = -8, IDLE_V = 360 / 22, RESUME_MS = 1500;
-  /* CALM (anti-slop pass 2026-11-17): no decorative motion. Small cards render the static frontal cover,
-     large models sit still at their 3/4 angle (no idle spin, no mouse-follow) and only move while dragged / arrow keys.
-     Set CALM = false to restore the old floating behaviour. */
-  var CALM = true;
+  var REST_PITCH = -8;
+  /* FLOAT mode (replaces the CALM pass of 2026-11-17, owner request 2026-11-29): the 3D models hover gently.
+     Bob + floor shadow are CSS on wrappers (product3d.css, compositor only); the slow yaw sway is done here.
+     No spin, no twinkle, no mouse-follow. prefers-reduced-motion: static at the 3/4 angle. Only visible models animate. */
+  var SWAY_DEG = 8, SWAY_MS = 9300, SWAY_RESUME = 2000;
   var LIGHT = [-0.42, -0.5, 0.76], HALF = [-0.225, -0.27, 0.94];
   var NS = { supported: false };
 
@@ -50,15 +50,7 @@
   }
   var rgb = function (c, k) { k = k || 1; return "rgb(" + Math.round(c[0] * k) + "," + Math.round(c[1] * k) + "," + Math.round(c[2] * k) + ")"; };
 
-  /* ---------- gemeinsame Maus-Position + gemeinsame Render-Schleife ---------- */
-  var mouse = { x: 0, y: 0, ok: false };
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType === "touch") { mouse.ok = false; return; }
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.ok = true;
-  }, { passive: true });
-  window.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") mouse.ok = false; }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", function () { mouse.ok = false; });
-
+  /* ---------- gemeinsame Render-Schleife ---------- */
   var insts = [], raf = 0, last = 0;
   function frame(t) {
     raf = 0;
@@ -78,7 +70,7 @@
     opts = opts || {};
     var noop = { destroy: function () {}, show: function () {}, hide: function () {}, ready: Promise.resolve(false) };
     var small = opts.size === "small";
-    var still = !!opts.still || (CALM && opts.size === "small"); /* static + frontal: no loop, no hover follow, no drag */
+    var still = !!opts.still; /* static at the 3/4 angle: no loop, no drag */
     if (typeof model === "string") { try { model = JSON.parse(model); } catch (e) { model = null; } }
     if (model && model.type === "orb" && window.Orb3D) return window.Orb3D.mount(el, model, opts); /* orb3d.js */
     if (!el || !model || !model.front || (model.type !== "book" && model.type !== "card") || !NS.supported) {
@@ -88,7 +80,7 @@
     var isBook = model.type === "book";
     var reduce = false;
     try { reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
-    if (CALM) reduce = true;
+    var floatOn = !still && !reduce;
 
     var cs = getComputedStyle(el);
     if (cs.position === "static") el.style.position = "relative";
@@ -102,25 +94,27 @@
     } else {
       stage.setAttribute("aria-hidden", "true");
     }
-    stage.innerHTML = '<div class="p3d-glow"></div><div class="p3d-shadow"></div><div class="p3d-scene"><div class="p3d-obj"></div></div>';
+    stage.innerHTML = '<div class="p3d-floor"><div class="p3d-shadow"></div></div><div class="p3d-float"><div class="p3d-scene"><div class="p3d-obj"></div></div></div>';
+    if (!floatOn) stage.classList.add("p3d-static");
+    stage.style.setProperty("--fd", "-" + (Math.random() * 5.6).toFixed(2) + "s");
     el.appendChild(stage);
-    var scene = stage.querySelector(".p3d-scene"), obj = stage.querySelector(".p3d-obj"), shadow = stage.querySelector(".p3d-shadow");
+    var scene = stage.querySelector(".p3d-scene"), obj = stage.querySelector(".p3d-obj"), shadow = stage.querySelector(".p3d-shadow"), floor = stage.querySelector(".p3d-floor");
 
     var S = {
-      yaw: still ? 0 : (isBook ? -28 : -24), pitch: still ? 0 : REST_PITCH, v: 0,
-      lastInteract: -1e9, following: false, base: 0,
-      dragging: false, keyRemain: 0, hover: false,
+      yaw: isBook ? -28 : -24, pitch: REST_PITCH, v: 0, swd: 0, sg: 1, ph: Math.random() * 6.2832,
+      lastInteract: -1e9,
+      dragging: false, keyRemain: 0,
       ready: false, hidden: false, visible: false, destroyed: false,
       W: 0, H: 0, w: 0, h: 0, d: 0
     };
     var faces = [], edgeLayers = [], tex = null, edges = null, built = false;
-    var hoverEl = small ? (el.closest && el.closest(".product")) || el : null;
 
     var inst = {
       active: function () {
         if (still || !S.ready || !S.visible || S.hidden || S.destroyed || !built || document.hidden) return false;
-        /* CALM: only run frames while something actually moves (drag, keys, inertia, pitch settling) */
-        return !CALM || S.dragging || !!S.keyRemain || Math.abs(S.v) > 0.5 || Math.abs(S.pitch - REST_PITCH) > 0.05;
+        if (floatOn) return true;
+        /* reduced motion: only run frames while something actually moves (drag, keys, inertia, pitch settling) */
+        return S.dragging || !!S.keyRemain || Math.abs(S.v) > 0.5 || Math.abs(S.pitch - REST_PITCH) > 0.05;
       },
       tick: tick
     };
@@ -253,7 +247,8 @@
       obj.style.marginLeft = f2(-w / 2) + "px"; obj.style.marginTop = f2(-h / 2) + "px";
       scene.style.perspectiveOrigin = "50% " + f2(cy) + "px";
       shadow.style.width = f2(w * 1.05) + "px"; shadow.style.height = f2(h * 0.07) + "px";
-      shadow.style.left = "50%"; shadow.style.top = f2(cy + h / 2 + h * 0.025) + "px";
+      shadow.style.left = "50%"; shadow.style.top = f2(cy + h / 2 + h * 0.05) + "px";
+      floor.style.transformOrigin = "50% " + f2(cy + h / 2 + h * 0.05) + "px";
       if (isBook) buildBook(w, h, d); else buildCard(w, h, d);
       built = true;
       render(true);
@@ -263,7 +258,7 @@
     /* ----- Licht + Transformation ----- */
     function render(force) {
       if (!built) return;
-      var yaw = S.yaw, pitch = S.pitch;
+      var yaw = S.yaw + S.swd, pitch = S.pitch;
       obj.style.transform = "rotateX(" + f2(pitch) + "deg) rotateY(" + f2(yaw) + "deg)";
       var cy = Math.cos(yaw * D2R), sy = Math.sin(yaw * D2R), cx = Math.cos(pitch * D2R), sx = Math.sin(pitch * D2R);
       for (var i = 0; i < faces.length; i++) {
@@ -289,22 +284,16 @@
       if (!isBook) obj.style.setProperty("--el", (17 + 11 * sy).toFixed(1) + "%");
       var fx = (Math.abs(cy) * S.w + Math.abs(sy) * S.d) / S.w;
       shadow.style.transform = "translate(-50%,-50%) scale(" + fx.toFixed(3) + ",1)";
-      shadow.style.opacity = (0.62 - 0.12 * (1 - Math.abs(cy))).toFixed(3);
+      shadow.style.opacity = (0.42 - 0.08 * (1 - Math.abs(cy))).toFixed(3);
     }
 
     /* ----- Animation pro Frame ----- */
-    var rectT = null;   // stage rect, read at most once per tick (before any style writes)
-    function stageRect() { return rectT || (rectT = stage.getBoundingClientRect()); }
-    function near() {
-      if (small) return S.hover && mouse.ok;
-      if (!mouse.ok) return false;
-      var r = stageRect();
-      var cx = r.left + r.width / 2, cyy = r.top + (S.H - S.h * 0.09) / 2;
-      var hw = S.w * 1.25 / 2, hh = S.h * 1.25 / 2;
-      return Math.abs(mouse.x - cx) <= hw && Math.abs(mouse.y - cyy) <= hh;
-    }
     function tick(dt, now) {
-      rectT = null;
+      if (small && floatOn) { /* small cards: ~30 fps is plenty for a slow sway */
+        S.acc = (S.acc || 0) + dt;
+        if (S.acc < 0.032) return;
+        dt = S.acc; S.acc = 0;
+      }
       if (S.keyRemain) {
         var st = S.keyRemain * (1 - Math.exp(-dt * 9));
         S.yaw += st; S.keyRemain -= st;
@@ -312,26 +301,17 @@
         S.lastInteract = now; S.v = 0;
       }
       if (S.dragging) {
-        S.lastInteract = now; S.following = false;
-      } else if (!reduce && !S.keyRemain && near()) {
-        if (!S.following) { S.following = true; S.base = S.yaw; }
-        var r = stageRect();
-        var cx = r.left + r.width / 2, cyy = r.top + (S.H - S.h * 0.09) / 2;
-        var hw = Math.max(40, S.w * 1.25 / 2), hh = Math.max(40, S.h * 1.25 / 2);
-        if (small) { hw = Math.max(hw, r.width / 2); hh = Math.max(hh, r.height / 2); }
-        var nx = clamp((mouse.x - cx) / hw, -1, 1), ny = clamp((mouse.y - cyy) / hh, -1, 1);
-        var k = 1 - Math.exp(-dt * 5);
-        S.yaw += (S.base + nx * 35 - S.yaw) * k;
-        S.pitch += (REST_PITCH - ny * 20 - S.pitch) * k;
-        S.v = 0; S.lastInteract = now;
-      } else {
-        S.following = false;
-        if (!S.keyRemain) {
-          if (now - S.lastInteract < RESUME_MS) S.v *= Math.exp(-dt * 2.6);
-          else S.v += ((reduce ? 0 : IDLE_V) - S.v) * (1 - Math.exp(-dt * 1.4));
-          S.yaw += S.v * dt;
-        }
+        S.lastInteract = now;
+      } else if (!S.keyRemain) {
+        S.v *= Math.exp(-dt * 2.6); /* release inertia only, no idle spin */
+        if (Math.abs(S.v) < 0.5) S.v = 0;
+        S.yaw += S.v * dt;
         S.pitch += (REST_PITCH - S.pitch) * (1 - Math.exp(-dt * 3));
+      }
+      if (floatOn) {
+        var busy = S.dragging || S.keyRemain || S.v || (now - S.lastInteract) < SWAY_RESUME;
+        S.sg += ((busy ? 0 : 1) - S.sg) * (1 - Math.exp(-dt * 1.6));
+        S.swd = SWAY_DEG * S.sg * Math.sin(now / SWAY_MS * 6.2832 + S.ph);
       }
       if (S.yaw > 36000 || S.yaw < -36000) S.yaw %= 360;
       render(false);
@@ -341,11 +321,8 @@
     var offs = [];
     function on(t, type, fn, o) { t.addEventListener(type, fn, o); offs.push(function () { t.removeEventListener(type, fn, o); }); }
 
-    if (still) {
+    if (still || small) {
       /* no interaction */
-    } else if (small) {
-      on(hoverEl, "pointerenter", function (e) { if (e.pointerType === "mouse") { S.hover = true; wake(); } });
-      on(hoverEl, "pointerleave", function () { S.hover = false; });
     } else {
       var lx = 0, ly = 0, lt = 0, vs = 0, lastMove = 0;
       on(stage, "pointerdown", function (e) {
@@ -386,6 +363,7 @@
     /* ----- Sichtbarkeit / Groesse ----- */
     var io = new IntersectionObserver(function (en) {
       S.visible = en[en.length - 1].isIntersecting;
+      stage.classList.toggle("p3d-paused", !S.visible); /* CSS bob/shadow pause offscreen */
       if (S.visible) wake();
     }, { threshold: 0.01 });
     io.observe(stage);

@@ -24,6 +24,34 @@
     return !!(g && (Array.isArray(g.chapters) ? g.chapters.length : Object.keys(g).length)) || String(p.file_kind || "").toLowerCase() === "pdf";
   }
 
+  function modelOf(p) {
+    var m = parseJson(p && p.model3d);
+    return m && typeof m === "object" && ((m.front && (m.type === "book" || m.type === "card")) || m.type === "orb") ? m : null;
+  }
+
+  /* 3D model: one at a time, in its own layer above the active sleeve (outside the transformed sleeves) */
+  var modelLayer = null, modelH = null, modelT = 0;
+  function dropModel() {
+    clearTimeout(modelT);
+    if (modelH) { try { modelH.destroy(); } catch (_) {} modelH = null; }
+    if (modelLayer) modelLayer.innerHTML = "";
+    sleeves.forEach(function (el) { el.classList.remove("has-model"); });
+  }
+  function showModel() {
+    dropModel();
+    var it = items[cur];
+    if (!modelLayer || !it || !it.model || !window.Product3D) return;
+    var idx = cur;
+    modelT = setTimeout(function () { /* debounce while flipping quickly */
+      if (idx !== cur || !modelLayer) return;
+      var host = document.createElement("div"); host.className = "crate-model-in";
+      modelLayer.appendChild(host);
+      var sl = sleeves[idx];
+      try { modelH = window.Product3D.mount(host, it.model, { size: "small", alt: it.title, onfail: function () { if (host.parentNode) host.parentNode.removeChild(host); if (sl) sl.classList.remove("has-model"); } }); } catch (_) {}
+      if (modelH && sl) sl.classList.add("has-model"); // Huelle wird zur ruhigen Rueckwand, das Modell schwebt davor
+    }, 180);
+  }
+
   function prep(S) {
     var catName = {};
     (S.cats || []).forEach(function (c) { catName[c.slug] = c.name; });
@@ -35,7 +63,7 @@
         p: p, id: String(p.id), title: String(p.title || ""), cat: catName[p.category] || "",
         cover: p.image_url ? S.img(p.image_url) : "", guide: guide, audio: guide ? "" : (/^https:\/\//i.test(src) ? src : ""),
         url: S.link(p.id), price: S.money(p.price_cents, p.currency), free: Number(p.price_cents) === 0,
-        cur: String(p.currency || "chf").toLowerCase()
+        cur: String(p.currency || "chf").toLowerCase(), model: modelOf(p)
       };
     });
   }
@@ -62,6 +90,7 @@
   function startAudio() {
     stopAudio(false);
     var it = items[cur];
+    if (window.YLYRadio && YLYRadio.active()) return; // radio is the only player while it runs
     if (!interacted || muted || !it || !it.audio) return;
     var idx = cur;
     startT = setTimeout(function () {
@@ -94,6 +123,7 @@
       '<div class="crate-stage-wrap">' +
         '<div class="crate-stage" id="crate-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Product crate. Use the arrow keys to flip.">' +
           '<div class="crate-sleeves">' + items.map(sleeveHtml).join("") + "</div>" +
+          '<div class="crate-model" aria-hidden="true"></div>' +
           '<div class="crate-lip" aria-hidden="true"></div>' +
         "</div>" +
         '<div class="crate-ctrl">' +
@@ -105,6 +135,7 @@
       "</div>" +
       '<div class="crate-info"></div>';
     stage = body.querySelector(".crate-stage");
+    modelLayer = body.querySelector(".crate-model");
     sleeves = [].slice.call(body.querySelectorAll(".crate-sleeve"));
     infoEl = body.querySelector(".crate-info");
     prevB = body.querySelector('[data-act="prev"]'); nextB = body.querySelector('[data-act="next"]');
@@ -151,7 +182,9 @@
     if (user) interacted = true;
     if (i === cur && last !== -1) { if (user && !audio) startAudio(); return; }
     cur = i; last = i;
-    layout(); info(); startAudio();
+    layout(); info(); showModel();
+    if (user && window.YLYRadio && YLYRadio.active() && items[cur] && items[cur].audio) { stopAudio(true); YLYRadio.jumpTo(items[cur].id); return; }
+    startAudio();
   }
 
   /* ---------- Input ---------- */
@@ -219,11 +252,12 @@
     if (!S || !Array.isArray(S.products)) return;
     var list = prep(S);
     if (!list.length) { root.hidden = true; return; }
-    stopAudio(true); items = list;
+    stopAudio(true); dropModel(); items = list;
     if (cur >= items.length) cur = 0;
     last = -1; build(); muteUi(); go(cur, false);
     root.hidden = false;
   }
+  window.YLYCrate = { go: function (id) { for (var i = 0; i < items.length; i++) if (items[i].id === String(id)) { if (built) go(i, false); return true; } return false; } };
   window.addEventListener("yly:shop-products", init);
   if (window.YLYShop) init();
 })();
