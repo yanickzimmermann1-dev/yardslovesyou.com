@@ -77,3 +77,8 @@
   body[data-area="shop"] #products .product .row-actions .outline{display:none}
   body[data-area="shop"] #products .product .row-actions .button{flex:1 1 auto;min-width:0;justify-content:center}
 }
+/* Regale in einer gemeinsamen Reihe gleich hoch: Raster fuellt das Regal, Preis + Buy (margin-top:auto) stehen auf einer Linie */
+@media (min-width:760px){
+  .cat-groups .cat-section{display:flex;flex-direction:column}
+  .cat-groups .cat-section>.product-grid{flex:1 1 auto}
+}
