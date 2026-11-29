@@ -22,6 +22,58 @@
       document.head.appendChild(us);
     }
   } catch (e) {}
+  // Wiederverwendbares Dropdown am Hauptmenue-Link: link = der <a>, id = eindeutige Panel-ID, label = aria-label, items = HTML der Panel-Links.
+  // Gleiche Klassen (.nav-dd, .nav-dd-toggle, .nav-dd-panel) und gleiche Maus-/Tastatur-Logik fuer Shop und Lab.
+  function makeDropdown(link, id, label, items) {
+    var wrap = document.createElement('span');
+    wrap.className = 'nav-dd';
+    link.parentNode.insertBefore(wrap, link);
+    wrap.appendChild(link);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'nav-dd-toggle';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id); btn.setAttribute('aria-label', label);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var panel = document.createElement('div');
+    panel.className = 'nav-dd-panel'; panel.id = id;
+    panel.innerHTML = items;
+    wrap.appendChild(btn); wrap.appendChild(panel);
+
+    var mq = window.matchMedia ? matchMedia('(min-width: 721px)') : null, timer = null;
+    function isOpen() { return wrap.classList.contains('open'); }
+    function open() { clearTimeout(timer); if (mq && !mq.matches) return; wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    function close(refocus) { byHover = false; clearTimeout(timer); wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+    var byHover = false;
+    wrap.addEventListener('mouseenter', function () { if (!isOpen()) { byHover = true; open(); } });
+    wrap.addEventListener('mouseleave', function () { timer = setTimeout(function () { close(); }, 160); });
+    btn.addEventListener('click', function () { if (byHover) { byHover = false; return; } isOpen() ? close() : open(); });
+    btn.addEventListener('focus', function () { try { if (btn.matches(':focus-visible')) open(); } catch (e) {} });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }
+      else if (e.key === 'ArrowDown' && e.target === btn) { e.preventDefault(); open(); var a = panel.querySelector('a'); if (a) a.focus(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && panel.contains(e.target)) {
+        e.preventDefault();
+        var l = Array.prototype.slice.call(panel.querySelectorAll('a')), i = l.indexOf(e.target);
+        l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus();
+      }
+    });
+    wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) close(); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+    if (mq) { var f = function () { if (!mq.matches) close(); }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); }
+  }
+
+  // Lab-Dropdown: statisch, braucht kein Supabase
+  function buildLab() {
+    try {
+      var nav = document.querySelector('.topbar nav[aria-label="Main"]');
+      if (!nav) return;
+      var lab = nav.querySelector('a[href="/lab"], a[href="lab.html"]');
+      if (!lab || lab.parentNode.classList.contains('nav-dd')) return;
+      var L = [['All tools', '/lab'], ['Chord Starter', 'chords.html'], ['Gumball', 'gumball.html'], ['Mix Check', 'mixcheck.html'], ['Ear Trainer', 'eartrainer.html'], ['Free kit', 'shop.html#free'], ['Free guide samples', 'shop.html#free']];
+      makeDropdown(lab, 'nav-dd-lab', 'Lab tools', L.map(function (x) { return '<a href="' + x[1] + '"><span><strong>' + x[0] + '</strong></span></a>'; }).join(''));
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildLab); else buildLab();
+
   try {
     var cfg = window.APP_CONFIG;
     if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY || String(cfg.SUPABASE_URL).indexOf('https://') !== 0) return;
@@ -53,48 +105,14 @@
 
     function build(data) {
       var nav = document.querySelector('.topbar nav[aria-label="Main"]');
-      if (!nav || nav.querySelector('.nav-dd')) return;
+      if (!nav) return;
       var shop = nav.querySelector('a[href="shop.html"]');
-      if (!shop || !data || !data.list || data.list.length < 2) return;
-      var wrap = document.createElement('span');
-      wrap.className = 'nav-dd';
-      shop.parentNode.insertBefore(wrap, shop);
-      wrap.appendChild(shop);
-      var id = 'nav-dd-panel';
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'nav-dd-toggle';
-      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id); btn.setAttribute('aria-label', 'Shop categories');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      var panel = document.createElement('div');
-      panel.className = 'nav-dd-panel'; panel.id = id;
+      if (!shop || shop.parentNode.classList.contains('nav-dd') || !data || !data.list || data.list.length < 2) return;
       var items = '<a href="shop.html"><span><strong>All products</strong></span><em>' + (+data.total || 0) + '</em></a>';
       data.list.forEach(function (c) {
         items += '<a href="shop.html?cat=' + encodeURIComponent(c.slug) + '"><span><strong>' + esc(c.name) + '</strong>' + (c.tagline ? '<small>' + esc(c.tagline) + '</small>' : '') + '</span><em>' + (+c.n || 0) + '</em></a>';
       });
-      panel.innerHTML = items;
-      wrap.appendChild(btn); wrap.appendChild(panel);
-
-      var mq = window.matchMedia ? matchMedia('(min-width: 721px)') : null, timer = null;
-      function isOpen() { return wrap.classList.contains('open'); }
-      function open() { clearTimeout(timer); if (mq && !mq.matches) return; wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-      function close(refocus) { byHover = false; clearTimeout(timer); wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
-      var byHover = false;
-      wrap.addEventListener('mouseenter', function () { if (!isOpen()) { byHover = true; open(); } });
-      wrap.addEventListener('mouseleave', function () { timer = setTimeout(function () { close(); }, 160); });
-      btn.addEventListener('click', function () { if (byHover) { byHover = false; return; } isOpen() ? close() : open(); });
-      btn.addEventListener('focus', function () { try { if (btn.matches(':focus-visible')) open(); } catch (e) {} });
-      wrap.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }
-        else if (e.key === 'ArrowDown' && e.target === btn) { e.preventDefault(); open(); var a = panel.querySelector('a'); if (a) a.focus(); }
-        else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && panel.contains(e.target)) {
-          e.preventDefault();
-          var l = Array.prototype.slice.call(panel.querySelectorAll('a')), i = l.indexOf(e.target);
-          l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus();
-        }
-      });
-      wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) close(); });
-      document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
-      if (mq) { var f = function () { if (!mq.matches) close(); }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); }
+      makeDropdown(shop, 'nav-dd-shop', 'Shop categories', items);
     }
 
     // fertige Daten laden; bei Fehlern (z.B. Tabelle fehlt noch) still bleiben

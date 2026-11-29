@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
   <!-- css-src: fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css -->
-  <link rel="stylesheet" href="css/b-ba725d3760.css" data-css="fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css">
+  <link rel="stylesheet" href="css/b-315b6aed13.css" data-css="fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css">
   <script src="fx-gate.js?v=20261113g"></script>
   <!-- WICHTIG: UMD-Build für globales window.supabase -->
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -90,10 +90,12 @@
           <span class="hl hl-a"><span class="hw">yards &mdash;</span></span>
           <span class="hl hl-b"><span class="hw">hip-hop &amp; trap from Switzerland.</span></span>
         </h1>
-        <p class="muted">I produce beats and mix &amp; master records for artists. Sounds, guides and free tools for producers.</p>
+        <p class="muted">I produce beats and mix &amp; master hip-hop and trap records for artists.</p>
         <div class="hero-actions hx-cta">
-          <a class="button hx-primary" href="/mixing">Get your track mixed</a>
-          <a class="outline hx-ghost" href="#work">Hear my work</a>
+          <a class="button hx-primary" href="/mixing">Mix &amp; Master</a>
+          <a class="outline" href="shop.html">Shop</a>
+          <!-- hero-audio.js takes this element over as the "Play a beat" button (falls back to the link when no tracks load) -->
+          <a class="outline hx-ghost" href="#work">Play a beat</a>
         </div>
         <div class="hx-now" aria-live="polite"><span class="hx-now-in" hidden><span class="hx-now-t"></span><button type="button" class="hx-next">Next</button></span></div>
       </div>
@@ -106,123 +108,51 @@
     <p class="hv3-allwork"><a class="hv-link" href="work.html">All work <span aria-hidden="true">&rarr;</span></a></p>
   </section>
 
-  <!-- Four areas -->
+  <!-- Three areas. The shop tile shows the newest published product in 3D (home-v3.js, fails quietly) -->
   <section class="home-section hv3-areas" id="areas" aria-labelledby="areas-title">
     <h2 id="areas-title" class="sr-only">What you can do here</h2>
     <div class="hv3-tiles">
-      <article class="hv3-tile" style="--t:#d3a1ce;--t-rgb:211,161,206;--t-ink:#271e2c">
-        <h3>Mixing &amp; Mastering</h3>
-        <p>Mastering from CHF 60, mixing from CHF 180. <a class="hv3-sub" href="/mixing#hear">Hear before / after →</a></p>
-        <a class="hv3-go" href="/mixing">Work with me</a>
-      </article>
-      <article class="hv3-tile" style="--t:#C1AD81;--t-rgb:193,173,129;--t-ink:#221823">
-        <h3>Sounds</h3>
-        <p>Kits, guides and session templates. <a class="hv3-sub" href="#newsletter">Start with the free kit →</a></p>
+      <article class="hv3-tile hv3-tile-shop" style="--t:#c1ad81;--t-rgb:193,173,129;--t-ink:#221823">
+        <h3>Drum kits &amp; sound packs</h3>
+        <a class="hv3-stage" id="shop-stage" href="shop.html" tabindex="-1" hidden></a>
+        <p>Drum kits, sound packs and guides I use in my own sessions.</p>
         <a class="hv3-go" href="shop.html">Shop</a>
       </article>
-      <article class="hv3-tile" style="--t:#a4b0ea;--t-rgb:164,176,234;--t-ink:#272030">
-        <h3>Lab</h3>
-        <p>Chord Starter, Gumball, Mix Check, Ear Trainer.</p>
-        <a class="hv3-go" href="/lab">Try the tools</a>
+      <article class="hv3-tile" style="--t:#d3a1ce;--t-rgb:211,161,206;--t-ink:#271e2c">
+        <h3>Mixing &amp; mastering</h3>
+        <p>Mastering from CHF 60, mixing from CHF 180.</p>
+        <a class="hv3-go" href="/mixing">Work with me</a>
       </article>
-    </div>
-  </section>
-
-  <!-- Latest approved customer review, filled by home-v3.js; stays hidden when there is none -->
-  <section class="home-section hv3-quote" id="quote" aria-label="What artists say" hidden></section>
-
-  <!-- Custom beat inquiry (moved here from the mixing page; home-v3.js sends it to the service-inquiry function) -->
-  <section class="home-section" id="custom-beat" aria-labelledby="cb-title">
-    <details class="hv3-cbx">
-      <summary>
-        <span class="hv3-cbx-t"><h2 id="cb-title">Need a custom beat?</h2><span class="muted cb-price">from CHF 300 &middot; quote by email</span></span>
-        <span class="button hv3-cbx-btn">Ask for a quote</span>
-      </summary>
-      <form id="inquiry-form" class="upload-form" novalidate>
-        <div class="up-opts">
-          <div class="field">
-            <label for="inq-name">Name / Artist name</label>
-            <input id="inq-name" type="text" maxlength="100" placeholder="Your name" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="inq-email">Email address</label>
-            <input id="inq-email" type="email" maxlength="254" placeholder="your@email.com" autocomplete="email" required>
-          </div>
-        </div>
-        <div class="field">
-          <label for="inq-desc">Description</label>
-          <textarea id="inq-desc" rows="4" maxlength="3000" placeholder="Genre, mood, tempo, what the beat is for..." required></textarea>
-        </div>
-        <div class="field">
-          <label for="inq-links">Reference links</label>
-          <textarea id="inq-links" rows="2" maxlength="1000" placeholder="Links to tracks that capture the sound you want (YouTube, Spotify, ...)"></textarea>
-        </div>
-        <div class="up-opts">
-          <div class="field">
-            <label for="inq-budget">Budget (optional)</label>
-            <input id="inq-budget" type="text" maxlength="60" placeholder="e.g. CHF 400" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="inq-deadline">Deadline</label>
-            <input id="inq-deadline" type="text" maxlength="100" placeholder="e.g. end of December" autocomplete="off">
-          </div>
-        </div>
-        <div class="up-hp" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button id="inq-btn" class="button" type="submit">Send inquiry</button>
-        <p id="inq-status" class="status" role="status"></p>
-      </form>
-    </details>
-  </section>
-
-  <!-- About (short) -->
-  <section class="home-section" id="about" aria-labelledby="about-title">
-    <div class="about-box">
-      <div>
-        <div class="about-head">
-          <a class="about-avatar" href="about.html" aria-label="More about yards"><img src="about-img/yards-avatar-drawn.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></a>
-          <div>
-            <p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>About</p>
-            <h2 id="about-title">Hi, I'm yards.</h2>
-          </div>
-        </div>
-        <p class="muted">I'm a hip-hop and trap producer and mix engineer from Switzerland. I make beats, mix and master records, and build sounds that hit hard and stay with you.</p>
-        <p class="muted"><a href="about.html">More about me &rarr;</a></p>
-      </div>
-      <div class="contact-list">
-        <a href="mailto:hello@yardslovesyou.com">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><polyline points="2,6 12,13 22,6"></polyline></svg>
-          hello@yardslovesyou.com
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Newsletter: same edge functions as the shop free kit (free-kit + sound-drop) -->
-  <section class="home-section hv3-news" id="newsletter" aria-labelledby="nl-title">
-    <div class="free-kit">
-      <div class="free-kit-text">
-        <p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>Free</p>
-        <h2 id="nl-title">Get the free kit</h2>
-        <p class="muted">Essentials Lite: 20 royalty-free percussion one-shots. The download link lands in your inbox.</p>
-      </div>
-      <form id="nl-form" class="free-kit-form" novalidate>
-        <label class="sr-only" for="nl-email">Email address</label>
-        <div class="free-kit-row">
-          <input id="nl-email" type="email" placeholder="your@email.com" autocomplete="email" required>
-          <button id="nl-btn" class="button" type="submit">Send me the kit</button>
-        </div>
-        <label class="consent">
-          <input id="nl-consent" type="checkbox">
-          <span>Yes, also send me new sounds, releases and news by email. I can unsubscribe at any time.</span>
-        </label>
-        <p class="hint">We use your email to send you the download. See our <a href="privacy.html">privacy policy</a>.</p>
-        <p id="nl-status" class="status" role="status"></p>
-      </form>
+      <article class="hv3-tile" style="--t:#a4b0ea;--t-rgb:164,176,234;--t-ink:#272030">
+        <h3>Lab &amp; drops</h3>
+        <p>Free tools for producers, plus a free kit and sound drops.</p>
+        <a class="hv3-go" href="/lab">Open the Lab</a>
+      </article>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
+  <!-- Newsletter: same edge functions as the shop free kit (free-kit + sound-drop), logic in home-v3.js -->
+  <div class="ft-news">
+    <div class="ft-news-text">
+      <h2 id="nl-title">Get the free kit</h2>
+      <p>Essentials Lite: 20 royalty-free percussion one-shots, sent to your inbox.</p>
+    </div>
+    <form id="nl-form" class="ft-news-form" novalidate aria-labelledby="nl-title">
+      <label class="sr-only" for="nl-email">Email address</label>
+      <div class="ft-news-row">
+        <input id="nl-email" type="email" placeholder="your@email.com" autocomplete="email" required>
+        <button id="nl-btn" class="button" type="submit">Send me the kit</button>
+      </div>
+      <label class="ft-news-consent">
+        <input id="nl-consent" type="checkbox">
+        <span>Also send me new sounds, releases and news. Unsubscribe any time.</span>
+      </label>
+      <p class="ft-news-hint">We use your email to send you the download. See our <a href="privacy.html">privacy policy</a>.</p>
+      <p id="nl-status" class="status" role="status"></p>
+    </form>
+  </div>
   <p class="footer-copy">© <span id="year">2026</span> YARDSLOVESYOU &lt;3</p>
   <nav class="footer-links" aria-label="Legal">
   <a href="about.html">About</a>
@@ -246,12 +176,14 @@
   <script defer src="media.js?v=20261119b"></script>
 <script defer src="community-core.js?v=20261126h"></script>
 <script defer src="portfolio.js?v=20261126w"></script>
-<script defer src="home-v3.js?v=20261129b"></script>
+<script defer src="product3d.js?v=20261129b"></script>
+<script defer src="orb3d.js?v=20261129b"></script>
+<script defer src="home-v3.js?v=20261129n"></script>
 <script defer src="home-scroll.js?v=20261128a"></script>
 <script defer src="hero.js?v=20261125y"></script>
 <script defer src="hero-audio.js?v=20261128a"></script>
   <script src="cart.js?v=20261117a" defer></script>
-  <script src="nav.js?v=20261117a" defer></script>
+  <script src="nav.js?v=20261129n" defer></script>
   <script src="fx.js?v=20261126h" defer></script>
   <script src="uisound.js?v=20261113m" defer></script>
   <script src="motion.js?v=20261126h" defer></script>

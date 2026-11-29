@@ -227,6 +227,15 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 
   // ---------- Custom beat inquiry (no payment, no upload) ----------
+  // open the collapsed form when the page is reached via #custom-beat (also for in-page links)
+  (function () {
+    if (!inquiryForm) return;
+    const d = inquiryForm.closest("details");
+    if (!d) return;
+    const sync = () => { if (location.hash === "#custom-beat") { d.open = true; const sec = document.getElementById("custom-beat"); if (sec) sec.scrollIntoView(); } };
+    sync();
+    window.addEventListener("hashchange", sync);
+  })();
   if (inquiryForm) {
     inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();

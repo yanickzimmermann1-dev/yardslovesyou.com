@@ -42,3 +42,16 @@
 .up-booked-panel .hint{margin:0}
 .upload-form.is-booked{opacity:.45;pointer-events:none}
 .up-check.is-off{opacity:.45;cursor:not-allowed}
+
+/* Custom beat inquiry (collapsed, on /mixing); moved here from home-v3.css */
+.up-cbx summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;list-style:none;cursor:pointer;min-height:44px}
+.up-cbx summary::-webkit-details-marker{display:none}
+.up-cbx-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.up-cbx h2{font:600 clamp(20px,2.4vw,26px)/1.15 'Archivo',system-ui,sans-serif;letter-spacing:-.4px;margin:0}
+.up-cbx .cb-price{margin:0}
+.up-cbx summary:focus-visible{outline:2px solid #d3a1ce;outline-offset:4px;border-radius:6px}
+.up-cbx[open] form{margin-top:18px}
+.up-cbx .status{margin:0}
+.up-cbx .status.danger{color:#f2c5cf}
+.up-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.up-opts{grid-template-columns:1fr}}
