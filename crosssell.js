@@ -77,7 +77,7 @@
       if (bundle) {
         var sum = list.filter(function (p) { return GUIDES.indexOf(p.id) > -1; }).reduce(function (a, p) { return a + p.price_cents; }, 0);
         var save = sum - bundle.price_cents;
-        intro = save > 0 ? 'All ' + GUIDES.length + ' short guides in one download. Save ' + money(save, bundle.currency) + ' vs. buying separately.' : 'All ' + GUIDES.length + ' short guides in one download.';
+        intro = save > 0 ? 'All ' + GUIDES.length + ' short guides in one download. Save ' + money(save, bundle.currency) + '.' : 'All ' + GUIDES.length + ' short guides in one download.';
         callout = '<div class="xs-bundle"><div><strong>' + esc(bundle.title) + '</strong><span>' + esc(money(bundle.price_cents, bundle.currency)) + '</span></div>' +
           '<div class="xs-actions"><a class="outline" href="' + esc(pageUrl(bundle.id)) + '">View bundle</a>' +
           '<button type="button" class="button" data-cart-add="' + esc(bundle.id) + '" data-cart-title="' + esc(bundle.title) + '" data-cart-price="' + esc(bundle.price_cents) + '" data-cart-currency="' + esc(bundle.currency) + '" data-cart-cover="' + esc(cover(bundle.image_url)) + '"><span class="cart-lbl">Add to cart</span></button></div></div>';
