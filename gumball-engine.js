@@ -17,6 +17,7 @@
  *   - WasmEngine: the real Gumball engine (C++ compiled to WebAssembly, gumball/gumball-engine.wasm) running in a Web Worker
  *     (gumball/gumball-worker.js). Dropped files are decoded here on the main thread and analysed on the device; nothing is uploaded.
  *   - DemoEngine: serves pre-rendered sounds from gumball-demo/ and is only used by the "Try it with demo stems" button.
+ * Field recordings mode: GumballEngine.fieldScan / fieldPcm / fieldWav (see makeWasmEngine); it runs in its own worker and has no demo.
  * window.GumballEngine picks one per scan() (demo track descriptors -> DemoEngine, File objects -> WasmEngine); roll() and getAudio() follow
  * the engine of the last scan. A failed engine start rejects with an Error whose .noRetry is true and .code is "engine-unavailable".
  */
@@ -121,13 +122,23 @@
   };
 
   // ================================================================ WasmEngine
-  var ASSET_V = "20261127d";
+  var ASSET_V = "20261130f";
   var WORKER_URL = "gumball/gumball-worker.js?v=" + ASSET_V;
   var STAGES = ["Reading", "Listening for hits", "Cutting out hits", "Sorting hits"];
   var MAX_IN_FLIGHT = 2;      // tracks decoded / queued for the worker at the same time (keeps memory low)
 
   function engineError(msg, code) { var e = new Error(msg); e.code = code || "engine-failed"; e.noRetry = code === "engine-unavailable"; return e; }
   var UNAVAILABLE = "Your browser could not start the sound engine. It needs a current Chrome, Firefox, Safari or Edge. You can still look around with the demo stems.";
+  var FIELD_UNAVAILABLE = "Your browser could not start the field recordings engine. It needs a current Chrome, Firefox, Safari or Edge.";
+  var FIELD_STAGES = ["Reading", "Removing noise", "Finding sounds", "Sorting sounds"];
+  // plain-English reasons for a rejected room tone (engine codes -11 .. -14)
+  var ROOM_TONE_TEXT = {
+    "-10": "Add a room tone first.",
+    "-11": "The room tone is shorter than 10 seconds. Use at least 10 seconds of the place with nothing happening.",
+    "-12": "Less than 8 seconds of this room tone are usable. Too much of it is loud or has sudden sounds. Record a steadier stretch with nothing happening.",
+    "-13": "The room tone is silent. Check that you picked the right file.",
+    "-14": "The sample rate of the room tone is not supported. Export it as 44.1, 48, 88.2 or 96 kHz."
+  };
 
   // 24-bit stereo PCM WAV (same as the desktop engine writes)
   function encodeWav24(L, R, sr) {
@@ -218,11 +229,14 @@
     } catch (e) { return null; }
   }
 
-  var WasmEngine = (function () {
+  function makeWasmEngine(opts) {
+    opts = opts || {};
+    var UNAVAIL = opts.field ? FIELD_UNAVAILABLE : UNAVAILABLE;
     var worker = null, readyP = null, session = null;       // session: {hitIndex:{id:i}, pcm:{hitId:{L,R,sr}}, variants:{variantId:{L,R,sr}}, lastFlavour:{}}
     var pending = [];                                       // {reject} of everything waiting for the worker
     var cur = { onProgress: null, trackWaiters: {}, sessionWaiter: null, started: null };
     var rollWaiters = {}, reqId = 0;
+    var fsession = null;                                    // field mode: {items:{id:{idx,L,R,sr,denoisable}}, cache:{}, scanPct, lastPct}
 
     function failAll(err) {
       var p = pending; pending = [];
@@ -246,21 +260,25 @@
         case "trackDone": if (cur.trackWaiters[m.index]) { cur.trackWaiters[m.index](); delete cur.trackWaiters[m.index]; } break;
         case "started": if (cur.started) cur.started(); break;
         case "session": if (cur.sessionWaiter) cur.sessionWaiter(m); break;
-        case "rolled": if (rollWaiters[m.reqId]) { rollWaiters[m.reqId].resolve(m); delete rollWaiters[m.reqId]; } break;
+        case "rolled": case "fieldRendered": if (rollWaiters[m.reqId]) { rollWaiters[m.reqId].resolve(m); delete rollWaiters[m.reqId]; } break;
+        case "fieldStarted": if (cur.fieldStarted) cur.fieldStarted(); break;
+        case "fieldUnavailable": killWorker(); failAll(engineError(FIELD_UNAVAILABLE, "engine-unavailable")); break;
+        case "roomTone": if (cur.roomTone) cur.roomTone(m); break;
+        case "fieldSession": if (cur.sessionWaiter) cur.sessionWaiter(m); break;
         case "error":
           if (m.reqId != null && rollWaiters[m.reqId]) { rollWaiters[m.reqId].reject(engineError(m.message)); delete rollWaiters[m.reqId]; }
           else failAll(engineError(m.message));
           break;
-        case "fatal": killWorker(); failAll(engineError(UNAVAILABLE, "engine-unavailable")); break;
+        case "fatal": killWorker(); failAll(engineError(UNAVAIL, "engine-unavailable")); break;
       }
     }
 
     function ensureWorker() {
       if (readyP) return readyP;
-      if (typeof Worker === "undefined" || typeof WebAssembly !== "object") return Promise.reject(engineError(UNAVAILABLE, "engine-unavailable"));
+      if (typeof Worker === "undefined" || typeof WebAssembly !== "object") return Promise.reject(engineError(UNAVAIL, "engine-unavailable"));
       readyP = new Promise(function (resolve, reject) {
         var timer = null;
-        function bad(code) { clearTimeout(timer); killWorker(); reject(engineError(UNAVAILABLE, "engine-unavailable")); }
+        function bad(code) { clearTimeout(timer); killWorker(); reject(engineError(UNAVAIL, "engine-unavailable")); }
         try { worker = new Worker(WORKER_URL); } catch (e) { return bad(); }
         var w = worker;
         w.onmessage = function (ev) {
@@ -274,7 +292,7 @@
           var wasReady = w.onmessage === onMessage;
           killWorker();
           if (wasReady) failAll(engineError("The sound engine stopped unexpectedly. This usually means the tracks need more memory than the browser allows. Try fewer or shorter tracks."));
-          else { clearTimeout(timer); reject(engineError(UNAVAILABLE, "engine-unavailable")); }
+          else { clearTimeout(timer); reject(engineError(UNAVAIL, "engine-unavailable")); }
         };
         timer = setTimeout(function () { bad(); }, 30000);
         w.postMessage({ type: "init" });
@@ -405,8 +423,138 @@
       return Promise.resolve(encodeWav24(p.L, p.R, p.sr));
     }
 
-    return { mode: "wasm", scan: scan, roll: roll, getAudio: getAudio, encodeWav24: encodeWav24 };
-  })();
+
+    // ---------------------------------------------------------------- field mode
+    // fieldScan(roomFile, files, {strength 0..1}, onProgress) -> Promise<session>
+    //   onProgress({index (-1 = room tone), name, progress 0..1, stage})
+    //   session: { strength, roomtone:{valid,duration,used,usable,levelDb}, tracks:[{name,duration,truncated,roles}],
+    //              items:[{id, track, role, band, key, keyKind, keyConf, start, end, dur, loop, denoisable, gain, sr, q, flags, thumb}] }
+    function fieldScan(roomFile, files, fopts, onProgress) {
+      onProgress = onProgress || function () {};
+      fopts = fopts || {};
+      files = Array.prototype.slice.call(files || []);
+      if (!roomFile) return Promise.reject(engineError("Add a room tone first."));
+      if (!files.length) return Promise.reject(engineError("Add at least one recording first."));
+      fsession = null; cur = { onProgress: null, trackWaiters: {}, sessionWaiter: null, started: null, fieldStarted: null, roomTone: null };
+      var strength = Math.max(0, Math.min(1, fopts.strength == null ? 0.6 : +fopts.strength));
+      var names = files.map(function (f, i) { return (f.name || ("Track " + (i + 1))).replace(/\.[^.]+$/, ""); });
+      var stageOf = function (phase) { return FIELD_STAGES[Math.max(0, Math.min(FIELD_STAGES.length - 1, phase | 0))]; };
+      var AC = window.AudioContext || window.webkitAudioContext, ctxs = {};
+      var doneP = [];
+      function closeCtx() { Object.keys(ctxs).forEach(function (k) { var c = ctxs[k]; if (c && c.close) { try { c.close(); } catch (_) {} } }); ctxs = {}; }
+
+      return ensureWorker().then(function (w) {
+        if (!AC) throw engineError("Your browser cannot decode audio files here.");
+        cur.onProgress = function (m) {
+          if (m.index == null || m.index < 0 || m.index >= files.length) return;
+          onProgress({ index: m.index, name: names[m.index], progress: Math.min(0.99, 0.08 + 0.91 * m.progress), stage: stageOf(m.phase) });
+        };
+        var started = track(function (res) { cur.fieldStarted = res; });
+        w.postMessage({ type: "fieldStart", strength: strength, maxPerRole: 12 });
+        return started.then(function () { return w; });
+      }).then(function (w) {
+        onProgress({ index: -1, name: "Room tone", progress: 0.2, stage: "Reading the room tone" });
+        return decodeFile(ctxs, AC, roomFile).catch(function () {
+          throw engineError("“" + roomFile.name + "” could not be read. Try exporting it as a WAV file.");
+        }).then(function (buf) {
+          var nch = Math.min(2, buf.numberOfChannels), frames = Math.min(buf.length, Math.floor(60 * buf.sampleRate)), chans = [];   // the engine uses the first 60 s only
+          for (var c = 0; c < nch; c++) { var a = new Float32Array(frames); buf.copyFromChannel(a, c, 0); chans.push(a); }
+          var rt = track(function (res) { cur.roomTone = res; });
+          onProgress({ index: -1, name: "Room tone", progress: 0.5, stage: "Learning the noise" });
+          w.postMessage({ type: "fieldRoomTone", sr: buf.sampleRate, frames: frames, channels: chans }, chans.map(function (a) { return a.buffer; }));
+          return rt;
+        }).then(function (m) {
+          if (m.rc !== 0) { var e = engineError(ROOM_TONE_TEXT[String(m.rc)] || m.text || "The room tone could not be used.", "room-tone"); e.roomToneCode = m.rc; throw e; }
+          onProgress({ index: -1, name: "Room tone", progress: 1, stage: "Room tone ready" });
+          return w;
+        });
+      }).then(function (w) {
+        var chain = Promise.resolve();
+        files.forEach(function (f, i) {
+          chain = chain.then(function () {
+            return i >= MAX_IN_FLIGHT ? doneP[i - MAX_IN_FLIGHT] : null;
+          }).then(function () {
+            onProgress({ index: i, name: names[i], progress: 0.02, stage: "Reading" });
+            return decodeFile(ctxs, AC, f).catch(function () {
+              throw engineError("“" + f.name + "” could not be read. Try exporting it as a WAV file.");
+            });
+          }).then(function (buf) {
+            var nch = Math.min(2, buf.numberOfChannels), chans = [];
+            for (var c = 0; c < nch; c++) { var a = new Float32Array(buf.length); buf.copyFromChannel(a, c, 0); chans.push(a); }
+            onProgress({ index: i, name: names[i], progress: 0.08, stage: "Reading" });
+            doneP[i] = track(function (res) { cur.trackWaiters[i] = res; });
+            doneP[i].then(function () { onProgress({ index: i, name: names[i], progress: 1, stage: "Done" }); }, function () {});
+            w.postMessage({ type: "track", index: i, name: names[i], sr: buf.sampleRate, frames: buf.length, channels: chans }, chans.map(function (a) { return a.buffer; }));
+          });
+        });
+        return chain.then(function () { return Promise.all(doneP); }).then(function () {
+          closeCtx();
+          var p = track(function (res) { cur.sessionWaiter = res; });
+          w.postMessage({ type: "fieldFinish" });
+          return p;
+        });
+      }).then(function (m) {
+        closeCtx();
+        var js = m.session, items = {};
+        m.items.forEach(function (it, i) { items[it.id] = { idx: i, L: it.L, R: it.R, sr: it.sr, denoisable: !!js.items[i].denoisable }; });
+        fsession = { items: items, cache: {}, scanPct: Math.round(strength * 100), lastPct: -1 };
+        var rt = js.roomtone || {};
+        return {
+          strength: strength,
+          roomtone: { valid: !!rt.valid, duration: rt.duration_seconds, used: rt.used_seconds, usable: rt.usable_seconds, levelDb: rt.level_db },
+          tracks: js.tracks.map(function (t, i) { return { name: names[i] || t.name, duration: t.duration_seconds, truncated: !!t.truncated, roles: t.roles || {} }; }),
+          items: js.items.map(function (h) {
+            return {
+              id: h.id, track: h.track, role: h.role, band: h.band, key: h.key || "", keyKind: h.key_kind || "", keyConf: h.key_conf || 0,
+              start: h.start, end: h.end, dur: h.dur, loop: !!h.loop, denoisable: !!h.denoisable, gain: h.gain_db, sr: h.sample_rate,
+              q: h.q || 0, flags: h.flags || [], thumb: h.thumb
+            };
+          })
+        };
+      }).catch(function (e) {
+        closeCtx();
+        cur.onProgress = null; cur.trackWaiters = {};
+        killWorker();
+        throw e;
+      });
+    }
+
+    function renderOnce(idx, strength) {
+      return ensureWorker().then(function (w) {
+        return track(function (res, rej) {
+          var id = ++reqId; rollWaiters[id] = { resolve: res, reject: rej };
+          w.postMessage({ type: "fieldRender", reqId: id, item: idx, strength: strength, relevel: 0 });
+        });
+      }).then(function (m) { return { L: m.L, R: m.R, sr: m.sr }; });
+    }
+
+    // PCM of one item: variant "den" (denoised at strengthPct 0..100) or "raw" (strength 0). Both keep the item's own gain, so A/B is level matched.
+    function fieldPcm(itemId, variant, strengthPct) {
+      if (!fsession) return Promise.reject(engineError("No sounds yet."));
+      var it = fsession.items[itemId];
+      if (!it) return Promise.reject(engineError("Unknown sound."));
+      var pct = Math.max(0, Math.min(100, Math.round(+strengthPct || 0)));
+      if (!it.denoisable) return Promise.resolve(it);
+      if (variant !== "raw" && pct === fsession.scanPct) return Promise.resolve(it);
+      if (fsession.lastPct !== pct) {   // strength moved: drop renders of other strengths (raw stays)
+        Object.keys(fsession.cache).forEach(function (k) { if (!/\|raw$/.test(k) && k.split("|")[1] !== String(pct)) delete fsession.cache[k]; });
+        fsession.lastPct = pct;
+      }
+      var key = itemId + "|" + (variant === "raw" ? "raw" : pct);
+      if (!fsession.cache[key]) {
+        fsession.cache[key] = renderOnce(it.idx, variant === "raw" ? 0 : pct / 100).catch(function (e) { delete fsession.cache[key]; throw e; });
+      }
+      return fsession.cache[key];
+    }
+    function fieldWav(itemId, variant, strengthPct) {
+      return fieldPcm(itemId, variant, strengthPct).then(function (p) { return encodeWav24(p.L, p.R, p.sr); });
+    }
+
+    return { mode: "wasm", scan: scan, roll: roll, getAudio: getAudio, encodeWav24: encodeWav24, fieldScan: fieldScan, fieldPcm: fieldPcm, fieldWav: fieldWav };
+  }
+  var WasmEngine = makeWasmEngine();
+  var FieldEngine = null;   // a second worker, created on first use, so drum sessions survive a field scan
+  function fieldEngine() { return FieldEngine || (FieldEngine = makeWasmEngine({ field: true })); }
 
   // ================================================================ router
   var active = DemoEngine;
@@ -420,6 +568,11 @@
     },
     roll: function (hitId, seed) { return active.roll(hitId, seed); },
     getAudio: function (hitId, variantId) { return active.getAudio(hitId, variantId); },
-    demoTracks: function () { return DemoEngine.demoTracks(); }
+    demoTracks: function () { return DemoEngine.demoTracks(); },
+    // field recordings mode (always the real engine, no demo)
+    fieldScan: function (roomFile, files, opts, onProgress) { return fieldEngine().fieldScan(roomFile, files, opts, onProgress); },
+    fieldPcm: function (id, variant, strengthPct) { return fieldEngine().fieldPcm(id, variant, strengthPct); },
+    fieldWav: function (id, variant, strengthPct) { return fieldEngine().fieldWav(id, variant, strengthPct); },
+    encodeWav24: encodeWav24
   };
 })();

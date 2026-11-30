@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://audio.yardslovesyou.com https://*.r2.cloudflarestorage.com https://kmekgjllklwrxizqbrac.supabase.co wss://kmekgjllklwrxizqbrac.supabase.co https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1620">
-  <title>Gumball: Free One-Shot Finder & Sample Pack Builder · YARDSLOVESYOU</title>
-  <meta name="description" content="Drop your stems and Gumball finds the kicks, snares, hats and more inside them. Pick your favourites, roll a flavour and download a pack. Free, in your browser.">
+  <title>Gumball: Free One-Shot Finder & Field Recording Pack Builder · YARDSLOVESYOU</title>
+  <meta name="description" content="Drop your stems and Gumball finds the kicks, snares, hats and more. Or switch to Field mode: remove noise from field recordings, find impacts, textures and tonal sounds with their key, and download a pack. Free, in your browser.">
   <link rel="canonical" href="https://yardslovesyou.com/gumball.html">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="favicon.png?v=4" type="image/png" sizes="192x192">
@@ -16,13 +16,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="YARDSLOVESYOU">
-  <meta property="og:title" content="Gumball: free one-shot finder & pack builder · YARDSLOVESYOU">
-  <meta property="og:description" content="Turn your stems into a sample pack. Free, private, in your browser.">
+  <meta property="og:title" content="Gumball: free one-shot finder & field recording pack builder · YARDSLOVESYOU">
+  <meta property="og:description" content="Turn your stems or field recordings into a sample pack. Free, private, in your browser.">
   <meta property="og:url" content="https://yardslovesyou.com/gumball.html">
   <meta property="og:image" content="https://yardslovesyou.com/og-image-v2.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gumball: free one-shot finder & pack builder · YARDSLOVESYOU">
-  <meta name="twitter:description" content="Turn your stems into a sample pack. Free, private, in your browser.">
+  <meta name="twitter:title" content="Gumball: free one-shot finder & field recording pack builder · YARDSLOVESYOU">
+  <meta name="twitter:description" content="Turn your stems or field recordings into a sample pack. Free, private, in your browser.">
   <meta name="twitter:image" content="https://yardslovesyou.com/og-image-v2.jpg">
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
         "@id": "https://yardslovesyou.com/gumball.html#app",
         "name": "Gumball",
         "url": "https://yardslovesyou.com/gumball.html",
-        "description": "Free one-shot finder and sample pack builder. Drop your stems, Gumball finds the kicks, snares, hats and more, you roll a flavour and download a pack. Runs in your browser; your audio is not uploaded.",
+        "description": "Free one-shot finder and sample pack builder with a Field mode for field recordings. Drop your stems, or a room tone and recordings, and Gumball finds the kicks, snares and hats, or removes the noise and finds impacts, textures and tonal sounds with their key. Runs in your browser; your audio is not uploaded.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (web browser)",
         "inLanguage": "en",
@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
   <!-- css-src: styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css mobile.css trust.css acct.css refresh.css logo-area.css gumball.css lab-rack.css unslop.css mobile-space.css -->
-  <link rel="stylesheet" href="css/b-dfbbc596ae.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css mobile.css trust.css acct.css refresh.css logo-area.css gumball.css lab-rack.css unslop.css mobile-space.css">
+  <link rel="stylesheet" href="css/b-996b78c12e.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css mobile.css trust.css acct.css refresh.css logo-area.css gumball.css lab-rack.css unslop.css mobile-space.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body data-area="lab">
@@ -81,8 +81,14 @@
       <a class="back-link" href="/lab#tools" style="margin-top:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m15 6-6 6 6 6"/></svg> Lab</a>
       <p class="eyebrow" style="margin-top:18px"><span class="area-ico" aria-hidden="true"></span>Lab · Free tool</p>
       <h1>Gumball</h1>
-      <p class="muted">Drop your stems and Gumball finds the one-shots hiding in them: kicks, snares, hats, 808s, melodies and more. Pick your favourites, roll a flavour on any of them, and take the pack home.</p>
+      <p class="muted" id="gb-intro">Drop your stems and Gumball finds the one-shots hiding in them: kicks, snares, hats, 808s, melodies and more. Pick your favourites, roll a flavour on any of them, and take the pack home.</p>
     </section>
+
+    <fieldset class="gb-modes" id="gb-modes">
+      <legend class="sr-only">Mode</legend>
+      <label class="gb-mode"><input type="radio" name="gb-mode" value="drums" checked><span>Drums</span></label>
+      <label class="gb-mode"><input type="radio" name="gb-mode" value="field"><span>Field recordings</span></label>
+    </fieldset>
 
     <nav class="up-stepper gb-stepper" id="gb-stepper" aria-label="Progress"><ol>
       <li data-step="1" class="current"><button type="button" class="up-step" aria-current="step"><span class="n"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="l">Add tracks</span></button></li>
@@ -95,16 +101,18 @@
       <!-- ===== Step 1: add tracks ===== -->
       <div class="gb-step" id="gb-s1" aria-labelledby="gb-h1">
         <h2 id="gb-h1" tabindex="-1">Add your tracks</h2>
-        <p class="muted gb-lead">Up to 8 stems, recordings or foley, up to 3 minutes each. Full songs work less well: Gumball is built for single sounds.</p>
 
         <div class="gb-mobile-note" id="gb-mobile-note">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
           <div>
             <h3>Gumball works best on a computer</h3>
-            <p class="muted">That is where your stems are. You can still play with sounds from our Clouds Vol. 01 drum kit here.</p>
+            <p class="muted" id="gb-mobile-text">That is where your stems are. You can still play with sounds from our Clouds Vol. 01 drum kit here.</p>
             <button type="button" class="button" id="gb-demo-m">Play the demo kit</button>
           </div>
         </div>
+
+        <div id="gb-s1-drums">
+        <p class="muted gb-lead">Up to 8 stems, recordings or foley, up to 3 minutes each. Full songs work less well: Gumball is built for single sounds.</p>
 
         <div class="gb-s1-grid">
           <div class="gb-drop-col">
@@ -135,6 +143,98 @@
           <button type="button" class="outline" id="gb-demo">Try it with demo stems</button>
         </div>
         <p class="hint gb-demo-hint">No stems at hand? The demo loads 8 sounds from our drum kit Clouds Vol. 01 so you can try everything right away.</p>
+        </div>
+
+        <div id="gb-s1-field" class="hidden">
+          <p class="muted gf-lead">Add a room tone and up to 8 recordings, up to 3 minutes each. Nothing is uploaded: the analysis runs in your browser.</p>
+
+          <section class="gf-room" aria-labelledby="gf-room-h">
+            <h3 id="gf-room-h">Room tone</h3>
+            <p class="muted">Room tone – at least 10 s of the place with nothing happening. Gumball learns the noise from it and removes it from every track.</p>
+            <label class="gf-room-drop" id="gf-room-drop" for="gf-room-file">
+              <input id="gf-room-file" type="file" accept=".wav,.mp3,.aif,.aiff,.m4a,audio/wav,audio/mpeg,audio/mp4,audio/aiff,audio/x-aiff">
+              <strong>Add the room tone</strong>
+              <span>Drop a file here or click to choose · WAV, MP3, AIFF, M4A</span>
+            </label>
+            <div class="gf-room-slot hidden" id="gf-room-slot"></div>
+            <ul class="gb-errors" id="gf-room-errors" role="alert" aria-label="Problems with the room tone"></ul>
+          </section>
+
+          <div class="gf-grid">
+            <div class="gb-drop-col">
+              <label class="mc-drop gb-drop" id="gf-drop" for="gf-file">
+                <input id="gf-file" type="file" multiple accept=".wav,.mp3,.aif,.aiff,.m4a,audio/wav,audio/mpeg,audio/mp4,audio/aiff,audio/x-aiff">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
+                <strong>Drop your recordings here</strong>
+                <span>or click to choose files · WAV, MP3, AIFF, M4A · up to 3 min each</span>
+                <span class="mc-private">Your files never leave your device. The analysis runs in your browser.</span>
+              </label>
+              <ul class="gb-errors" id="gf-errors" role="alert" aria-label="Problems with your files"></ul>
+            </div>
+            <div class="gb-slots-col">
+              <div class="gb-slots-head"><h3>Your recordings</h3><span class="muted" id="gf-count">0 of 8</span></div>
+              <ol class="gb-slots" id="gf-slots" aria-label="Recording slots"></ol>
+            </div>
+          </div>
+
+          <div class="gf-strength">
+            <label for="gf-strength">Noise removal <output id="gf-strength-val" for="gf-strength">60%</output></label>
+            <input type="range" id="gf-strength" min="0" max="100" step="5" value="60">
+            <p class="hint">Higher removes more noise but can take some life out of quiet sounds. You can change it after the analysis and compare every sound before and after.</p>
+          </div>
+
+          <div class="mc-progress hidden gb-scan" id="gf-scan" aria-live="polite">
+            <div class="progress-head"><span id="gf-scan-text">Analysing …</span><span id="gf-scan-pct">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="gf-scan-fill"></div></div>
+          </div>
+          <p class="mc-error hidden" id="gf-scan-err" role="alert"></p>
+
+          <div class="gf-actions">
+            <button type="button" class="button" id="gf-find" disabled>Analyse recordings</button>
+          </div>
+          <p class="hint gf-find-hint" id="gf-find-hint">Add a room tone and at least one recording to start.</p>
+        </div>
+      </div>
+
+      <!-- ===== Field step 2: pick sounds ===== -->
+      <div class="gb-step hidden" id="gf-s2" aria-labelledby="gf-h2">
+        <div class="gb-head">
+          <div>
+            <h2 id="gf-h2" tabindex="-1">Pick your sounds</h2>
+            <p class="muted gb-lead" id="gf-summary">Found 0 sounds in 0 tracks</p>
+          </div>
+          <button type="button" class="outline" id="gf-back1"><span>Back<span class="gb-opt"> to recordings</span></span></button>
+        </div>
+
+        <p class="gf-note hidden" id="gf-note" role="note"></p>
+
+        <div class="gf-strength gf-strength-bar">
+          <label for="gf-strength2">Noise removal <output id="gf-strength2-val" for="gf-strength2">60%</output></label>
+          <input type="range" id="gf-strength2" min="0" max="100" step="5" value="60">
+          <span class="hint">Sounds are re-rendered as you play or download them.</span>
+        </div>
+
+        <div class="gb-toolbar">
+          <div class="cm-pills" id="gf-chips" role="group" aria-label="Filter by type"></div>
+          <div class="gb-quick">
+            <button type="button" class="outline" id="gf-best"><span>Pick best<span class="gb-opt"> of each group</span></span></button>
+            <button type="button" class="outline" id="gf-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="gb-grid" id="gf-grid" role="list" aria-label="Sounds found"></div>
+        <p class="gb-empty hidden" id="gf-empty">No sounds in this group. Try another filter.</p>
+
+        <details class="gb-keys">
+          <summary>Keyboard shortcuts</summary>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move between sounds</li>
+            <li><kbd>Space</kbd> play or stop</li>
+            <li><kbd>B</kbd> switch between before and after</li>
+            <li><kbd>Enter</kbd> add to or remove from your pack</li>
+            <li><kbd>Esc</kbd> stop playback</li>
+          </ul>
+        </details>
       </div>
 
       <!-- ===== Step 2: pick sounds ===== -->
@@ -301,13 +401,13 @@
   <script defer src="config.js?v=20261114zl"></script>
   <script defer src="products-map.js?v=20261117a"></script>
   <script defer src="media.js?v=20261119b"></script>
-  <script defer src="gumball-engine.js?v=20261127d"></script>
+  <script defer src="gumball-engine.js?v=20261130f"></script>
   <script defer src="vendor/mp4-muxer.min.js?v=20261122a"></script>
   <script defer src="m4a-encode.js?v=20261122a"></script>
   <script defer src="community-core.js?v=20261126h"></script>
   <script defer src="lab-tags.js?v=20261122a"></script>
   <script defer src="lab-upload.js?v=20261125y"></script>
-  <script defer src="gumball.js?v=20261127e"></script>
+  <script defer src="gumball.js?v=20261130f"></script>
   <script src="cart.js?v=20261117a" defer></script>
   <script src="nav.js?v=20261129n" defer></script>
   <script src="motion.js?v=20261130e" defer></script>
