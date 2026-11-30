@@ -60,3 +60,9 @@ body[data-area="home"] footer.site-footer .footer-links{grid-row:3}
 .ft-news-consent:has(input:focus-visible){outline:2px solid #78c7be;outline-offset:2px;border-radius:8px}
 @media(max-width:760px){footer.site-footer .ft-news{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.ft-news-row{flex-direction:column}.ft-news-row .button{width:100%}}
+
+/* Mix Check auf der Startseite (gleiches Tool wie mixcheck.html) */
+.hv3-mc .mc{margin:0}
+.hv3-mc .mc-head .eyebrow{margin:0}
+.hv3-mc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:480px){.hv3-mc .mc{padding:20px}.hv3-mc-actions>*{flex:1 1 100%;text-align:center}}

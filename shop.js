@@ -12,9 +12,12 @@
   const money=(cents,cur)=>(cents/100).toLocaleString("de-CH",{style:"currency",currency:String(cur||cfg.CURRENCY||"CHF").toUpperCase()});
 
   // Preis, optional mit durchgestrichenem Originalpreis (nur wenn höher als der aktuelle Preis)
+  // Ungefährer USD/EUR-Hinweis für internationale Käufer (bezahlt wird in CHF). Kurse wie in upload.js.
+  const FX={USD:1.22,EUR:1.07};
+  const fxHint=p=>String(p.currency||cfg.CURRENCY||"CHF").toUpperCase()!=="CHF"||!(p.price_cents>0)?"":`<small class="price-fx" title="Approximate. You pay in CHF.">≈ $${Math.round(p.price_cents/100*FX.USD)} · €${Math.round(p.price_cents/100*FX.EUR)}</small>`;
   const priceHtml=p=>{
     const was=Number(p.compare_at_cents)>p.price_cents?`<s class="was-price">${money(p.compare_at_cents,p.currency)}</s>`:"";
-    return `<span class="price-wrap">${was}<span class="price">${money(p.price_cents,p.currency)}</span></span>`;
+    return `<span class="price-wrap">${was}<span class="price">${money(p.price_cents,p.currency)}</span>${fxHint(p)}</span>`;
   };
 
   const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;

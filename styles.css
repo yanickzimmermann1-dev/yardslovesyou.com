@@ -890,6 +890,9 @@ body::before{
 .price-wrap{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .was-price{color:var(--muted);font-size:14px;text-decoration:line-through}
 .pd-buy .was-price{font-size:18px}
+/* Ungefährer USD/EUR-Hinweis neben CHF-Preisen (shop.js, product.js) */
+.price-fx{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0;white-space:nowrap;cursor:help}
+.pd-buy .price-fx,.gd-buyrow .price-fx{font-size:13px}
 
 /* Kleine Zeile "Royalty-free" auf der Kachel */
 .product .tag-line{margin-top:8px;color:var(--green);font-size:12px;font-weight:600}

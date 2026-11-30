@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1620">
   <title>yards – Hip-hop &amp; trap producer and mix engineer | YARDSLOVESYOU</title>
-  <meta name="description" content="yards is a hip-hop and trap producer and mix &amp; master engineer from Switzerland. Hear selected work, get tracks mixed and mastered, and find sounds, guides and free tools for producers.">
+  <meta name="description" content="yards is a hip-hop and trap producer and mix &amp; master engineer from Switzerland. Check your mix for free, get tracks mixed and mastered, and find sound kits and guides for producers.">
   <link rel="canonical" href="https://yardslovesyou.com/">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="favicon.png?v=4" type="image/png" sizes="192x192">
@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
   <!-- css-src: fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css playhead.css -->
-  <link rel="stylesheet" href="css/b-ce6460e308.css" data-css="fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css playhead.css">
+  <link rel="stylesheet" href="css/b-f0384d2c15.css" data-css="fx.css styles.css states.css product3d.css home-scroll.css hero.css cart.css skeleton.css footerword.css uisound.css sections.css nextstep.css home-areas.css service-reviews.css mobile.css trust.css home-v2.css acct.css refresh.css logo-area.css portfolio.css home-v3.css unslop.css mobile-space.css playhead.css">
   <script src="fx-gate.js?v=20261113g"></script>
   <script src="playhead-gate.js?v=20261129a"></script>
   <!-- WICHTIG: UMD-Build für globales window.supabase -->
@@ -107,6 +107,78 @@
   <section class="home-section hv3-work" id="work" aria-label="Latest work">
     <div id="work-grid"></div>
     <p class="hv3-allwork"><a class="hv-link" href="work.html">All work <span aria-hidden="true">&rarr;</span></a></p>
+  </section>
+
+  <!-- Mix Check: same tool as mixcheck.html (mixcheck.js + mixcheck-page.js), runs fully in the browser -->
+  <section class="home-section hv3-mc" id="mixcheck" aria-labelledby="mc-title">
+    <div class="mc" id="mix-check">
+      <div class="mc-head">
+        <p class="eyebrow">Free tool · Mix Check</p>
+        <h2 id="mc-title">Is your track ready to drop?</h2>
+        <p class="muted">Drop your mix or master and get an instant check of loudness, peaks, dynamics, tonal balance and stereo image.</p>
+      </div>
+
+      <div class="mc-mode" role="radiogroup" aria-label="What are you checking?">
+        <span class="mc-step">1</span>
+        <span class="mc-mode-label">What are you checking?</span>
+        <div class="mc-toggle">
+          <button type="button" class="active" data-mode="master" role="radio" aria-checked="true">Master</button>
+          <button type="button" data-mode="mix" role="radio" aria-checked="false">Mix <small>(before mastering)</small></button>
+        </div>
+      </div>
+
+      <label class="mc-drop" id="mc-drop" for="mc-file">
+        <input id="mc-file" type="file" accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.m4a">
+        <span class="mc-step">2</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
+        <strong>Drop your track here</strong>
+        <span>or click to choose a file · WAV, MP3, AIFF, FLAC · max. 12 min</span>
+        <span class="mc-private">Your file never leaves your device. The analysis runs in your browser.</span>
+      </label>
+
+      <div class="mc-progress hidden" id="mc-progress" aria-live="polite">
+        <div class="progress-head"><span id="mc-progress-text">Reading your file …</span><span id="mc-progress-pct">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="mc-progress-fill"></div></div>
+      </div>
+      <p class="mc-error hidden" id="mc-error" role="alert"></p>
+
+      <div class="mc-result hidden" id="mc-result">
+        <div class="mc-score">
+          <div class="mc-ring" id="mc-ring"><span id="mc-score-num">0</span><small>/100</small></div>
+          <div>
+            <p class="eyebrow" id="mc-file-name">Your track</p>
+            <h3 id="mc-verdict">Great shape</h3>
+            <p class="muted" id="mc-verdict-text"></p>
+            <div class="hv3-mc-actions">
+              <button type="button" class="outline" id="mc-again">Check another track</button>
+              <a class="button" href="/mixing">Let yards mix or master it</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-tiles" id="mc-tiles"></div>
+
+        <form class="mc-mail" id="mc-mail" novalidate>
+          <div>
+            <h3>Get your full report <span>– free</span></h3>
+            <p class="muted">Every value explained, plus clear tips on what to fix first. Straight to your inbox.</p>
+          </div>
+          <div class="free-kit-form">
+            <label class="sr-only" for="mc-email">Email address</label>
+            <div class="free-kit-row">
+              <input id="mc-email" type="email" placeholder="your@email.com" autocomplete="email" required>
+              <button id="mc-send" class="button" type="submit">Send me the report</button>
+            </div>
+            <label class="consent">
+              <input id="mc-consent" type="checkbox">
+              <span>Yes, also send me new sounds, releases and deals. I can unsubscribe at any time.</span>
+            </label>
+            <p class="hint">We use your email to send you the report. See our <a href="privacy.html">privacy policy</a>.</p>
+            <p id="mc-status" class="status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
   </section>
 
   <!-- Three areas. The shop tile shows the newest published product in 3D (home-v3.js, fails quietly) -->
@@ -177,6 +249,8 @@
   <script defer src="media.js?v=20261119b"></script>
 <script defer src="community-core.js?v=20261126h"></script>
 <script defer src="portfolio.js?v=20261126w"></script>
+<script defer src="mixcheck.js?v=20261114n"></script>
+<script defer src="mixcheck-page.js?v=20261122a"></script>
 <script defer src="product3d.js?v=20261129b"></script>
 <script defer src="orb3d.js?v=20261129b"></script>
 <script defer src="home-v3.js?v=20261129n"></script>
@@ -187,7 +261,7 @@
   <script src="nav.js?v=20261129n" defer></script>
   <script src="fx.js?v=20261126h" defer></script>
   <script src="uisound.js?v=20261113m" defer></script>
-  <script src="motion.js?v=20261126h" defer></script>
+  <script src="motion.js?v=20261130a" defer></script>
   <script src="thread.js?v=20261115a" defer></script>
   <script src="nextstep.js?v=20261125y" defer></script>
   <script src="reveal.js?v=20261119e" defer></script>

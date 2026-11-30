@@ -14,6 +14,9 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
   // Dateiname im Bucket "coverart-products" -> öffentliche URL (volle URLs bleiben unverändert)
   const media=u=>{ const r=/^https:\/\//i.test(u)?u:db.storage.from("coverart-products").getPublicUrl(u).data.publicUrl; return window.YLYMedia?YLYMedia.url(r):r; };
   const money=(cents,cur)=>(cents/100).toLocaleString("de-CH",{style:"currency",currency:String(cur||cfg.CURRENCY||"CHF").toUpperCase()});
+  // Ungefährer USD/EUR-Hinweis (bezahlt wird in CHF). Kurse wie in shop.js / upload.js.
+  const FX={USD:1.22,EUR:1.07};
+  const fxHint=p=>String(p.currency||cfg.CURRENCY||"CHF").toUpperCase()!=="CHF"||!(p.price_cents>0)?"":`<small class="price-fx" title="Approximate. You pay in CHF.">≈ $${Math.round(p.price_cents/100*FX.USD)} · €${Math.round(p.price_cents/100*FX.EUR)}</small>`;
   const paragraphs=t=>String(t||"").trim().split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
 
   const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -140,7 +143,7 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
           <p class="muted">${esc(p.description||"Digital download as ZIP file.")}</p>
           ${chips.length?`<ul class="pd-specs">${chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
           <div class="pd-buy">
-            <span class="price-wrap">${was}<span class="price">${price}</span></span>
+            <span class="price-wrap">${was}<span class="price">${price}</span>${fxHint(p)}</span>
             <button class="button" id="buy-btn" type="button">Buy now</button>
             ${cartBtn("outline","add-cart-btn",p,images)}
           </div>
@@ -242,6 +245,7 @@ function trustLine(p,compact){const t=['Instant download',p&&p.royalty_free?'Roy
       </div>`;
     window.renderGuide(p,{root:$("guide-root"),images,price,was,esc,media,paragraphs,faq:faqFor(p),buy,cartAttrs:cartAttrs(p,images),track:(n,d)=>{ window.ylyTrack&&ylyTrack(n,d); }});
     root.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",buy));
+    { const fx=fxHint(p); if(fx) root.querySelectorAll("#guide-root .price-wrap").forEach(w=>w.insertAdjacentHTML("beforeend",fx)); }
     const gNote=root.querySelector(".gd-hero .gd-note"); if(gNote) gNote.insertAdjacentHTML("afterend",MIX_LINE);
     setupSticky(); promoNote();
     loadReviews(p);
