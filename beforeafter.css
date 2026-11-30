@@ -1,6 +1,9 @@
 /* Before / After player ("Hear the difference") */
 [data-beforeafter][hidden]{display:none!important}
 .ba-section{margin:0 0 var(--sec-gap,90px)}
+/* Platz reservieren, bis beforeafter.js die Daten hat (verhindert Layout Shift / CLS) */
+.ba-section.is-pending{min-height:577px}
+@media(max-width:720px){.ba-section.is-pending{min-height:468px}}
 .ba-section .section-head{margin-bottom:22px}
 .ba-sub{margin:0;color:var(--muted);line-height:1.55}
 .ba-compact{margin:0 0 40px}
