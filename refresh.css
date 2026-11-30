@@ -30,9 +30,6 @@ body .next-step .ns-actions a.button[data-tone]:hover{
   box-shadow:0 0 0 1px rgba(222,182,238,.5),0 14px 34px -10px rgba(188,160,233,.85),0 0 40px -6px rgba(222,182,238,.6);
 }
 
-/* ---------- 3. Less decoration ---------- */
-/* Left-gutter "thread" line (thread.js) and the marquee band (marquee.js). */
-.thread,.mq-band{display:none}
 
 /* ---------- 4. Faster scroll reveals (everything visible within ~0.35s) ---------- */
 /* Wrapped in no-preference so the reduced-motion rules (transition:none) keep winning. */

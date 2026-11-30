@@ -33,7 +33,7 @@
   .yly-toast{bottom:calc(var(--tabbar-space,64px) + 14px)}
 
   /* readable small print (>=13px body text, >=12px labels) */
-  .hint,.fineprint,small,.footer-copy,#year,.opt-approx,#rates-note,.mc-private,.mc-eyebrow,.up-link,.sp-hint,.cp-link,.bl-hint,#file-hint,#drop-next,#et-board-date,.tag-line,.pl-seed,.pl-n,.pl-sub{font-size:13px}
+  .hint,.fineprint,small,.footer-copy,#year,.mc-private,.mc-eyebrow,.up-link,.sp-hint,.cp-link,.bl-hint,#file-hint,#drop-next,#et-board-date,.tag-line,.pl-seed,.pl-n,.pl-sub{font-size:13px}
   .eyebrow,.ar-tag,.badge,.gd-card-tag,#et-daily-no,.pl-role{font-size:12px}
   .pl-seg button{font-size:12px}
   .cart-lbl,#sticky-buy-btn{font-size:14px}
@@ -65,13 +65,10 @@
   h2{font-size:clamp(24px,7.4vw,30px);line-height:1.12}
   .hero-actions .button,.hero-actions .outline{min-height:50px}
 }
-@media(max-width:720px){
-  .topbar>.uis-btn,.topbar>.uis-btn:not(.uis-float){width:44px;height:44px}
-}
 
 /* ---- phones: final text floors + remaining tap targets ---- */
 @media(max-width:720px){
-  body .footer-copy,body .product-link p,body .pd-specs li,body .trust span,body .opt,body .opt-approx,body .up-approx,body .gd-card-tag,body .cm-chord span,body .pl-field span,body .pl-field strong,body .cm-bpm span,body .cm-bpm strong,body .cm-key-row span,body .ed-tools button,body .ed-snap,body .license-badge,body .mc-private,body kbd{font-size:13px !important}
+  body .footer-copy,body .product-link p,body .pd-specs li,body .trust span,body .opt,body .up-approx,body .gd-card-tag,body .cm-chord span,body .pl-field span,body .pl-field strong,body .cm-bpm span,body .cm-bpm strong,body .cm-key-row span,body .ed-tools button,body .ed-snap,body .license-badge,body .mc-private,body kbd{font-size:13px !important}
   body button small,body .gd-card-tag,body .tag-line{font-size:12px !important}
   body .cm-chord span{font-size:12px !important}
   /* text links: bigger hit area without changing line height */

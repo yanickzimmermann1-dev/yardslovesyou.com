@@ -23,7 +23,6 @@
 @media(max-width:720px){
   .topbar>.acct-link{width:44px;height:44px;padding:0;justify-content:center;margin-left:auto;background:rgba(35,28,42,.62);border-color:#ffffff1a}
   .topbar>.acct-link .acct-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .topbar>.acct-link~.uis-btn{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.acct-link{transition:none}}
 

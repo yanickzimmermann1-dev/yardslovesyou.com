@@ -23,12 +23,11 @@
   html{scroll-padding-top:calc(var(--topbar-h) + 12px)}
 
   /* round header buttons: 36px visual, 44px touch area via invisible ::after */
-  .topbar>.uis-btn,.topbar>.uis-btn:not(.uis-float),.topbar>.cart-btn:not(.cart-float),.topbar>.acct-link{width:36px;height:36px}
-  .topbar>.uis-btn svg,.topbar>.cart-btn:not(.cart-float) svg,.topbar>.acct-link svg{width:18px;height:18px}
-  .topbar>.uis-btn::after,.topbar>.cart-btn:not(.cart-float)::after,.topbar>.acct-link::after{content:"";position:absolute;inset:-4px}
+  .topbar>.cart-btn:not(.cart-float),.topbar>.acct-link{width:36px;height:36px}
+  .topbar>.cart-btn:not(.cart-float) svg,.topbar>.acct-link svg{width:18px;height:18px}
+  .topbar>.cart-btn:not(.cart-float)::after,.topbar>.acct-link::after{content:"";position:absolute;inset:-4px}
 
-  /* shop category bar: tight sticky row, one scrollable line, chips 36px visual / 44px hit */
-  .cat-bar{top:var(--topbar-h);margin:0 -16px 14px;padding:4px 16px}
+  /* shop category chips: one scrollable line, 36px visual / 44px hit */
   .cat-scroll{flex-wrap:nowrap;gap:4px;padding:4px;overflow-x:auto;overflow-y:hidden}
   .cat-chip{position:relative;min-height:36px;padding:0 14px;font-size:13px;gap:6px}
   .cat-chip::after{content:"";position:absolute;inset:-4px -2px}
@@ -62,7 +61,7 @@
   /* Card CTA rows (home area cards, free strip, free packs, kit cards) */
   .ar-actions{gap:8px 12px;padding-top:4px}
   .ar-actions .button{width:auto}
-  .free-strip .button,.free-band .button,.hv-free .button,.hv-prod-actions .button,.hv-prod-actions .outline{width:auto}
+  .free-band .button,.hv-free .button,.hv-prod-actions .button,.hv-prod-actions .outline{width:auto}
   .hv-prod-actions{gap:8px}
   .fp-body .button{width:auto;align-self:flex-start}
   .fp-sug-form .button{align-self:flex-start;margin-top:0}
@@ -240,9 +239,6 @@
   body[data-area="service"] .service-option .opt>span:nth-child(3){grid-column:1 / -1;font-size:12px;line-height:1.35;min-width:0}
   body[data-area="service"] .service-option .opt>span:nth-child(2){grid-row:2}
   body[data-area="service"] .service-option .opt>span:nth-child(3){grid-row:3}
-  /* approx currency line: only for the selected card (JS fills it, :empty already hidden by upload-pink.css) */
-  body[data-area="service"] .service-option .opt .opt-approx{grid-column:1 / -1;grid-row:4;margin:1px 0 0;font-size:12px !important;line-height:1.3}
-  body[data-area="service"] .service-option input:not(:checked) + .opt .opt-approx{display:none}
   .service-picker+.up-slots,.up-slots{margin-top:8px}
 
   /* ---- Mix-check questionnaire: compact option rows (JS builds .mc-opt > .mc-ico + .mc-t > strong + .mc-d) ---- */

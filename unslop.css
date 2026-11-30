@@ -49,7 +49,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 }
 @keyframes usFade{from{opacity:0}}
 .hx-hear svg{animation:none!important}
-.hx-primary::after,.hx-ghost::after{content:none!important;display:none!important;animation:none!important}
+.hx-primary::after{content:none!important;display:none!important;animation:none!important}
 /* old generic hero entrance (styles.css heroIn: slide + blur) → none */
 html.js-motion .hero h1,html.js-motion .hero .eyebrow,html.js-motion .hero .muted,html.js-motion .hero .hero-actions{animation:none!important}
 
@@ -74,15 +74,14 @@ body .next-step .ns-actions a.button[data-tone]:hover,
 .button:disabled,.button[disabled],.button[aria-disabled="true"]{opacity:.55;background:var(--accent)!important}
 .hero.hx .hx-primary{padding:14px 26px}
 
-.outline,a.outline,button.outline,.hero.hx .hx-ghost,body .next-step .ns-actions a.outline[data-tone]{
+.outline,a.outline,button.outline,body .next-step .ns-actions a.outline[data-tone]{
   background:transparent!important;color:var(--text)!important;border:1px solid var(--line-strong)!important;
   box-shadow:none!important;transform:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.outline:hover,a.outline:hover,button.outline:hover,.hero.hx .hx-ghost:hover,body .next-step .ns-actions a.outline[data-tone]:hover{
+.outline:hover,a.outline:hover,button.outline:hover,body .next-step .ns-actions a.outline[data-tone]:hover{
   background:var(--surface-hi)!important;border-color:var(--accent)!important;box-shadow:none!important;transform:none!important}
 .outline:active{box-shadow:none!important}
-.ripple{display:none!important}
 /* small round accent markers (step numbers, play buttons): flat, no glow */
-.hv-n,.steps li::before,.et-n{background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:none!important}
+.hv-n,.et-n{background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:none!important}
 .play-btn,.bl-play,.ba-play{background:var(--accent)!important;color:var(--accent-ink);box-shadow:none!important;filter:none}
 .ba-play.playing,.bl-play.playing,.et-play.is-playing{animation:none!important}
 .ba-thumb,.et-ab-thumb,.et-ab[data-side="B"] .et-ab-thumb{background:var(--accent)!important;box-shadow:0 2px 6px rgba(0,0,0,.45)!important}
@@ -98,8 +97,8 @@ nav[aria-label="Main"] a.active,nav[aria-label="Main"] a[aria-current="page"],
 .topbar nav[aria-label="Main"] a.active,.topbar nav[aria-label="Main"] a[aria-current="page"]{
   color:var(--accent)!important;background:rgba(var(--accent-rgb),.12)!important;box-shadow:none!important}
 .nav-dd-panel{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 12px 28px -12px rgba(0,0,0,.7)!important}
-.cart-btn,html body .cart-btn,.cart-btn.cart-float,.uis-btn{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-.cart-btn:hover,.uis-btn:hover{border-color:var(--accent)!important;color:var(--accent)}
+.cart-btn,html body .cart-btn,.cart-btn.cart-float{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.cart-btn:hover{border-color:var(--accent)!important;color:var(--accent)}
 .cart-btn.pulse{animation:none!important}
 .cat-scroll{background:var(--surface)!important;border:1px solid var(--line)!important}
 .pd-sticky{background:#1b1620!important;border-top:1px solid var(--line)}
@@ -123,9 +122,9 @@ nav[aria-label="Main"] a.active,nav[aria-label="Main"] a[aria-current="page"],
    ===================================================================== */
 .track,.product,.service-card,.cp,.free-kit,.mc-mail,.bl-unlock,.yly-state,.sk-card,
 .ep-card,.ns-box,body .next-step .ns-box[data-tone],.ar-card,.free-band,.promo-band,.ba-card,.hv-price,.hv-best,
-.sp-row,.free-strip,.mc-card,.mc-rec,.fp-card-form,.fp-suggest,.upfx-card,.ab-quote,
+.sp-row,.mc-card,.mc-rec,.fp-card-form,.fp-suggest,.upfx-card,.ab-quote,
 .card,.ui-card,.mc,.drop,.bl-cta,.about-box,.acc-card,.st-card,.tr-card,.upload-card,.hv-prod-box,.sr-card,.fp-card,.lab-mini,
-.hv-steps li,.steps li,.et-mode,.et-mode-daily,#et-setup,#et-game,#et-result,.et-cta,.gd-card.is-free,.gd-final,.gd-tip{
+.hv-steps li,.et-mode,.et-mode-daily,#et-setup,#et-game,#et-result,.et-cta,.gd-card.is-free,.gd-tip{
   background:var(--surface)!important;border:1px solid var(--line)!important;
   box-shadow:none!important;transform:none!important}
 .track:hover,.product:hover,.service-card:hover,.cp:hover,.ep-card:hover,.ep-card:focus-within,.ar-card:hover,.ar-card:focus-within,
@@ -171,7 +170,6 @@ footer.site-footer .footer-social a:hover,footer.site-footer .footer-social a:fo
 /* =====================================================================
    7. Motion noise off (decorative only). Functional motion stays: loading spinners, player state, menus, reveals.
    ===================================================================== */
-.thread,.bg-blur,.fx-burst,.fx-layer,.fx-p{display:none!important}
 .live-dot,.et-streak.hot .et-flame,.gd-float,.tk li.now .dot,li.current.busy .up-step .n{animation:none!important}
 .tk li.now .dot{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.25)!important}
 li.current .up-step .n{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)!important}
@@ -237,7 +235,7 @@ html:not(.intro-on) .hero.hx .hx-tilt,html:not(.intro-on) .hero.hx .hx-wave{opac
 .ab-quote,.et-viz-wrap,.mc-dot,.free-kit,.sk-card,.sp-row{background-image:none!important}
 .et-viz-wrap{background:#1a151f!important}
 .product-free .free-cover,.pd-thumbs .pd-thumb-3d{background:var(--surface-hi)!important}
-.mc-dot.is-now,.gd-track::after,.et-env i,.et-bars i{background:var(--accent)!important;box-shadow:none!important}
+.mc-dot.is-now,.et-env i,.et-bars i{background:var(--accent)!important;box-shadow:none!important}
 .et-bars>div:last-child i{background:var(--line-strong)!important}
 .et-rail::before,.et-strip.pan .et-rail::before{background:var(--line-strong)!important}
 .upfx-fill,.et-prog.dots i.cur{background:var(--accent)!important}
@@ -257,14 +255,14 @@ html:not(.intro-on) .hero.hx .hx-tilt,html:not(.intro-on) .hero.hx .hx-wave{opac
 
 /* 11c Motion only on interaction: no looping pulses, shine or breathing (spinners while loading stay) */
 .ba-play.playing,.bl-play.playing,.et-play.is-playing,.sm-pin.on .ring,.live-dot,.hx-hear svg,.gd-float,
-.tk li.now .dot,li.current.busy .up-step .n,.thread .th-halo,.et-streak.hot .et-flame,.skeleton .sk::after{animation:none!important}
+.tk li.now .dot,li.current.busy .up-step .n,.et-streak.hot .et-flame,.skeleton .sk::after{animation:none!important}
 .sm-pin.on .ring{opacity:.35}
 .is-loading .et-qtext{animation:none!important;opacity:.6}
 
 /* 11d Radius scale. Round things stay round; everything else was normalised at source (cards 10, controls 8). */
 .cart-badge,.ba-box,.mc-dot,.rv-bar,.rv-bar i,.upfx-bar,.upfx-fill,.cp-like,.cp-icon,.live-dot,.et-n,.hv-n{border-radius:999px}
 .ba-box::after,.ba-box i{border-radius:50%}
-.button,.outline,a.button,a.outline,button.button,button.outline,.mc-go,.et-play.button,.cart-checkout,.hero.hx .hx-primary,.hero.hx .hx-ghost{border-radius:8px}
+.button,.outline,a.button,a.outline,button.button,button.outline,.mc-go,.et-play.button,.cart-checkout,.hero.hx .hx-primary{border-radius:8px}
 .et-play,.play-btn,.bl-play,.ba-play{border-radius:50%}
 .rv-count,.adm-tile .rv-count,.cat-n{border-radius:6px}
 /* images, covers, artwork: 3px */

@@ -12,9 +12,12 @@
   'use strict';
   var cfg = window.APP_CONFIG || {};
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-beforeafter]'));
-  if (!sections.length || !cfg.SUPABASE_URL || String(cfg.SUPABASE_URL).indexOf('https://') !== 0) return;
+  // Reservierten Platz wieder freigeben (Sektion ausblenden), wenn es nichts anzuzeigen gibt
+  function giveUp() { sections.forEach(function (s) { s.classList.remove('is-pending'); s.removeAttribute('aria-busy'); if (!s.firstChild) s.hidden = true; }); }
+  if (!sections.length) return;
+  if (!cfg.SUPABASE_URL || String(cfg.SUPABASE_URL).indexOf('https://') !== 0) { giveUp(); return; }
   var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC || !window.fetch) return;
+  if (!AC || !window.fetch) { giveUp(); return; }
 
   var BUCKET = 'coverart-products';
   var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -120,6 +123,7 @@
       '</div>';
     root.setAttribute('aria-labelledby', tid);
     root.hidden = false;
+    root.classList.remove('is-pending'); root.removeAttribute('aria-busy');
     root.classList.toggle('ba-compact', compact);
 
     var $ = function (s) { return root.querySelector(s); };
@@ -466,9 +470,9 @@
 
   // ---------- Start ----------
   fetchRows().then(function (rows) {
-    if (!rows.length) return;
-    sections.forEach(function (s, i) { try { mount(s, rows, i); } catch (e) { s.hidden = true; } });
+    if (!rows.length) { giveUp(); return; }
+    sections.forEach(function (s, i) { try { mount(s, rows, i); } catch (e) { s.hidden = true; s.classList.remove('is-pending'); } });
     // The section is hidden until the data arrives, so the browser could not jump to #hear on load: do it now (e.g. /mixing#hear)
     if (location.hash === '#hear') { var t = document.getElementById('hear'); if (t && !t.hidden) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
-  }).catch(function () {});
+  }).catch(giveUp);
 })();

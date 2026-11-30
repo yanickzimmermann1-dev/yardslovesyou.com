@@ -19,9 +19,6 @@
   html.ph-on .hero.hx .hx-cta>*{animation:ph-rise 260ms ease-out 650ms backwards!important}
   html.ph-on .hero.hx .hx-cta>*:nth-child(2){animation-delay:710ms!important}
   html.ph-on .hero.hx .hx-cta>*:nth-child(3){animation-delay:770ms!important}
-  /* "Play a beat": one outline highlight (border-color is !important elsewhere, so use outline) */
-  html.ph-on .hero.hx .hx-cta>.hx-ghost{outline:1px solid transparent;outline-offset:0;
-    animation:ph-rise 260ms ease-out 770ms backwards,ph-ping 600ms ease-in-out 820ms both!important}
 }
 @keyframes ph-clip{
   from{clip-path:inset(-14% calc(100% - 4px) -14% -10px)}
@@ -30,4 +27,3 @@
 @keyframes ph-move{from{left:0%}to{left:100%}}
 @keyframes ph-fade{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes ph-rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-@keyframes ph-ping{0%,100%{outline-color:transparent}45%{outline-color:var(--accent)}}

@@ -763,37 +763,6 @@ body::before{
   .about-box{grid-template-columns:1fr;padding:22px}
 }
 
-/* Upload: Ablauf in Schritten */
-.steps{
-  list-style:none;
-  padding:0;
-  margin:0 0 28px;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  counter-reset:step;
-}
-.steps li{
-  counter-increment:step;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:16px;
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-}
-.steps li::before{
-  content:counter(step);
-  display:inline-flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;
-  background:var(--purple);color:#231c2a;
-  font:700 13px 'Archivo';
-  margin-bottom:10px;
-}
-.steps strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
-@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
-
 /* Upload-Formular */
 .upload-card{
   background:var(--panel);
@@ -1558,17 +1527,6 @@ main.wrap{position:relative}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Seitenübergänge: fx.js (Blackout), kein @view-transition */
-
-/* Hintergrund: unscharfe Ebene, die beim Scrollen eingeblendet wird */
-.bg-blur{
-  position:fixed;inset:-40px;z-index:-1;pointer-events:none;opacity:0;
-  background:
-    linear-gradient(rgba(27,22,32,.62),rgba(27,22,32,.86)),
-    url("bg-clean-v2-960.jpg") center / cover no-repeat;
-  filter:blur(22px) saturate(1.15);
-  will-change:opacity;
-}
 /* Schallwellen-Leiste oben (Scroll-Fortschritt) */
 .wavebar{position:fixed;top:0;left:0;width:100%;height:12px;z-index:100;pointer-events:none;background:#000000;display:block}
 @media (max-width:720px){.wavebar{height:10px}}
@@ -1603,16 +1561,8 @@ html{scroll-behavior:smooth}
 .bl-play.playing{animation:breathe 1.6s ease-in-out infinite}
 @keyframes breathe{50%{box-shadow:0 0 0 10px rgba(188,160,233,0),0 0 28px 2px rgba(188,160,233,.45)}}
 
-/* Wellen-Effekt beim Drücken (motion.js) */
-.ripple{
-  position:absolute;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 60%);
-  transform:scale(0);animation:ripple .6s var(--smooth) forwards;
-}
-@keyframes ripple{to{transform:scale(1);opacity:0}}
-
 /* ---------- Karten: grösser gerundet, Licht folgt der Maus ---------- */
-.product,.track,.service-card,.cp,.free-nav a,.mc,.drop,.free-kit,.bl,.cm,.bl-cta,.about-box,.upload-card,.acc-card,.pf-head,.steps li,.admin-panel,.pd-preview,.pd-features li,.mc-tile,.cm-chord{
+.product,.track,.service-card,.cp,.free-nav a,.mc,.drop,.free-kit,.bl,.cm,.bl-cta,.about-box,.upload-card,.acc-card,.pf-head,.admin-panel,.pd-preview,.pd-features li,.mc-tile,.cm-chord{
   border-radius:var(--r-card);
 }
 .product,.cp,.free-nav a,.track{
@@ -1669,10 +1619,6 @@ html.js-motion .hero .hero-actions{animation-delay:.32s}
   .bl-cell.on,.cp-like.liked,.bl-play.playing,.live-pill.visible{animation:none}
   .button:hover,.outline:hover{transform:none}
 }
-
-/* Partikel-Burst (.gen-btn, motion.js) */
-.fx-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
-.fx-p{position:absolute;border-radius:50%;will-change:transform,opacity}
 
 /* =====================================================================
    MOBILE
@@ -1742,7 +1688,6 @@ html.js-motion .hero .hero-actions{animation-delay:.32s}
   .product-grid,.track-grid,.cp-list,.service-grid{grid-template-columns:1fr;gap:14px}
   .free-nav{grid-template-columns:1fr;gap:12px}
   .mc-tiles{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
   .cm-settings{grid-template-columns:1fr}
   .product h3{overflow-wrap:anywhere}
   .product .price-row{flex-wrap:wrap;gap:8px}
@@ -1774,8 +1719,6 @@ html.js-motion .hero .hero-actions{animation-delay:.32s}
 /* =====================================================================
    SHOP-KATEGORIEN: Filterleiste, Gruppen, Brotkrumen
    ===================================================================== */
-.cat-bar[hidden]{display:none}
-.cat-bar{position:sticky;top:78px;z-index:4;margin:0 -10px 26px;padding:10px 10px}
 .cat-scroll{
   display:flex;gap:6px;width:max-content;max-width:100%;padding:5px;
   background:rgba(31,25,37,.72);border:1px solid #ffffff1a;border-radius:8px;
@@ -1806,7 +1749,6 @@ html.js-motion .hero .hero-actions{animation-delay:.32s}
 .crumbs ~ .back-link{display:none}
 
 @media(max-width:720px){
-  .cat-bar{top:56px;margin:0 -16px 20px;padding:8px 16px}
   .cat-scroll{width:auto;max-width:none}
   .crumbs{margin-top:22px}
 }
@@ -1841,7 +1783,6 @@ html.js-motion .hero .hero-actions{animation-delay:.32s}
   .topbar nav[aria-label="Main"]{margin-left:auto;margin-right:0}
   .topbar nav[aria-label="Main"] a{padding:9px 9px;gap:5px}
   html .topbar>.cart-btn:not(.cart-float){right:calc(clamp(16px,2.5vw,24px) + 54px)}
-  html .topbar>.uis-btn:not(.uis-float){right:clamp(16px,2.5vw,24px)}
 }
 
 /* Shop-Dropdown (nav.js) */
@@ -1992,13 +1933,11 @@ footer.site-footer .footer-social svg{display:block;width:22px;height:22px}
 }
 .button:hover::after,.button::after{animation:none !important;display:none !important}
 .cp-like.liked,.bl-play.playing{animation:none !important}
-.ripple,.fx-p,.fx-layer{display:none !important}
 .button:hover{background:linear-gradient(135deg,#c7afec,#dac5f2)}
 .button:focus-visible,.outline:focus-visible,.gen-btn:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 
 /* Kontrast: Nav-Pille, Warenkorb und Ghost-Button ohne Blur, deckend mit klarem Rand */
 html body .topbar nav[aria-label="Main"],html body .cart-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:#261f2d;border-color:rgba(255,255,255,.22)}
-html body .hero.hx .hx-ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;border-color:rgba(188,160,233,.7)}
 html body .cart-btn:hover{background:#2e2537;border-color:rgba(255,255,255,.32)}
 /* Shop-Dropdown: eine einheitliche Pille (keine Abstufung zwischen Link und Pfeil) */
 @media(min-width:721px){
@@ -2010,9 +1949,4 @@ html body .pd-main.pd-clear{background:none !important;border:0 !important;box-s
 /* Honeypot-Feld (Spamschutz) unsichtbar, aber fuer Bots im Formular */
 .up-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 
-/* Mixing-Seite: Preise direkt im Hero (Klick waehlt den Service vor) */
-.up-prices{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 14px}
-.up-prices a{display:inline-flex;align-items:baseline;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px;color:var(--muted);transition:border-color .2s,color .2s}
-.up-prices a:hover,.up-prices a:focus-visible{border-color:var(--purple);color:var(--text)}
-.up-prices b{color:var(--text);font:600 14px 'Archivo',sans-serif}
 #upload-form{scroll-margin-top:100px}

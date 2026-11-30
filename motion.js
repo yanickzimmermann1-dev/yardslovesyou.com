@@ -189,6 +189,8 @@
               if (el.classList.contains('hero')) continue;
               if (el.hasAttribute('data-hs')) continue; // home-scroll.js animiert dieses Element selbst
               if (el.closest(RV_SKIP)) continue;
+              // Tab im Hintergrund: nichts verstecken (IntersectionObserver/rAF laufen dort verzögert -> leere Karten)
+              if (doc.hidden) { inView.push(el); continue; }
               // Elemente im ersten Viewport starten im Endzustand (kein Einblenden/Verschieben)
               if (initialScan || performance.now() < 3000) {
                 var br = el.getBoundingClientRect();
@@ -227,15 +229,19 @@
           new MutationObserver(queueScan).observe(body, { childList: true, subtree: true });
         } catch (e) {}
 
-        // Sicherheitsnetz: sichtbare Elemente nie versteckt lassen
-        setTimeout(function () {
+        // Sicherheitsnetz: sichtbare Elemente nie versteckt lassen (nach dem Laden, beim Scrollen, beim Zurückkehren in den Tab)
+        var revealVisible = function () {
           try {
             var hidden = doc.querySelectorAll('.rv:not(.in)');
             for (var i = 0; i < hidden.length; i++) {
               if (hidden[i].getBoundingClientRect().top < window.innerHeight) hidden[i].classList.add('in');
             }
           } catch (e) {}
-        }, 2500);
+        };
+        setTimeout(revealVisible, 1200);
+        var rvT = null;
+        window.addEventListener('scroll', function () { if (rvT) return; rvT = setTimeout(function () { rvT = null; revealVisible(); }, 250); }, { passive: true });
+        doc.addEventListener('visibilitychange', function () { if (!doc.hidden) revealVisible(); });
       }
     }
 
