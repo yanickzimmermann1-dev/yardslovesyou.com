@@ -38,9 +38,6 @@ body .next-step .ns-actions a.button[data-tone]:hover{
 /* Wrapped in no-preference so the reduced-motion rules (transition:none) keep winning. */
 @media (prefers-reduced-motion:no-preference){
   html.js-motion .rv{transition:opacity .28s var(--smooth,ease),transform .28s var(--smooth,ease)}
-  .rvl-go .rvl-in{transition-duration:.3s;transition-delay:calc(var(--i,0)*25ms)}
-  .rvl-eb{transition:opacity .3s ease,letter-spacing .3s ease}
-  .rvl-d>span{transition-duration:.35s;transition-delay:calc(var(--i,0)*20ms)}
   .ns-rv{transition-duration:.3s;transition-delay:calc(var(--i,0)*25ms)}
   html.bu-on img.bu{transition-duration:.3s}
 }

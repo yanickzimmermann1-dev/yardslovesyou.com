@@ -22,7 +22,7 @@
   const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   const skCard='<article class="product sk-card" aria-hidden="true"><div class="sk sk-cover"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line w60"></div><div class="sk sk-price"></div></article>';
   $("products").innerHTML=skCard.repeat(2); $("products").setAttribute("aria-busy","true");
-  let products=[], cats=[], sel=null; // cats: nur Kategorien mit Produkten
+  let products=[], cats=[]; // cats: nur Kategorien mit Produkten
 
   // 3D-Modell (Spalte model3d, jsonb) – ohne Spalte/Wert bleibt alles wie bisher
   const model=p=>{
@@ -104,17 +104,18 @@
     return kit+samples;
   };
   const freeN=()=>guideSlug()?FREE_N:1;
+  // Free-Kit-Formular nur im Dialog (oeffnet ueber "Get it free")
   const goKit=()=>{
     const f=$("free-kit"); if(!f) return;
-    f.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
-    setTimeout(()=>{ try{$("free-kit-email").focus({preventScroll:true});}catch(_){} },reduce?0:450);
+    if(typeof f.showModal==="function"){ if(!f.open) f.showModal(); } else f.setAttribute("open","");
+    try{$("free-kit-email").focus({preventScroll:true});}catch(_){}
   };
   const bindFree=box=>box.querySelectorAll("[data-free]").forEach(a=>a.addEventListener("click",e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
     e.preventDefault();
-    if(a.dataset.free==="kit") goKit(); else select(guideSlug(),true);
+    if(a.dataset.free==="kit") goKit(); else scrollToShelf(guideSlug());
   }));
-  const scrollToGrid=()=>{ const t=$("downloads"); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); };
+  const scrollToShelf=slug=>{ const t=slug==="free"?$("free"):document.getElementById("shelf-"+slug); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); };
 
   // Kategorie-Rang anhand von Slug/Name (kein fester Slug bekannt, daher Stichworte)
   const catRank=c=>{ const t=`${c.slug||""} ${c.name||""}`.toLowerCase();
@@ -123,61 +124,43 @@
   const featured=p=>/^the last yards$/i.test(String(p.title||"").trim())?0:1;
   const ordered=list=>list.map((p,i)=>({p,i})).sort((a,b)=>featured(a.p)-featured(b.p)||a.i-b.i).map(x=>x.p);
 
-  const catUrl=slug=>slug==="free"?"shop.html#free":slug?`shop.html?cat=${encodeURIComponent(slug)}`:"shop.html";
+  const catUrl=slug=>slug?`shop.html?cat=${encodeURIComponent(slug)}`:"shop.html";
 
-  function renderBar(){
-    const bar=$("cat-bar");
-    if(!bar) return;
-    if(!products.length){bar.hidden=true;bar.innerHTML="";return;}
-    const chip=(slug,label,n)=>`<a class="cat-chip${(sel||"")===(slug||"")?" active":""}" href="${catUrl(slug)}" data-cat="${esc(slug||"")}"${(sel||"")===(slug||"")?' aria-current="true"':""}>${esc(label)}<span class="cat-n">${n}</span></a>`;
-    bar.hidden=false;
-    bar.innerHTML=`<div class="cat-scroll" role="group" aria-label="Filter by category">${chip("","All",products.length+freeN())}${cats.map(c=>chip(c.slug,c.name,c.n)).join("")}${chip("free","Free",freeN())}</div>`;
-    const on=bar.querySelector(".active"); // aktiven Chip bei schmalem Screen sichtbar halten
-    if(on&&on.scrollIntoView) { const sc=bar.firstElementChild; sc.scrollLeft=Math.max(0,on.offsetLeft-16); }
-  }
-
-  // Regal-Etikett: Name + Anzahl, Tagline gedaempft, "Show all" nur wenn mehr als eine Reihe (CSS blendet es je nach Spaltenzahl aus)
-  const shelfHead=(name,n,tagline)=>`<div class="cat-head"><h3>${esc(name)}<span class="shelf-n"> · ${n}</span></h3>${tagline?`<p class="muted">${esc(tagline)}</p>`:""}${n>3?`<button class="shelf-more" type="button" aria-expanded="false" data-all="Show all ${n}">Show all ${n}</button>`:""}</div>`;
-  const bindShelves=box=>box.querySelectorAll(".shelf-more").forEach(b=>b.addEventListener("click",()=>{
-    const sec=b.closest(".cat-section"), open=sec.classList.toggle("is-open");
-    b.setAttribute("aria-expanded",open?"true":"false"); b.textContent=open?"Show less":b.dataset.all;
-  }));
+  // Regal-Etikett: Name + Tagline (gedaempft), keine Zaehler, keine Kuerzung
+  const shelfHead=(name,tagline)=>`<div class="cat-head"><h3>${esc(name)}</h3>${tagline?`<p class="muted">${esc(tagline)}</p>`:""}</div>`;
 
   function renderGrid(animate){
     const box=$("products"); box.removeAttribute("aria-busy");
-    if(!products.length){handles.forEach(h=>{ try{h.destroy();}catch(_){} }); handles=[];box.className="product-grid";$("shop-count").textContent="";S(box,{icon:"box",title:"No products yet",text:"New packs are on the way. Check back soon, or reload to see if something just landed.",actions:[{label:"Retry",onClick:()=>load()},{label:"Back to home",href:"index.html"}]});return;}
-    if(sel==="free"){
-      handles.forEach(h=>{ try{h.destroy();}catch(_){} }); handles=[];
-      $("shop-count").textContent=`${freeN()} free`;
-      box.className="product-grid"; box.innerHTML=freeCards(); bindFree(box);
-      if(animate&&!reduce&&box.animate) box.animate([{opacity:0,transform:"scale(.985) translateY(6px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.34,1.2,.64,1)"});
-      return;
-    }
-    const grouped=cats.length>=2&&!sel;
-    let list=products;
-    if(cats.length>=2&&sel) list=products.filter(p=>p.category===sel);
-    const total=list.length+(sel?0:freeN());
-    $("shop-count").textContent=`${total} ${total===1?"product":"products"}`;
-    if(!list.length){handles.forEach(h=>{ try{h.destroy();}catch(_){} }); handles=[];box.className="product-grid";S(box,{icon:"box",title:"Nothing in this category yet",text:"This category has no products at the moment. Try another one or browse everything.",actions:[{label:"Browse all",onClick:()=>select(null,true)},{label:"Try another category",onClick:()=>{const c=cats.find(x=>x.slug!==sel);select(c?c.slug:null,true);}}]});return;}
-    if(grouped){
-      const groups=cats.map(c=>({name:c.name,tagline:c.tagline,items:ordered(products.filter(p=>p.category===c.slug))}));
+    if(!products.length){handles.forEach(h=>{ try{h.destroy();}catch(_){} }); handles=[];box.className="product-grid";S(box,{icon:"box",title:"No products yet",text:"New packs are on the way. Check back soon, or reload to see if something just landed.",actions:[{label:"Retry",onClick:()=>load()},{label:"Back to home",href:"index.html"}]});return;}
+    if(cats.length>=1){
+      // Bundles gehoeren ins Guides-Regal (als erste Karten); gibt es kein Guides-Regal, bleibt das Bundle-Regal bestehen
+      const gSlug=guideSlug();
+      const groups=[];
+      cats.forEach(c=>{
+        if(catRank(c)===1&&gSlug) return;
+        const items=ordered(products.filter(p=>p.category===c.slug));
+        if(c.slug===gSlug){
+          const bundles=cats.filter(x=>catRank(x)===1).flatMap(x=>ordered(products.filter(p=>p.category===x.slug)));
+          groups.push({slug:c.slug,name:c.name,tagline:c.tagline,items:bundles.concat(items)});
+        }else groups.push({slug:c.slug,name:c.name,tagline:c.tagline,items:items});
+      });
       const rest=products.filter(p=>!cats.some(c=>c.slug===p.category));
-      if(rest.length) groups.push({name:"More",tagline:"",items:rest});
+      if(rest.length) groups.push({slug:"more",name:"More",tagline:"",items:rest});
       box.className="cat-groups";
       box.innerHTML=groups.filter(g=>g.items.length).map(g=>`
-        <section class="cat-section" data-n="${g.items.length}">
-          ${shelfHead(g.name,g.items.length,g.tagline)}
+        <section class="cat-section" id="shelf-${esc(g.slug)}" data-n="${g.items.length}">
+          ${shelfHead(g.name,g.tagline)}
           <div class="product-grid">${g.items.map(card).join("")}</div>
         </section>`).join("")+`
-        <section class="cat-section" data-n="${freeN()}">
-          ${shelfHead("Free",freeN(),"Free kit and guide samples")}
+        <section class="cat-section" id="free" data-n="${freeN()}">
+          ${shelfHead("Free","Free kit and guide samples")}
           <div class="product-grid">${freeCards()}</div>
         </section>`;
     }else{
       box.className="product-grid";
-      box.innerHTML=ordered(list).map(card).join("")+(sel?"":freeCards());
+      box.innerHTML=ordered(products).map(card).join("")+freeCards();
     }
-    bindFree(box); bindShelves(box);
+    bindFree(box);
     box.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
     mount3d(box); applyRatings(box);
     // "Play sounds" kommt aus soundpads.js: nur Produkte mit gueltigem shop_products.sound_preview
@@ -213,14 +196,6 @@
     }catch(_){}
   }
 
-  function select(slug,push){
-    sel=slug==="free"||cats.some(c=>c.slug===slug)?slug:null;
-    if(push){
-      try{history.replaceState(null,"",sel==="free"?location.pathname+"#free":sel?`?cat=${encodeURIComponent(sel)}`:location.pathname);}catch(_){}
-    }
-    renderBar(); renderGrid(push);
-  }
-
   async function loadCategories(){
     // Tabelle/Spalte existiert evtl. noch nicht: dann still bei der flachen Liste bleiben
     try{
@@ -233,7 +208,6 @@
   }
 
   const PRODUCT_COLS="id,title,description,price_cents,currency,cover_emoji,published,created_at,image_url,long_description,features,gallery,video_urls,preview_audio,badge,specs,compare_at_cents,royalty_free,preview_tracks,category,guide,model3d,sound_preview,file_kind";
-  let barBound=false;
   async function load() {
     $("products").setAttribute("aria-busy","true"); $("products").className="product-grid"; $("products").innerHTML=skCard.repeat(2);
     // explizite Spaltenliste ohne storage_path (gesperrt, tools/34-hide-storage-path.sql); neue Spalten hier ergaenzen UND per GRANT freigeben
@@ -245,15 +219,9 @@
     // Shop-Radio (radio.js): bereits geladene Produkte weitergeben statt zweiter Abfrage
     window.YLYShop={products:products.slice(),cats:cats.slice(),img,link,money};
     try{ window.dispatchEvent(new CustomEvent("yly:shop-products")); }catch(_){}
-    const bar=$("cat-bar");
-    if(bar&&!barBound){ barBound=true; bar.addEventListener("click",e=>{
-      const a=e.target.closest&&e.target.closest("[data-cat]");
-      if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
-      e.preventDefault(); select(a.dataset.cat||null,true);
-    });}
-    const wantFree=/^#free$/i.test(location.hash);
-    select(wantFree?"free":new URLSearchParams(location.search).get("cat"),false);
-    if(wantFree) setTimeout(scrollToGrid,60);
+    renderGrid(false);
+    const want=/^#free$/i.test(location.hash)?"free":new URLSearchParams(location.search).get("cat");
+    if(want) setTimeout(()=>scrollToShelf(want),60);
     if(!ratings) loadRatings();
   }
 
@@ -303,13 +271,13 @@
     };
   }
 
-  // Hero-Box "Not sure yet?" und #free-Links: Free-Filter waehlen und zum Raster scrollen
-  document.addEventListener("click",e=>{
-    const a=e.target.closest&&e.target.closest("a[data-to-free]");
-    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||!products.length) return;
-    e.preventDefault(); select("free",true); scrollToGrid();
-  });
-  addEventListener("hashchange",()=>{ if(/^#free$/i.test(location.hash)&&products.length){ select("free",false); scrollToGrid(); } });
+  addEventListener("hashchange",()=>{ if(/^#free$/i.test(location.hash)&&products.length) scrollToShelf("free"); });
+  // Dialog schliessen: Knopf oder Klick auf den Hintergrund
+  const kitDlg=$("free-kit");
+  if(kitDlg){
+    const x=$("free-kit-close"); if(x) x.addEventListener("click",()=>{ kitDlg.close?kitDlg.close():kitDlg.removeAttribute("open"); });
+    kitDlg.addEventListener("click",e=>{ if(e.target===kitDlg&&kitDlg.close) kitDlg.close(); });
+  }
 
   // Ältere Kauf-Links (shop.html?success=1&session_id=...) funktionieren weiterhin
   const params=new URLSearchParams(location.search);

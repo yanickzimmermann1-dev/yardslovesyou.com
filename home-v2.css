@@ -3,7 +3,6 @@
 .hero.hx .hx-primary{position:relative;overflow:hidden}
 .hero.hx .hv-trust{margin:16px 0 0;animation:hxUp .8s .8s var(--smooth,cubic-bezier(.22,1,.36,1)) backwards}
 html.intro-on .hero.hx .hv-trust{animation:none!important;opacity:0}
-html.fx-arrived .hero.hx .hv-trust{animation:none!important}
 main > #artists-say{max-width:none;margin:0 0 var(--sec-gap,90px)}
 
 /* ---- How it works ---- */

@@ -62,8 +62,6 @@
 
 /* Intro running / arrival via page transition: no entrance animations, intro hides the hero until it is over */
 html.intro-on .hero.hx .hw,html.intro-on .hx-cta>*,html.intro-on .hx-wave{animation:none!important;opacity:0}
-html.fx-arrived .hero.hx .hw,html.fx-arrived .hx-cta>*,html.fx-arrived .hx-wave{animation:none!important}
-html.fx-arrived .hx-primary::after{animation-delay:2.2s}
 
 /* Phones: no tilt/spotlight (JS), text stays clear of the tab bar and the diamond */
 @media(max-width:720px){
@@ -85,7 +83,6 @@ html.fx-arrived .hx-primary::after{animation-delay:2.2s}
   .hx-tilt{transform:none}
 }
 
-/* Play-a-beat: Now-playing-Zeile (hero-audio.js). Platz ist reserviert, damit nichts springt. */
 .hx-now{margin:14px 0 0;min-height:20px;font-size:13px;line-height:20px;color:var(--muted)}
 .hx-now-in{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .hx-next{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--text);cursor:pointer;

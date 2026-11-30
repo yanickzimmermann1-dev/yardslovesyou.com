@@ -23,3 +23,7 @@ li.current.busy .up-step .n{animation:upPulse 1.2s ease-in-out infinite}
   .up-stepper li.current{flex:2 1 0}
 }
 @media(prefers-reduced-motion:reduce){.up-step .n,.up-stepper li::after{transition:none}li.current.busy .up-step .n{animation:none}}
+
+/* from mixcalc.css (finder removed 2026-11-30) */
+.upload-card{scroll-margin-top:80px}
+@media(max-width:720px){.upload-card{scroll-margin-top:68px}}

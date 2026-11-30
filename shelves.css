@@ -4,11 +4,7 @@
 .cat-groups .cat-section{margin:0 0 34px}
 .cat-groups .cat-head{display:flex;align-items:flex-end;gap:6px 14px;flex-wrap:nowrap;margin:0}
 .cat-groups .cat-head h3{font:600 15px/1 'Archivo',sans-serif;letter-spacing:0;margin:0;padding:10px 14px;border:1px solid var(--line-strong);border-bottom:0;border-radius:8px 8px 0 0;background:var(--surface);color:var(--text)}
-.cat-groups .cat-head .shelf-n{color:var(--muted);font-weight:500}
 .cat-groups .cat-head p{margin:0 0 10px;font-size:13px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat-groups .shelf-more{margin:0 0 6px auto;flex:0 0 auto;position:relative;min-height:36px;padding:0 4px;background:none;border:0;border-radius:8px;color:var(--muted);font:500 13px 'DM Sans',sans-serif;letter-spacing:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
-.cat-groups .shelf-more::after{content:"";position:absolute;inset:-4px -6px}
-.cat-groups .shelf-more:hover{color:var(--text)}
 
 /* the row of items + flat shelf line */
 .cat-groups .cat-section .product-grid{padding:22px 0 24px;border-bottom:1px solid var(--line-strong);column-gap:36px;row-gap:28px}
@@ -21,23 +17,18 @@
 .product .price-row .price{display:inline-block;font:600 14px/1 'Archivo',sans-serif;letter-spacing:0;color:#c1ad81;padding:6px 9px;border:1px solid var(--line-strong);border-radius:3px}
 .product .price-row .was-price{font-size:13px}
 
-/* desktop: one row per shelf (3 columns, 4 from 1000px), expandable in place */
+/* desktop: 3 columns, 4 from 1000px; all items shown */
 @media (min-width:760px){
   .cat-groups .cat-section .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-groups .cat-section:not(.is-open) .product-grid>.product:nth-child(n+4){display:none}
-  .cat-groups .cat-section[data-n="3"] .shelf-more{display:none}
 }
 @media (min-width:1000px){
   .cat-groups .cat-section .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cat-groups .cat-section:not(.is-open) .product-grid>.product:nth-child(n+4):nth-child(-n+4){display:flex}
-  .cat-groups .cat-section:not(.is-open) .product-grid>.product:nth-child(n+5){display:none}
-  .cat-groups .cat-section[data-n="4"] .shelf-more{display:none}
 }
 
 /* mobile: each shelf is one horizontal, snapping row; next card peeks in */
 @media (max-width:759px){
   .cat-groups .cat-section{margin-bottom:22px}
-  .cat-groups .cat-head p,.cat-groups .shelf-more{display:none}
+  .cat-groups .cat-head p{display:none}
   .cat-groups .cat-head h3{font-size:14px;padding:9px 12px}
   body[data-area="shop"] .cat-groups .cat-section .product-grid{display:flex!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:16px 16px 18px;scroll-snap-type:x mandatory;scroll-padding-left:16px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--line-strong)}
   .cat-groups .cat-section .product-grid::-webkit-scrollbar{display:none}

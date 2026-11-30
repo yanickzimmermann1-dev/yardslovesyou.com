@@ -46,7 +46,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .hx-cta>*,.hero.hx .hv-trust{animation:none!important}
 @media (prefers-reduced-motion:no-preference){
   .hx-tilt{animation:usFade .22s ease-out both}
-  html.fx-arrived .hx-tilt{animation:none}
 }
 @keyframes usFade{from{opacity:0}}
 .hx-hear svg{animation:none!important}
@@ -160,8 +159,8 @@ footer.site-footer .footer-social a:hover,footer.site-footer .footer-social a:fo
    ===================================================================== */
 .area-ico,#product-root .eyebrow::before{display:none!important}
 .eyebrow{gap:0}
-/* one calm tracking; no animated letter-spacing reveal (reveal.js .rvl-eb) */
-.eyebrow,.rvl-eb,.rvl-eb.rvl-go{letter-spacing:0!important}
+/* one calm tracking */
+.eyebrow{letter-spacing:0!important}
 
 /* =====================================================================
    6. Text effects: no gradient-clipped text anywhere
@@ -178,7 +177,6 @@ footer.site-footer .footer-social a:hover,footer.site-footer .footer-social a:fo
 li.current .up-step .n{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)!important}
 .et-prog.dots i.cur,.et-node.hot i,.et-pan-dot,.et-bars i,.pl-cell.acc,.pl-cell.on.now,.pl-cell.acc.now{box-shadow:none!important}
 .p3d-sheen{display:none!important}
-#ylyfx canvas{display:none}
 
 /* =====================================================================
    8. Sections added by the restore pass (home #freeband, #lab, #newlab; topbar account link)
@@ -223,7 +221,7 @@ html:not(.intro-on) .hero.hx .hx-tilt,html:not(.intro-on) .hero.hx .hx-wave{opac
        Radius scale: images 3px / cards, panels, inputs 10px (inputs 8px via --r-ctl) / buttons, chips 8px / 999px only for round things.
    ===================================================================== */
 /* 11a Eyebrows and tracked labels: sentence case, no tracking, smaller + muted. Keycaps / promo-code input / status badge stay uppercase. */
-.eyebrow,.rvl-eb,.mc-eyebrow,.gd-kicker,.ar-tag,.qv-cat,.qv-sounds .qv-lbl,.et-qtype,.gd-card-tag,.gd-tip strong,
+.eyebrow,.mc-eyebrow,.gd-kicker,.ar-tag,.qv-cat,.qv-sounds .qv-lbl,.et-qtype,.gd-card-tag,.gd-tip strong,
 .dr-showcase>h2,.ab-tools h3,.dr-credits span,.et-score span,.et-ab button small,.hv-tag,
 .service-card .service-meta,.drop-next,.cp-type,
 .sm-edition,.sm-panel-canton,.sm-dl dt,.sm-cert-sub,.sm-cert-rows dt,.sm-sig-l{

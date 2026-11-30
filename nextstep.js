@@ -6,8 +6,7 @@
     var doc = document, root = doc.documentElement, body = doc.body;
     var footer = doc.querySelector('footer.site-footer');
     var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var arrived = root.classList.contains('fx-arrived'), T0 = performance.now();
-    var io = null;
+        var io = null;
 
     function reveal(els) {
       if (reduce || !window.IntersectionObserver) return;
@@ -23,7 +22,6 @@
       els.forEach(function (el, i) {
         if (el.classList.contains('rv') || el.matches('.section-head,[data-hs]')) return;   /* motion.js owns these reveals (no second writer) */
         var r = el.getBoundingClientRect();
-        if (arrived && performance.now() - T0 < 3000 && r.bottom > 0 && r.top < window.innerHeight) return;
         el.style.setProperty('--i', i);
         el.classList.add('ns-rv'); io.observe(el);
       });
@@ -44,7 +42,7 @@
     if (!footer || doc.querySelector('.next-step')) return;
 
     var UP = ['Send your track', '/mixing'], SHOP = ['Browse the shop', 'shop.html'], FREE = ['Try the Lab tools', '/lab#tools'];
-    var LAB = ['Share in the Lab', '/lab#community'], HOME = ['Back to home', '/'];
+    var LAB = ['Open the Lab', '/lab'], HOME = ['Back to home', '/'];
     var LEGAL = { line: 'Looking for something else?', btns: [HOME, ['Shop', 'shop.html']] };
     var MAP = {
       index: { line: 'Ready? Send your track.', btns: [['Upload your track', '/mixing'], ['Browse the shop', 'shop.html']] },
@@ -61,8 +59,8 @@
       community: { line: 'Make something new.', btns: [['Gumball', 'gumball.html'], ['Chord Starter', 'chords.html']] },
       profile: { line: 'Make something new.', btns: [['Gumball', 'gumball.html'], ['Chord Starter', 'chords.html']] },
       account: { line: 'Your next stop.', btns: [['Go to the Lab', '/lab']] },
-      imprint: LEGAL, privacy: LEGAL, license: LEGAL, security: LEGAL, contributing: LEGAL,
-      'code-of-conduct': LEGAL, 'community-guidelines': LEGAL
+      imprint: LEGAL, privacy: LEGAL, license: LEGAL,
+      'community-guidelines': LEGAL
     };
 
     var cfg = null, attr = body.getAttribute('data-next');

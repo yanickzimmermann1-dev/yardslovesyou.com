@@ -36,15 +36,9 @@
     };
 
     var stats = (g.stats || []).map(function (s) {
-      var v = String(s.value == null ? "" : s.value), num = /^\d+$/.test(v);
-      return '<li><strong' + (num ? ' data-count="' + v + '"' : "") + ">" + esc(v) + "</strong><span>" + esc(s.label) + "</span></li>";
+      var v = String(s.value == null ? "" : s.value);
+      return '<li><strong>' + esc(v) + "</strong><span>" + esc(s.label) + "</span></li>";
     }).join("");
-
-    var path = g.path || [];
-    var pathHtml = path.length ? '<section class="gd-sec gd-rv gd-path" aria-labelledby="gd-h-path"><p class="eyebrow">The path</p><h2 id="gd-h-path">From first listen to release day</h2>' +
-      '<ol class="gd-track" style="--n:' + path.length + '">' + path.map(function (s, i) {
-        return '<li class="gd-stop"><span class="gd-dot" aria-hidden="true">' + (i + 1) + '</span><span class="gd-stop-name">' + esc(s) + "</span></li>";
-      }).join("") + "</ol></section>" : "";
 
     var cards = chapters.map(function (c, i) {
       return '<li><button type="button" class="gd-card' + (c.free ? " is-free" : "") + '" data-ch="' + i + '">' +
@@ -89,7 +83,6 @@
         '</div><div class="gd-shadow" aria-hidden="true"></div></div></div>' +
       "</section>" +
       (g.promise ? '<section class="gd-sec gd-rv gd-promise"><p>' + esc(g.promise) + "</p></section>" : "") +
-      pathHtml +
       '<section class="gd-sec gd-rv" id="gd-toc" aria-labelledby="gd-h-toc"><p class="eyebrow">Look inside</p><h2 id="gd-h-toc">Inside the guide</h2>' +
         '<p class="muted gd-lead">Open any chapter to read a page.' + (firstFree >= 0 ? " Chapters marked free are yours to read in full." : "") + '</p><ol class="gd-cards">' + cards + "</ol></section>" +
       ((g["for"] || g.not_for) ? '<section class="gd-sec gd-rv" aria-labelledby="gd-h-for"><p class="eyebrow">Fit</p><h2 id="gd-h-for">Is this for you?</h2><div class="gd-fit">' +
@@ -100,9 +93,6 @@
         ((g.faq || []).map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") +
          (ctx.faq || []).filter(function (f) { return /payment|question/i.test(f[0]); }).map(function (f) { return "<details><summary>" + esc(f[0]) + "</summary><p>" + f[1] + "</p></details>"; }).join("")) +
       "</div>" + (g.guarantee ? '<p class="gd-guarantee">' + I.bolt + "<span>" + esc(g.guarantee) + "</span></p>" : "") + "</section>" +
-      '<section class="gd-final gd-rv"><h2>Finish the record.</h2><p>' + esc(p.description || "") + "</p><div>" +
-        '<span class="price-wrap">' + (ctx.was || "") + '<span class="price">' + ctx.price + "</span></span>" + buyBtn("Get the guide") + cartLink() + "</div>" +
-        '<p class="gd-note">' + I.dl + " Instant download after payment.</p></section>" +
     "</div>" +
     '<div class="gd-panel" id="gd-panel" hidden><div class="gd-backdrop" data-close></div>' +
       '<div class="gd-sheet" role="dialog" aria-modal="true" aria-labelledby="gd-p-title" tabindex="-1">' +
@@ -130,27 +120,6 @@
       setTimeout(function () { rvs.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("gd-in"); }); }, 2200);
     } else { rvs.forEach(function (el) { el.classList.add("gd-in"); }); }
 
-    /* ---------- Zahlen hochzählen ---------- */
-    var counters = qa("[data-count]");
-    var countUp = function (el) {
-      var to = parseInt(el.getAttribute("data-count"), 10), t0 = null, dur = 1100;
-      if (reduce || !to) { el.textContent = to; return; }
-      var step = function (t) {
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(to * e);
-        if (k < 1) requestAnimationFrame(step); else el.textContent = to;
-      };
-      el.textContent = "0";
-      requestAnimationFrame(step);
-    };
-    if ("IntersectionObserver" in window) {
-      var cio = new IntersectionObserver(function (en) {
-        en.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
-      }, { threshold: 0.6 });
-      counters.forEach(function (el) { cio.observe(el); });
-    }
-
     /* ---------- 3D-Buch (Product3D); bis geladen / bei Fehler bleibt das einfache CSS-Buch ---------- */
     var scene = q("#gd-scene"), book = q("#gd-book");
     var m3d = p.model3d;
@@ -168,23 +137,6 @@
         ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
         if (!raf) raf = requestAnimationFrame(apply);
       }, { passive: true });
-    }
-
-    /* ---------- Pfad: Fortschrittslinie folgt dem Scrollen ---------- */
-    var track = q(".gd-track");
-    if (track) {
-      var stops = qa(".gd-stop", track), ticking = false;
-      var upd = function () {
-        ticking = false;
-        var r = track.getBoundingClientRect(), vh = window.innerHeight;
-        var prog = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-        track.style.setProperty("--p", prog.toFixed(3));
-        stops.forEach(function (s, i) { s.classList.toggle("on", prog >= (stops.length > 1 ? i / (stops.length - 1) : 0) - 0.001 && prog > 0.02); });
-      };
-      var onS = function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
-      window.addEventListener("scroll", onS, { passive: true });
-      window.addEventListener("resize", onS);
-      upd();
     }
 
     /* ---------- Kapitel-Seite (Dialog) ---------- */

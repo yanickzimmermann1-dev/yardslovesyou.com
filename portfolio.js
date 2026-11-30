@@ -46,8 +46,8 @@
       (eager ? '' : 'loading="lazy" ') + 'decoding="async"></div>';
   }
 
-  function cardHtml(t) {
-    return '<article class="pf-card" data-pf>' + coverHtml(t) +
+  function cardHtml(t, i) {
+    return '<article class="pf-card" data-pf>' + coverHtml(t, i < 4) +   // first cards are above the fold: load right away (lazy left them grey on first paint)
       '<div class="pf-body"><h3 class="pf-title">' + esc(t.title) + '</h3><p class="pf-meta">' + metaLine(t) + '</p>' + playerHtml(t) + '</div></article>';
   }
 
@@ -104,7 +104,7 @@
     if (!el) return;
     var t = tracks[0];
     el.classList.add('pf-featured');
-    el.innerHTML = '<article class="pf-card pf-card-lg" data-pf>' + coverHtml(t) +
+    el.innerHTML = '<article class="pf-card pf-card-lg" data-pf>' + coverHtml(t, true) +
       '<div class="pf-body"><p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>Latest release</p>' +
       '<h3 class="pf-title">' + esc(t.title) + '</h3><p class="pf-meta">' + metaLine(t) + '</p>' + playerHtml(t) + '</div></article>';
     wire(el);
