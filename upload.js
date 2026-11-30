@@ -2,7 +2,7 @@
 (function () {
   // Approximate FX hints only (you always pay in CHF). 1 CHF is roughly:
   var RATES = { USD: 1.22, EUR: 1.07 }; // Stand Nov. 2026, ab und zu anpassen (auch in shop.js / product.js)
-  var EP_MIN_SONGS = 4, EP_DISCOUNT = 0.10, RUSH_RATE = 0.30, MAX_SONGS = 20;
+  var EP_MIN_SONGS = 3, EP_DISCOUNT = 0.10, RUSH_RATE = 0.30, MAX_SONGS = 20;
   // Same formula as the Edge Function create-submission-checkout (which recomputes it server-side).
   function calc(price, songs, rush) {
     var base = price * songs;
