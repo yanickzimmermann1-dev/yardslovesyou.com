@@ -1954,6 +1954,5 @@ html body .pd-main.pd-clear{background:none !important;border:0 !important;box-s
 /* Handy: Footer-Links als saubere Liste untereinander */
 @media (max-width:759.98px){
   footer.site-footer .footer-links{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0!important;width:100%;grid-column:1/-1;margin-top:8px;padding-top:0;font-size:15px!important}
-  footer.site-footer .footer-links a{display:flex!important;align-items:center;min-height:44px;padding:0;border-bottom:1px solid var(--line);white-space:normal}
-  footer.site-footer .footer-links a:last-child{border-bottom:0}
+  footer.site-footer .footer-links a{display:flex!important;align-items:center;min-height:44px;padding:0;white-space:normal}
 }
