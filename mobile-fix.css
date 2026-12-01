@@ -1,0 +1,89 @@
+/* =====================================================================
+   mobile-fix.css - Handy-Layout fuer Shop und Lab (< 760px).
+   Wird als eigener <link> NACH dem Bundle geladen (shop.html, lab.html), damit es alle
+   aelteren Mobil-Regeln aus den Bundles ueberschreibt.
+   Shop: Regale werden zu einer vertikalen Liste (Cover links, Text rechts, Preis + Buttons darunter).
+   Lab:  Rack-Einheiten ohne Seitenschienen, Text in voller Breite, Open-Button ueber die ganze Breite.
+   ===================================================================== */
+
+@media (max-width:759.98px){
+
+  /* ---------- Shop: Regal-Ueberschriften ---------- */
+  body[data-area="shop"] .cat-groups .cat-section{margin:0 0 32px}
+  body[data-area="shop"] .cat-groups .cat-head{display:block;margin:0 0 4px;padding:0}
+  body[data-area="shop"] .cat-groups .cat-head h3{font:600 20px/1.2 'Archivo',sans-serif;padding:0;border:0;border-radius:0;background:none;letter-spacing:-.2px}
+  body[data-area="shop"] .cat-groups .cat-head p{display:block;margin:4px 0 0;font-size:14px;line-height:1.4;white-space:normal;overflow:visible}
+
+  /* ---------- Shop: Liste statt Karussell ---------- */
+  html body[data-area="shop"] .cat-groups .cat-section .product-grid,
+  html body[data-area="shop"] .product-grid{
+    display:flex!important;flex-direction:column;gap:0!important;
+    overflow:visible;margin:0;padding:0;border-bottom:0;scroll-snap-type:none}
+
+  html body[data-area="shop"] .product-grid>.product,
+  html body[data-area="shop"] .cat-groups .cat-section .product-grid>.product{
+    flex:none;display:grid!important;
+    grid-template-columns:96px minmax(0,1fr);
+    grid-template-areas:"cover under" "cover info" "price price";
+    grid-template-rows:auto 1fr auto;
+    column-gap:16px;row-gap:0;align-items:start;
+    padding:18px 0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+  html body[data-area="shop"] .product-grid>.product:last-child{border-bottom:0!important}
+
+  body[data-area="shop"] .product>*{grid-column:2}
+  body[data-area="shop"] .product .cover-link{grid-area:cover;align-self:start}
+  body[data-area="shop"] .product .p-under{grid-area:under}
+  body[data-area="shop"] .product .product-link:not(.cover-link){grid-area:info;min-width:0}
+  body[data-area="shop"] .product .price-row{grid-area:price}
+
+  /* Cover: kleines Quadrat, ganzes Bild sichtbar */
+  html body[data-area="shop"] .product-grid .product .cover{width:96px;height:96px;aspect-ratio:1/1;margin:0}
+  body[data-area="shop"] .product-grid .product .cover img{object-fit:cover}
+  body[data-area="shop"] .product-free .free-cover img{height:90%!important;max-width:90%}
+  body[data-area="shop"] .product-free .free-cover-text span{font-size:22px}
+  body[data-area="shop"] .product-free .free-cover-text small{margin-top:4px;font-size:10px}
+
+  /* Badge, Titel, Text */
+  html body[data-area="shop"] .product-grid .product .p-under{margin:0 0 6px;min-height:0}
+  html body[data-area="shop"] .product-grid .product .p-under:empty{display:none}
+  body[data-area="shop"] .product .p-under .badge{font-size:11px;padding:3px 7px}
+  /* Platz fuer das Quickview-Auge oben rechts */
+  html body[data-area="shop"] .product h3{padding-right:44px;font-size:17px;line-height:1.25;margin:0;display:block;-webkit-line-clamp:unset;overflow:visible}
+  html body[data-area="shop"] .cat-groups .product .product-link p:not(.tag-line),
+  html body[data-area="shop"] .product .product-link p:not(.tag-line){
+    display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+    margin:6px 0 0;font-size:14px!important;line-height:1.45}
+  body[data-area="shop"] .product .p-rating{margin-top:6px}
+
+  /* Preis + Buttons: volle Breite unter Cover und Text */
+  html body[data-area="shop"] .product .price-row,
+  html body[data-area="shop"] .cat-groups .product .price-row{
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+    gap:12px;margin:14px 0 0;padding:0}
+  body[data-area="shop"] .product .price-row .price-wrap{flex:0 1 auto;min-width:0;align-items:center}
+  html body[data-area="shop"] .product .price-row .price{font-size:15px;padding:7px 10px}
+  html body[data-area="shop"] .product .row-actions,
+  html body[data-area="shop"] .cat-groups .product .row-actions{display:flex;flex:0 0 auto;width:auto;gap:8px;align-items:center}
+  html body[data-area="shop"] .product .row-actions .outline{display:none}
+  html body[data-area="shop"] .product .cart-add-ic{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px}
+  html body[data-area="shop"] .product .row-actions .button,
+  html body[data-area="shop"] .cat-groups .product .row-actions .button{
+    flex:0 0 auto;min-height:44px;min-width:88px;padding:0 20px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+
+  /* ---------- Lab: Rack fuer das Handy ---------- */
+  .rack .unit{grid-template-columns:minmax(0,1fr)}
+  .rack .ear{display:none}
+  .rack .unit-face{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"label" "desc" "go";
+    row-gap:12px;padding:20px 18px 18px;position:relative}
+  .rack .unit-label{flex-direction:column;align-items:flex-start;gap:8px;padding-right:40px}
+  .rack .unit-label h3{font-size:21px}
+  .rack .unit-desc{font-size:15px;line-height:1.5;max-width:none}
+  /* nur die zwei LEDs bleiben als Hardware-Detail oben rechts */
+  .rack .unit-ctl{position:absolute;top:24px;right:18px;gap:0}
+  .rack .knobs{display:none}
+  .rack .unit-go{flex-direction:row;gap:8px;width:100%;min-width:0;min-height:48px;margin-top:4px;font-size:15px}
+  .rack .unit-go svg{width:18px;height:18px}
+  .rack .cable{width:calc(100% - 72px);height:20px}
+}
