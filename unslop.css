@@ -62,7 +62,7 @@ body .next-step .ns-actions a.button[data-tone],
 .ar-card .button,.ar-shop .button,.ar-lab .button,.ar-mix .button,.free-band .button,.promo-band .button,.ab-actions .button.pink,
 .mc-go,.et-seg button.on,.et-play{
   background:var(--accent)!important;color:var(--accent-ink)!important;
-  border:1px solid transparent;box-shadow:none!important;filter:none!important;
+  border:1px solid transparent!important;box-shadow:none!important;filter:none!important;
   transform:none!important;translate:none!important;animation:none!important;text-shadow:none}
 .button:hover,a.button:hover,button.button:hover,
 .hero.hx .hx-primary:hover,
