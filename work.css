@@ -19,9 +19,9 @@
 .wk-cover img{display:block;width:100%;height:auto}
 .wk-cover{background:#1b1620}
 .wk-v0 .wk-cover img{aspect-ratio:1/1;object-fit:cover}
-.wk-v1 .wk-cover img{aspect-ratio:4/5;object-fit:cover}
+.wk-v1 .wk-cover img{aspect-ratio:1/1;object-fit:cover}
 .wk-v2 .wk-cover img{aspect-ratio:1/1;object-fit:cover}
-.wk-v2.wk-audio .wk-cover{display:none}
+
 
 /* audio player */
 .wk-player{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
