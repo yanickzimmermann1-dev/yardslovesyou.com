@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
   <!-- css-src: styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css -->
-  <link rel="stylesheet" href="css/b-0b23fcbd98.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css">
+  <link rel="stylesheet" href="css/b-0af2248a2a.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body data-area="lab">
@@ -81,7 +81,7 @@
       <a class="back-link" href="/lab#tools" style="margin-top:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="m15 6-6 6 6 6"/></svg> Lab</a>
       <p class="eyebrow" style="margin-top:18px"><span class="area-ico" aria-hidden="true"></span>Lab · Free tool</p>
       <h1>Gumball</h1>
-      <p class="muted" id="gb-intro">Drop your stems and Gumball finds the one-shots hiding in them: kicks, snares, hats, 808s, melodies and more. Pick your favourites, roll a flavour on any of them, and take the pack home.</p>
+      <p class="muted" id="gb-intro">Drop your stems and Gumball finds the one-shots in them: kicks, snares, hats, 808s, melodies and more. Pick, add a flavour, download your pack.</p>
     </section>
 
     <fieldset class="gb-modes" id="gb-modes">
@@ -112,7 +112,7 @@
         </div>
 
         <div id="gb-s1-drums">
-        <p class="muted gb-lead">Up to 8 stems, recordings or foley, up to 3 minutes each. Full songs work less well: Gumball is built for single sounds.</p>
+        <p class="muted gb-lead">Up to 8 stems, recordings or foley, max 3 minutes each. Built for single sounds, not full songs.</p>
 
         <div class="gb-s1-grid">
           <div class="gb-drop-col">
@@ -142,15 +142,15 @@
           <button type="button" class="button" id="gb-find" disabled>Find sounds</button>
           <button type="button" class="outline" id="gb-demo">Try it with demo stems</button>
         </div>
-        <p class="hint gb-demo-hint">No stems at hand? The demo loads 8 sounds from our drum kit Clouds Vol. 01 so you can try everything right away.</p>
+        <p class="hint gb-demo-hint">No stems? The demo loads 8 sounds from Clouds Vol. 01.</p>
         </div>
 
         <div id="gb-s1-field" class="hidden">
-          <p class="muted gf-lead">Add a room tone and up to 8 recordings, up to 3 minutes each. Nothing is uploaded: the analysis runs in your browser.</p>
+          <p class="muted gf-lead">A room tone plus up to 8 recordings, max 3 minutes each. Runs in your browser, nothing is uploaded.</p>
 
           <section class="gf-room" aria-labelledby="gf-room-h">
             <h3 id="gf-room-h">Room tone</h3>
-            <p class="muted">Room tone – at least 10 s of the place with nothing happening. Gumball learns the noise from it and removes it from every track.</p>
+            <p class="muted">Room tone: at least 10 s of the place with nothing happening. Gumball removes that noise from every track.</p>
             <label class="gf-room-drop" id="gf-room-drop" for="gf-room-file">
               <input id="gf-room-file" type="file" accept=".wav,.mp3,.aif,.aiff,.m4a,audio/wav,audio/mpeg,audio/mp4,audio/aiff,audio/x-aiff">
               <strong>Add the room tone</strong>
@@ -180,7 +180,7 @@
           <div class="gf-strength">
             <label for="gf-strength">Noise removal <output id="gf-strength-val" for="gf-strength">60%</output></label>
             <input type="range" id="gf-strength" min="0" max="100" step="5" value="60">
-            <p class="hint">Higher removes more noise but can take some life out of quiet sounds. You can change it after the analysis and compare every sound before and after.</p>
+            <p class="hint">Higher removes more noise but can flatten quiet sounds. Adjustable after the analysis, with before/after for every sound.</p>
           </div>
 
           <div class="mc-progress hidden gb-scan" id="gf-scan" aria-live="polite">
@@ -290,7 +290,7 @@
             <form class="mc-mail gb-mail hidden" id="gb-mail" novalidate>
               <div>
                 <h3>Free with your email <span>– one time</span></h3>
-                <p class="muted">We will also send you Essentials Lite, our free starter kit. Enter your email once; after that your packs download right away.</p>
+                <p class="muted">You also get Essentials Lite, our free starter kit. Enter your email once, then packs download right away.</p>
               </div>
               <div class="free-kit-form">
                 <label class="sr-only" for="gb-email">Email address</label>
@@ -325,7 +325,7 @@
                   <p class="muted" id="gb-done-meta"></p>
                 </div>
               </div>
-              <p class="hint" id="gb-done-hint">It should be in your downloads folder. Nothing was uploaded: your pack was built on this device.</p>
+              <p class="hint" id="gb-done-hint">Check your downloads folder. The pack was built on this device, nothing was uploaded.</p>
               <div class="gb-actions">
                 <button type="button" class="outline" id="gb-again">Download again</button>
                 <button type="button" class="outline" id="gb-new">Start a new pack</button>

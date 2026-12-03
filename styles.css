@@ -1406,6 +1406,11 @@ footer.site-footer .footer-links a{
   text-align:left;white-space:nowrap;color:var(--muted);transition:color .2s;
 }
 footer.site-footer .footer-links a:hover,footer.site-footer .footer-links a:focus-visible{color:var(--purple,#bca0e9)}
+/* Handy: Legal-Links als saubere Liste untereinander (44px-Zeilen) */
+@media(max-width:759.98px){
+  footer.site-footer .footer-links{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;width:100%;margin-top:8px;padding-top:0;font-size:15px}
+  footer.site-footer .footer-links a{display:flex;min-height:44px;padding:0;white-space:normal}
+}
 footer.site-footer .footer-social a{
   display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;border-radius:50%;color:var(--muted);
@@ -1415,8 +1420,6 @@ footer.site-footer .footer-social a:hover,footer.site-footer .footer-social a:fo
 footer.site-footer .footer-social svg{display:block;width:22px;height:22px}
 @media(max-width:720px){
   footer.site-footer{padding:16px 16px calc(var(--tabbar-space,64px) + 24px)}
-  footer.site-footer .footer-links{font-size:13px;margin-top:4px;padding-top:4px}
-  footer.site-footer .footer-links a{min-height:40px}
   footer.site-footer .footer-social{gap:4px}
 }
 
@@ -1481,8 +1484,7 @@ html body .pd-main.pd-clear{background:none;border:0;box-shadow:none}
 /* Flat, neutral surfaces and one accent colour per area (formerly unslop.css, folded into the base files).
    No glass, glows, gradient text or decorative motion; the hand-drawn background and the diamond-on-chain illustration stay untouched. */
 
-/* =====================================================================
-   0. Tokens: one accent per area. Used ONLY for primary buttons, eyebrows, active nav, links, focus rings,
+/* ==============================================================   0. Tokens: one accent per area. Used ONLY for primary buttons, eyebrows, active nav, links, focus rings,
       prices and small markers. Legacy variables (--purple, --area-c, --ac …) follow it so old rules come along.
    ===================================================================== */
 :root{--accent:#bca0e9;--accent-ink:#231c2a;--accent-hi:#cbb4ee;--accent-rgb:188,160,233;--surface:#231d2a;--surface-hi:#282030;--line-strong:#493b57;--glow:none}

@@ -107,17 +107,20 @@
 .gb-share{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .gb-share .hint{margin:8px 0 0}
 
-/* ---------- Mobil ---------- */
-@media(max-width:760px){
-  .unit{grid-template-columns:20px minmax(0,1fr) 20px}
-  .ear{padding:10px 0}
-  .screw{width:10px;height:10px}
-  .unit-face{grid-template-columns:1fr auto;grid-template-areas:"label label" "desc desc" "ctl go";row-gap:10px}
-  .unit-go{flex-direction:row;gap:8px;min-width:112px;min-height:48px}
+/* ---------- Mobil: Rack ohne Seitenschienen, Text in voller Breite, Open-Button ueber die ganze Breite ---------- */
+@media(max-width:759.98px){
+  .unit{grid-template-columns:minmax(0,1fr)}
+  .ear,.knobs{display:none}
+  .unit-face{grid-template-columns:minmax(0,1fr);grid-template-areas:"label" "desc" "go";row-gap:12px;padding:20px 18px 18px;position:relative}
+  .unit-label{flex-direction:column;align-items:flex-start;gap:8px;padding-right:40px}
+  .unit-label h3{font-size:21px}
+  .unit-desc{font-size:15px;line-height:1.5;max-width:none}
+  /* nur die zwei LEDs bleiben als Hardware-Detail oben rechts */
+  .unit-ctl{position:absolute;top:24px;right:18px;gap:0}
+  .unit-go{flex-direction:row;gap:8px;width:100%;min-width:0;min-height:48px;margin-top:4px;font-size:15px}
   .unit-go svg{width:18px;height:18px}
-  .cable{width:calc(100% - 48px);height:22px}
+  .cable{width:calc(100% - 72px);height:20px}
   .lu-two{grid-template-columns:1fr}
-  .knobs{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .unit-go,.lp-play{transition:none}

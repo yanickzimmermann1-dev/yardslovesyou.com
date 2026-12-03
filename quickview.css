@@ -32,7 +32,6 @@
 .qv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .qv-actions .button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 18px;border-radius:10px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;border:1px solid transparent}.qv-actions .outline{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 18px;border-radius:10px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none}
 
-.qv-actions .button.qv-in{border-color:#bca0e9}
 .qv-x,.qv-nav{position:absolute;z-index:3;width:38px;height:38px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#f5f2f9;background:rgba(35,29,42,.7);border:1px solid rgba(255,255,255,.18);transition:background .2s,border-color .2s}
 .qv-x:hover,.qv-nav:hover{background:rgba(188,160,233,.4);border-color:rgba(217,201,242,.8)}
 .qv-x:focus-visible,.qv-nav:focus-visible,.qv-actions a:focus-visible,.qv-actions button:focus-visible{outline:2px solid #a994e6;outline-offset:2px}

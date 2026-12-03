@@ -64,21 +64,70 @@
   .cat-groups .cat-section .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-/* mobile: each shelf is one horizontal, snapping row; next card peeks in */
-@media (max-width:759px){
-  .cat-groups .cat-section{margin-bottom:22px}
-  .cat-groups .cat-head p{display:none}
-  .cat-groups .cat-head h3{font-size:14px;padding:9px 12px}
-  body[data-area="shop"] .cat-groups .cat-section .product-grid{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:16px 16px 18px;scroll-snap-type:x mandatory;scroll-padding-left:16px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--line-strong)}
-  .cat-groups .cat-section .product-grid::-webkit-scrollbar{display:none}
-  body[data-area="shop"] .cat-groups .cat-section .product-grid>.product{flex:0 0 min(70vw,260px);scroll-snap-align:start;display:flex}
-  /* price/actions in one line again (wider cards than the old 2-column layout) */
-  body[data-area="shop"] .cat-groups .product .price-row{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
-  body[data-area="shop"] .cat-groups .product .row-actions{width:auto}
-  body[data-area="shop"] .cat-groups .product .row-actions .button{flex:0 0 auto;min-height:40px;padding:0 16px}
-  body[data-area="shop"] .cat-groups .product .price-row .price{font-size:14px}
-  /* title, price and buy are enough on a phone shelf */
-  body[data-area="shop"] .cat-groups .product .product-link p{display:none}
+/* mobile: each shelf is a vertical list (cover left, text right, price + buttons below); !important only against the 13px floor in mobile.css */
+@media (max-width:759.98px){
+  /* ---------- Shop: Regal-Ueberschriften ---------- */
+  body[data-area="shop"] .cat-groups .cat-section{margin:0 0 32px}
+  body[data-area="shop"] .cat-groups .cat-head{display:block;margin:0 0 4px;padding:0}
+  body[data-area="shop"] .cat-groups .cat-head h3{font:600 20px/1.2 'Archivo',sans-serif;padding:0;border:0;border-radius:0;background:none;letter-spacing:-.2px}
+  body[data-area="shop"] .cat-groups .cat-head p{display:block;margin:4px 0 0;font-size:14px;line-height:1.4;white-space:normal;overflow:visible}
+
+  /* ---------- Shop: Liste statt Karussell ---------- */
+  body[data-area="shop"] .cat-groups .cat-section .product-grid,
+  body[data-area="shop"] .product-grid{
+    display:flex;flex-direction:column;gap:0;
+    overflow:visible;margin:0;padding:0;border-bottom:0;scroll-snap-type:none}
+
+  body[data-area="shop"] .product-grid>.product,
+  body[data-area="shop"] .cat-groups .cat-section .product-grid>.product{
+    flex:none;display:grid;
+    grid-template-columns:96px minmax(0,1fr);
+    grid-template-areas:"cover under" "cover info" "price price";
+    grid-template-rows:auto 1fr auto;
+    column-gap:16px;row-gap:0;align-items:start;
+    padding:18px 0;border-bottom:1px solid var(--line);border-radius:0}
+  body[data-area="shop"] .product-grid>.product:last-child{border-bottom:0}
+
+  body[data-area="shop"] .product>*{grid-column:2}
+  body[data-area="shop"] .product .cover-link{grid-area:cover;align-self:start}
+  body[data-area="shop"] .product .p-under{grid-area:under}
+  body[data-area="shop"] .product .product-link:not(.cover-link){grid-area:info;min-width:0}
+  body[data-area="shop"] .product .price-row{grid-area:price}
+
+  /* Cover: kleines Quadrat, ganzes Bild sichtbar */
+  body[data-area="shop"] .product-grid .product .cover{width:96px;height:96px;aspect-ratio:1/1;margin:0}
+  body[data-area="shop"] .product-grid .product:not(.product-free) .cover img{object-fit:cover}
+  body[data-area="shop"] .product-free .free-cover img{height:90%;max-width:90%}
+  body[data-area="shop"] .product-free .free-cover-text span{font-size:22px}
+  body[data-area="shop"] .product-free .free-cover-text small{margin-top:4px;font-size:10px}
+
+  /* Badge, Titel, Text */
+  body[data-area="shop"] .product-grid .product .p-under{margin:0 0 6px;min-height:0}
+  body[data-area="shop"] .product-grid .product .p-under:empty{display:none}
+  body[data-area="shop"] .product .p-under .badge{font-size:11px;padding:3px 7px}
+  /* Platz fuer das Quickview-Auge oben rechts */
+  body[data-area="shop"] .product h3{padding-right:44px;font-size:17px;line-height:1.25;margin:0;display:block;-webkit-line-clamp:unset;overflow:visible}
+  body[data-area="shop"] .cat-groups .product .product-link p:not(.tag-line),
+  body[data-area="shop"] .product .product-link p:not(.tag-line){
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+    margin:6px 0 0;font-size:14px!important;line-height:1.45}
+  body[data-area="shop"] .product .p-rating{margin-top:6px}
+  body[data-area="shop"] .product .tag-line{display:none}
+
+  /* Preis + Buttons: volle Breite unter Cover und Text */
+  body[data-area="shop"] .product .price-row,
+  body[data-area="shop"] .cat-groups .product .price-row{
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+    gap:12px;margin:14px 0 0;padding:0}
+  body[data-area="shop"] .product .price-row .price-wrap{flex:0 1 auto;min-width:0;align-items:center}
+  body[data-area="shop"] .product .price-row .price{font-size:14px;padding:7px 10px}
+  body[data-area="shop"] .product .row-actions,
+  body[data-area="shop"] .cat-groups .product .row-actions{display:flex;flex:0 0 auto;width:auto;gap:8px;align-items:center}
+  body[data-area="shop"] .product .row-actions .outline{display:none}
+  body[data-area="shop"] .product .cart-add-ic{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px}
+  body[data-area="shop"] .product .row-actions .button,
+  body[data-area="shop"] .cat-groups .product .row-actions .button{
+    flex:0 0 auto;min-height:44px;min-width:88px;padding:0 20px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   .cat-groups .cat-section .product-grid{scroll-behavior:auto}
