@@ -9,8 +9,6 @@
 .p3d-on > img,.p3d-on > .gd-float{visibility:hidden}
 .p3d-on .badge{z-index:3}
 
-.p3d-glow{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 62% 56% at 50% 46%,rgba(169,148,230,.26),rgba(138,118,204,.10) 48%,transparent 72%)}
 .p3d-shadow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(5px);transform:translate(-50%,-50%);
   background:radial-gradient(ellipse at center,rgba(0,0,0,.85) 0,rgba(0,0,0,.45) 42%,transparent 72%)}
 .p3d-scene{position:absolute;inset:0;pointer-events:none}
@@ -52,7 +50,6 @@
 .p3d-spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,34,51,.28),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 55%,rgba(42,34,51,.3))}
 .p3d-sp-t{position:relative;writing-mode:vertical-rl;white-space:nowrap}
 .p3d-sp-t b{font:600 min(calc(var(--u)*5),90%)/1 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:rgba(73,59,87,.92)}
-.p3d-sp-round{display:none}
 .p3d-pg{background:#efeae0}
 .p3d-pg-h{background:
   linear-gradient(90deg,rgba(49,35,52,.18),transparent 12%,transparent 88%,rgba(49,35,52,.12)),
@@ -76,7 +73,7 @@
 
 /* ---------- Einbindung: Produktseite, Guide, Galerie ---------- */
 .pd-main.pd-3d{position:relative}
-.pd-thumbs .pd-thumb-3d{display:flex;align-items:center;justify-content:center;color:var(--text,#f4f1f8);background:radial-gradient(circle at 50% 40%,rgba(169,148,230,.28),rgba(255,255,255,.04))}
+.pd-thumbs .pd-thumb-3d{display:flex;align-items:center;justify-content:center;color:var(--text,#f4f1f8)}
 .pd-thumbs .pd-thumb-3d[hidden]{display:none}
 @media(max-width:860px){.pd-main.pd-3d{aspect-ratio:auto;height:440px}}
 @media(max-width:600px){.pd-main.pd-3d{height:400px}}
@@ -87,9 +84,8 @@
 
 /* Nur das Objekt sichtbar: kein Rahmen/Hintergrund um das 3D-Modell */
 .has-p3d,.pd-main.has-p3d,.gd-scene.has-p3d,.product .cover.has-p3d,.cover.has-p3d{
-  background:none!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.has-p3d::before,.has-p3d::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
-.has-p3d .p3d-glow{display:none!important}
-.has-p3d .p3d,.has-p3d .p3d-scene{background:none!important;box-shadow:none!important;border:0!important}
+  background:none;background-color:transparent;background-image:none;
+  border:0;border-radius:0;box-shadow:none;outline:0 !important;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.has-p3d::before,.has-p3d::after{content:none;display:none;background:none;box-shadow:none}
+.has-p3d .p3d,.has-p3d .p3d-scene{background:none;box-shadow:none;border:0}

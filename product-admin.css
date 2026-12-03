@@ -15,7 +15,7 @@
 .pa-links{margin:0 0 16px;font-size:13px}
 .pa-f{display:grid;gap:6px;margin:0 0 14px}
 .pa-f label{font-size:13px;font-weight:600}
-.pa-f input[type="text"],.pa-f input[type="number"],.pa-f textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:14px 'DM Sans',sans-serif}
+.pa-f input[type="text"],.pa-f input[type="number"],.pa-f textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:11px;font:14px 'DM Sans',sans-serif}
 .pa-f input[readonly]{color:var(--muted)}
 .pa-f textarea{resize:vertical;line-height:1.5}
 .pa-f .pa-json{font:12.5px/1.5 ui-monospace,Menlo,monospace}

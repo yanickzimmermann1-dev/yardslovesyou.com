@@ -1,6 +1,7 @@
-/* mobile.css - phone polish, loaded LAST on every page (after area-theme / upload-pink).
-   Only layout, sizing and touch rules, no colours, so the area themes (home purple, upload pink, shop gold, free teal, lab blue) stay untouched.
-   Desktop (>860px) is not affected: everything lives inside max-width media queries. */
+/* mobile.css - responsive layer, loaded LAST on every page (after the page files).
+   Layout, sizing and touch rules only, no colours. Everything lives inside media queries.
+   Phone chrome (tab bar, top bar), buttons, shop/product/guide/cart, upload and lab tool sizes.
+   Touch rule: the visual size may shrink below 44px, the real tap area never does (invisible ::after / ::before extension). */
 
 /* ---- tablets / large phones (<=860px) ---- */
 @media(max-width:860px){
@@ -13,49 +14,289 @@
 }
 
 /* ---- touch devices: no sticky hover lifts ---- */
-@media(hover:none){
-  .button:hover,.outline:hover,.cat-chip:hover,.free-nav a:hover,.cart-btn:hover,.cart-add-ic:hover,.ep-card:hover,.product:hover,.cp:hover{transform:none}
+
+/* ---- desktop dock: 6 items need less padding between 721px and 1100px ---- */
+@media(min-width:721px) and (max-width:1100px){
+  .topbar nav[aria-label="Main"] a{padding:9px 8px;gap:5px;font-size:13px}
+}
+@media(min-width:721px) and (max-width:860px){
+  .topbar nav[aria-label="Main"] a svg{display:none}
+  .topbar nav[aria-label="Main"] a{padding:9px 10px}
 }
 
 /* ---- phones (<=720px) ---- */
 @media(max-width:720px){
-  :root{--topbar-h:56px;--stepper-h:46px}
+
+  /* ===== chrome ===== */
+  /* shared heights: tab bar 56px, top bar 48px, upload stepper ~42px */
+  :root{--tabbar-h:56px;--tabbar-space:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px));--topbar-h:48px;--stepper-h:42px}
   html{scroll-padding-top:calc(var(--topbar-h) + 12px)}
 
-  /* header + tab bar: safe areas, 44px targets, readable labels */
-  .topbar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  /* top bar 48px, safe areas, 44px brand target */
+  .topbar{height:var(--topbar-h);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .topbar .brand{display:inline-flex;align-items:center;min-height:44px}
-  nav[aria-label="Main"]{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px));font-size:12px}
-  nav[aria-label="Main"] a,nav[aria-label="Main"] a span{font-size:12px}
-  /* last content is never hidden behind the tab bar */
-  body{padding-bottom:calc(var(--tabbar-space,64px) + 8px)}
-  footer,footer.site-footer{padding-bottom:calc(var(--tabbar-space,64px) + 24px)}
-  .yly-toast{bottom:calc(var(--tabbar-space,64px) + 14px)}
+  /* round header button: 36px visual, 44px touch area via invisible ::after */
+  .topbar>.cart-btn:not(.cart-float){width:36px;height:36px}
+  .topbar>.cart-btn:not(.cart-float) svg{width:18px;height:18px}
+  .topbar>.cart-btn:not(.cart-float)::after{content:"";position:absolute;inset:-4px}
 
+  /* bottom tab bar: icon 20px + 11px label stacked, tight padding; 3+49+3+1 border = 56px */
+  nav[aria-label="Main"]{padding:3px max(6px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-sizing:border-box;font-size:12px}
+  nav[aria-label="Main"] a{min-height:49px;padding:4px 2px;gap:2px;border-radius:10px}
+  nav[aria-label="Main"] a svg{width:20px;height:20px}
+  nav[aria-label="Main"] a,nav[aria-label="Main"] a span{font-size:11px;line-height:1.2}
+  /* content, footer, toast and sticky buy bar stay clear of the tab bar */
+  body{padding-bottom:calc(var(--tabbar-space) + 8px)}
+  footer,footer.site-footer{padding-bottom:calc(var(--tabbar-space) + 24px)}
+  .yly-toast{bottom:calc(var(--tabbar-space) + 14px)}
+  .pd-sticky{bottom:var(--tabbar-space)}
+
+  /* upload stepper: slim single row below the top bar; the dots stay compact, their touch area grows invisibly */
+  .up-stepper{top:calc(var(--topbar-h) + 4px);padding:4px 10px;margin-bottom:10px}
+  .up-stepper ol{flex-wrap:nowrap}
+  .up-step{position:relative;padding:2px 6px 2px 2px}
+  .up-step::after{content:"";position:absolute;inset:-7px -4px}
+  .up-step .n{width:24px;height:24px}
+  /* anchors / scrolled sections land below header AND sticky stepper */
+  .upload-card,.custom-card,.rv-section,#hear,#services{scroll-margin-top:calc(var(--topbar-h) + var(--stepper-h) + 12px)}
+
+  /* ===== type floors + tap targets ===== */
   /* readable small print (>=13px body text, >=12px labels) */
-  .hint,.fineprint,small,.footer-copy,#year,.mc-private,.mc-eyebrow,.up-link,.sp-hint,.cp-link,.bl-hint,#file-hint,#drop-next,#et-board-date,.tag-line,.pl-seed,.pl-n,.pl-sub{font-size:13px}
-  .eyebrow,.ar-tag,.badge,.gd-card-tag,#et-daily-no,.pl-role{font-size:12px}
-  .pl-seg button{font-size:12px}
-  .cart-lbl,#sticky-buy-btn{font-size:14px}
+  .hint,.fineprint,small,.footer-copy,#year,.mc-private,.up-link,.sp-hint,.cp-link,.bl-hint,#file-hint,#et-board-date,.tag-line{font-size:13px}
+  .badge,#et-daily-no{font-size:12px}
+  .cart-lbl{font-size:14px}
+  body .pd-specs li,body .trust span,body .opt,body .up-approx,body .cm-bpm span,body .cm-bpm strong,body .cm-key-row span,body .ed-tools button,body .ed-snap,body .license-badge{font-size:13px}
+  body .tag-line,body .cm-chord span{font-size:12px}
+  /* floors: must beat component sizes of higher specificity (footer.site-footer .footer-copy, .gd-card.is-free .gd-card-tag, kbd/small rules) */
+  body .footer-copy,body .product-link p,body .mc-private,body kbd{font-size:13px !important}
+  body button small,body .gd-card-tag{font-size:12px !important}
 
   /* 44px tap targets */
-  .cat-chip,.sp-pill,.cm-pill,.ep-go,.up-link,.back-link,.cp-link,label.consent,.play-btn,#sticky-cart-btn,#sticky-buy-btn,.gd-addcart{min-height:44px}
+  .up-link,.back-link,.cp-link,label.consent,.play-btn{min-height:44px}
   .cart-add-ic,.gd-addcart{min-width:44px;min-height:44px}
-  .qv-eye{width:44px;height:44px;top:24px;right:24px}
-  .ep-go,.up-link,.back-link,.cp-link{display:inline-flex;align-items:center}
+  .up-link,.back-link,.cp-link{display:inline-flex;align-items:center}
   footer a{display:inline-flex;align-items:center;min-height:44px}
-  /* the stepper dots stay compact, their touch area grows invisibly */
-  .up-step{position:relative}
-  .up-step::after{content:"";position:absolute;inset:-9px -4px}
-  /* upload: anchors / scrolled sections land below header AND sticky stepper */
-  .mc-section,.upload-card,.custom-card,.rv-section,#hear,#services{scroll-margin-top:calc(var(--topbar-h) + var(--stepper-h) + 16px)}
+  /* text links: bigger hit area without changing line height */
+  main p a:not(.button):not(.outline),main li a:not(.button):not(.outline),main span a:not(.button):not(.outline),.hint a,.fineprint a,.bl-hint a{padding:14px 0}
+  .crumbs a,a.back-link,.license-badge a{display:inline-flex;align-items:center;min-height:44px}
+  .ed-tools button,label.ed-snap{min-height:44px}
+  label.ed-snap{display:inline-flex;align-items:center;gap:8px}
+  .cm-bpm input[type="range"],.bl-ctl input[type="range"]{height:44px}
 
-  /* Perc Lab: intentional sideways scroll with a visible hint */
-  .pl-scroll::before{content:"Swipe sideways to see all steps \2192";position:sticky;left:0;display:block;width:max-content;padding:0 0 8px;font:500 12px 'DM Sans',sans-serif;color:var(--muted)}
-  .pl-grid{--head:200px}
-  .pl-head{grid-template-columns:40px 40px minmax(0,1fr) 40px}
-  .pl-mini{width:40px;height:40px}
-  .pl-sound{min-height:40px}
+  /* ===== buttons ===== */
+  /* base pill buttons: 44px, tighter padding, never forced full width */
+  .button,.outline{min-height:44px;padding:10px 18px}
+
+  /* hero CTA row: wrapping row, auto-width buttons, primary max 48px */
+  .hero-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .hero-actions .button,.hero-actions .outline{width:auto;min-height:44px;max-height:48px;flex:0 0 auto}
+  .hero-actions.ha-spaced{margin-top:16px}
+
+  /* next-step block (every page): inline buttons, smaller gaps and top margin */
+  .next-step{margin-top:32px}
+  .ns-box{gap:12px 16px}
+  .ns-actions{flex-direction:row;flex-wrap:wrap;width:auto;gap:8px}
+  .ns-actions .button,.ns-actions .outline{width:auto;flex:0 0 auto}
+
+  /* section head with a secondary outline CTA: heading left, button right (compact) */
+  .section-head:has(>.outline),.section-head:has(>.button){flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+  .section-head>.outline,.section-head>.button{flex:0 0 auto;width:auto;padding:8px 16px}
+  .section-head>div{min-width:0}
+
+  /* email + button on one row when it fits, wraps (stacked) otherwise */
+  .free-kit-form{gap:10px}
+  .free-kit-row{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .free-kit-row input{flex:1 1 130px;min-width:0;width:auto}
+  .free-kit-row .button{width:auto;flex:0 0 auto;padding:10px 16px}
+
+  /* before/after: 48px play + switch, labels kept compact */
+  .ba-cta{margin-top:10px}
+  .ba-cta .outline{width:auto}
+  .ba-controls{gap:8px;margin-top:12px;grid-template-columns:48px minmax(0,1fr)}
+  .ba-play{width:48px;height:48px}
+  .ba-switch{height:54px}
+  .ba-switch button{min-height:44px}
+
+  /* ===== shop cards (.product, borderless, padding 0) ===== */
+  .product h3{margin:0 0 3px}
+  .product p{line-height:1.45}
+  /* description max 3 lines (tag-line stays untouched) */
+  .product .product-link p:not(.tag-line){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+  .product .tag-line{margin-top:4px}
+  /* badge / sound-preview row under the image */
+  .product-grid .product .p-under{margin:0 0 6px;gap:6px}
+  .product-grid .product .p-under.p-keep{min-height:20px}
+  .product-grid .product .sp-layer{gap:6px}
+  /* action row: price left, cart icon + Buy right, one line */
+  .product .price-row{flex-wrap:nowrap;gap:8px;padding-top:8px}
+  .product .price-row .price-wrap{flex:1 1 auto;min-width:0;gap:6px}
+  .product .price-row .price{font-size:18px}
+  .product .row-actions{flex:0 0 auto;gap:6px;align-items:center}
+  /* cart icon: visual 40px, tap area 44px via ::after */
+  .product .cart-add-ic{width:40px;height:40px;min-width:40px;min-height:40px;position:relative}
+  .product .cart-add-ic::after{content:"";position:absolute;inset:-2px}
+  .product .cart-add-ic svg{width:17px;height:17px}
+  /* Buy: visual 40px, tap area 44px via ::before (::after is kept for the shine, overflow opened for the extension) */
+  .product .row-actions .button{min-height:40px;padding:0 16px;overflow:visible}
+  .product .row-actions .button::before{content:"";position:absolute;inset:-2px 0}
+  /* quick-view eye: visual 36px, tap area 44px */
+  .qv-eye{width:36px;height:36px;top:10px;right:10px}
+  .qv-eye::after{content:"";position:absolute;inset:-4px}
+  .qv-eye svg{width:17px;height:17px}
+  /* "Play sounds" pill: visual 36px, tap area 44px */
+  .product-grid .product .sp-pill,.sp-pill{height:36px;min-height:36px;position:relative}
+  .sp-pill::after{content:"";position:absolute;inset:-4px -2px}
+
+  /* ===== product page: price + cart icon + Buy now on ONE row ===== */
+  .pd-buy{flex-wrap:nowrap;gap:8px;margin:16px 0 4px}
+  .pd-buy .button{justify-content:center}
+  .pd-buy .price-wrap{flex:1 1 auto;min-width:0;gap:6px}
+  .pd-buy .price{font-size:24px}
+  .pd-buy .was-price{font-size:14px}
+  /* Add to cart: icon only (label stays for screen readers + cart.js label sync), 44x44 */
+  .pd-buy .outline[data-cart-add],.pd-buy [data-cart-add]{flex:0 0 44px;width:44px;min-width:44px;max-width:44px;min-height:44px;height:44px;padding:0;gap:0;justify-content:center}
+  .pd-buy [data-cart-add] .cart-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Buy now: 44px, takes the remaining width, no own row */
+  .pd-buy #buy-btn,.pd-buy .button:not([data-cart-add]){flex:0 0 auto;min-width:0;max-width:none;min-height:44px;padding:0 20px;white-space:nowrap}
+
+  /* ===== guide pages: price | cart icon | Get the guide, free chapter on its own slim row ===== */
+  .gd-buyrow{flex-wrap:wrap;gap:8px}
+  .gd-buyrow .price-wrap{flex:1 1 auto;order:0;min-width:0;gap:6px}
+  .gd-buyrow .price{font-size:24px}
+  .gd-buyrow .gd-addcart{order:1;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;border:1px solid var(--line);border-radius:50%;text-decoration:none;position:relative}
+  .gd-buyrow .gd-addcart .cart-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .gd-buyrow .gd-buy{order:2;flex:1 1 0;width:auto;min-width:110px;min-height:44px;padding:0 14px}
+  .gd-buyrow .gd-free-btn{order:3;flex:1 1 100%;width:100%;min-height:44px}
+
+  /* ===== sticky buy bar (.pd-sticky) ===== */
+  .pd-sticky-inner{padding:6px 0;gap:8px;width:calc(100% - 24px)}
+  .pd-sticky .price{font-size:17px}
+  .pd-sticky .pd-sticky-inner .cart-actions{gap:6px}
+  .pd-sticky #sticky-buy-btn{min-height:44px;padding:0 16px;font-size:14px}
+  /* cart button: icon only 44x44 */
+  .pd-sticky #sticky-cart-btn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;gap:0}
+  .pd-sticky #sticky-cart-btn .cart-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* floating cart bubble stays just above the bar */
+  body:has(.pd-sticky.visible) .cart-btn.cart-float{bottom:calc(var(--tabbar-space,64px) + 66px)}
+
+  /* ===== cross-sell (.xs) ===== */
+  .xs{margin-top:28px}
+  .xs-intro{margin-bottom:12px}
+  .xs-bundle{padding:12px 14px;margin-bottom:12px;gap:10px 14px}
+  .xs-actions{gap:8px}
+  .xs-actions .button,.xs-actions .outline{min-height:44px;padding:0 14px}
+  .xs-body{padding:10px;gap:4px}
+  /* card button: visual 40px, tap area 44px */
+  .xs-body .outline{min-height:40px;padding:0 12px;overflow:visible;margin-top:6px}
+  .xs-body .outline::before{content:"";position:absolute;inset:-2px 0}
+
+  /* ===== cart drawer (bottom sheet) ===== */
+  .cart-head{padding:12px 16px 10px}
+  .cart-body{padding:2px 16px 10px}
+  .cart-item{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:10px 0}
+  .cart-thumb{width:52px;height:52px;border-radius:10px}
+  .cart-price{margin-top:3px}
+  /* remove + close: visual 36px, tap area 44px */
+  .cart-rm{position:relative}
+  .cart-rm::after,.cart-x::after{content:"";position:absolute;inset:-4px}
+  .cart-x{position:relative;width:36px;height:36px}
+  /* mini upsell / hint buttons: visual 36px, tap area 44px */
+  .cart-upsell,.cart-hint{margin-top:12px;padding:12px}
+  .cart-hint .outline,.cart-mini .outline{overflow:visible;padding:0 14px}
+  .cart-hint .outline::before,.cart-mini .outline::before{content:"";position:absolute;inset:-4px 0}
+  .cart-foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .cart-sum{margin-bottom:4px}
+  .cart-sum.total{margin:8px 0 10px;padding-top:8px}
+  .cart-checkout{min-height:46px;font-size:15px}
+  .cart-continue{margin-top:6px;min-height:44px}
+  .cart-note{margin-top:6px}
+
+  /* ===== upload ===== */
+  /* service cards: compact rows, name left / price right, details smaller below */
+  .service-picker{grid-template-columns:minmax(0,1fr);gap:8px}
+  body[data-area="service"] .service-option .opt{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:1px;
+    align-items:baseline;height:auto;min-height:44px;padding:10px 14px;border-radius:10px}
+  body[data-area="service"] .service-option .opt strong{grid-column:1;grid-row:1;font-size:15px;line-height:1.3}
+  /* price moves up to the first line (overrides margin-top:auto / padding-top of the area theme) */
+  body[data-area="service"] .service-option .opt .opt-price{grid-column:2;grid-row:1;margin:0;padding:0;font-size:15px;line-height:1.3;white-space:nowrap;text-align:right}
+  /* the two detail lines stay (2nd + 3rd child), smaller */
+  body[data-area="service"] .service-option .opt>span:nth-child(2),
+  body[data-area="service"] .service-option .opt>span:nth-child(3){grid-column:1 / -1;font-size:12px;line-height:1.35;min-width:0}
+  body[data-area="service"] .service-option .opt>span:nth-child(2){grid-row:2}
+  body[data-area="service"] .service-option .opt>span:nth-child(3){grid-row:3}
+  .service-picker+.up-slots,.up-slots{margin-top:8px}
+  /* form: tighter rhythm */
+  .upload-card{padding:16px}
+  .upload-form{gap:14px}
+  .up-fields{gap:14px}
+  .up-opts{grid-template-columns:minmax(0,1fr);gap:14px}
+  .field{gap:6px}
+  .field > label,.field legend{margin-bottom:2px}
+  #track-wishes{min-height:0;height:84px}
+  /* add-on / rush checkbox row: slimmer but still >=44px; check mark re-aligned to the new padding */
+  body[data-area="service"] .up-check{padding:10px 12px;gap:12px;min-height:44px}
+  body[data-area="service"] .up-check::after{left:19px;top:13px}
+  body[data-area="service"] .up-check span{gap:2px}
+  .up-summary{padding:10px 12px;gap:4px}
+  .up-summary .up-total{margin-top:2px;padding-top:8px;font-size:17px}
+  .upload-form .trust{margin:0}
+  /* primary actions: full width 48px, inline margin-top removed */
+  #submit-btn,#inq-btn,.upload-form>.button[type="submit"]{align-self:stretch;width:100%;min-height:48px;justify-content:center;margin-top:0}
+  /* custom beat inquiry card */
+  .custom-card{gap:12px;padding:16px}
+  #inq-desc{min-height:0;height:104px}
+  #inq-links{min-height:0;height:68px}
+
+  /* ===== lab tools ===== */
+  /* shared tool CTA card: single next-step CTA full width */
+  .bl-cta{flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+  .bl-cta h2{font-size:22px}
+  .bl-cta .button{width:100%;justify-content:center;min-height:44px}
+  /* action rows: tidy 2-col grid, 44px, single-line labels */
+  .bl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bl-actions>:first-child:nth-last-child(odd){grid-column:1/-1}
+  .bl-actions>*{width:100%;justify-content:center;text-align:center}
+  .bl-actions>*,
+  .pl .bl-actions .button,.pl .bl-actions .outline{
+    min-height:44px;min-width:0;padding:8px 10px;font-size:13px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:6px
+  }
+  .pl .bl-hint{margin-top:12px}
+  /* Chord Starter: compact pills, 44px hit area via ::after */
+  .cm-pills{gap:6px}
+  .cm-pill{position:relative;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
+  .cm-pill::after{content:"";position:absolute;inset:-4px -2px}
+  .cm-settings{row-gap:14px;margin-bottom:14px}
+  .cm-field{gap:8px}
+  .cm-sound-row{gap:10px}
+  .cm-generate-row{gap:10px;padding:12px 0;margin-bottom:14px}
+  .cm-generate-row .cm-generate{min-height:46px;padding:0 22px}
+  .cm-generate-row .bl-play{width:50px;height:50px}
+  /* Ear Trainer: setup, chips, segments, hint */
+  #et-setup,#et-game,#et-result{padding:16px}
+  .et-lbl{margin:14px 0 8px}
+  .et-chips{gap:6px}
+  .et-chip{min-height:44px;padding:0 16px}
+  .et-seg button{min-height:44px}
+  .et-hint{margin:8px 0 14px}
+  .et-big{min-height:48px}
+  .et-modes{gap:12px;margin:18px 0 22px}
+  .et-mode{padding:18px}
+  /* Ear Trainer: game (HUD, A/B, answer buttons) */
+  .et-hud{margin-bottom:10px}
+  .et-deck{margin:10px 0 4px}
+  .et-ab{height:60px}
+  .et-opts{gap:10px}
+  .et-opt{min-height:64px;border-radius:10px}
+  .et-opt b{font-size:26px}
+  .is-btn .et-opt b{font-size:18px}
+  .et-res-actions{gap:8px;margin-bottom:14px}
+  .et-res-actions .button,.et-res-actions .outline{min-height:46px}
+  /* Mix Check page */
+  .mc{padding:16px}
+  .mc-mode{margin-bottom:12px}
+  .mc-drop{min-height:150px;padding:20px 16px}
 }
 
 /* ---- narrow phones (<=420px) ---- */
@@ -63,44 +304,12 @@
   .wrap{width:calc(100% - 28px)}
   .hero h1{font-size:clamp(32px,10vw,44px)}
   h2{font-size:clamp(24px,7.4vw,30px);line-height:1.12}
-  .hero-actions .button,.hero-actions .outline{min-height:50px}
-}
-
-/* ---- phones: final text floors + remaining tap targets ---- */
-@media(max-width:720px){
-  body .footer-copy,body .product-link p,body .pd-specs li,body .trust span,body .opt,body .up-approx,body .gd-card-tag,body .cm-chord span,body .pl-field span,body .pl-field strong,body .cm-bpm span,body .cm-bpm strong,body .cm-key-row span,body .ed-tools button,body .ed-snap,body .license-badge,body .mc-private,body kbd{font-size:13px !important}
-  body button small,body .gd-card-tag,body .tag-line{font-size:12px !important}
-  body .cm-chord span{font-size:12px !important}
-  /* text links: bigger hit area without changing line height */
-  main p a:not(.button):not(.outline),main li a:not(.button):not(.outline),main span a:not(.button):not(.outline),.hint a,.fineprint a,.bl-hint a{padding:14px 0}
-  .crumbs a,a.back-link,.license-badge a{display:inline-flex;align-items:center;min-height:44px}
-  .pl-seg button,.ed-tools button,label.ed-snap{min-height:44px}
-  label.ed-snap{display:inline-flex;align-items:center;gap:8px}
-  .cm-bpm input[type="range"],.bl-ctl input[type="range"],.pl-field input[type="range"]{height:44px}
-  .pl-vol{height:40px}
-}
-
-/* ---- product pages: price + Add to cart share a row, Buy now is full width below ---- */
-@media(max-width:720px){
-  .pd-buy{gap:12px}
-  .pd-buy .price-wrap{flex:0 0 auto}
-  .pd-buy .button{flex:1 1 0;justify-content:center;min-height:50px}
-  .pd-buy .outline{flex:1 1 100%;justify-content:center;min-height:50px}
-}
-
-/* ---- upload: slimmer sticky stepper, full-width primary actions ---- */
-@media(max-width:720px){
-  .up-stepper{top:calc(var(--topbar-h) + 6px);padding:6px 10px;margin-bottom:14px}
-  .up-step .n{width:24px;height:24px}
-  #submit-btn,#inq-btn,.upload-form>.button[type="submit"]{align-self:stretch !important;width:100%;min-height:52px;justify-content:center}
-}
-
-/* ---- tool pages: single next-step CTA full width, action rows as tidy 2-col grid ---- */
-@media(max-width:720px){
-  .bl-cta{flex-direction:column;align-items:stretch;gap:16px;padding:20px}
-  .bl-cta h2{font-size:22px}
-  .bl-cta .button{width:100%;justify-content:center;min-height:50px}
-  .bl-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .bl-actions>*{width:100%;justify-content:center;text-align:center;min-height:48px}
-  .bl-actions>:first-child:nth-last-child(odd),.bl-actions>.bl-wide{grid-column:1/-1}
+  /* before/after: single-line labels (sub-label stays readable to screen readers), 44px play */
+  .ba-controls{grid-template-columns:44px minmax(0,1fr)}
+  .ba-play{width:44px;height:44px}
+  .ba-play svg:not(.ba-ring){width:24px;height:24px}
+  .ba-switch button small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ba-switch button{flex-direction:row}
+  /* long action labels ("Publish to Community", "Download WAV + stems") fit one line */
+  .bl-actions>*,.pl .bl-actions .button,.pl .bl-actions .outline{padding:8px 6px;font-size:12.5px;letter-spacing:0}
 }

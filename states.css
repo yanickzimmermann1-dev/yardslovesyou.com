@@ -1,16 +1,5 @@
 /* states.css – consistent empty / error state card (used with states.js) */
-.yly-state{
-  grid-column:1/-1;
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  gap:10px;
-  max-width:520px;width:100%;
-  margin:12px auto;
-  padding:28px 22px 24px;
-  border:1px solid rgba(var(--area-rgb,182,138,255),.45);
-  border-radius:10px;
-  background:linear-gradient(180deg,var(--panel,#231d2a),rgba(35,29,42,.6));
-  color:var(--muted,#aba4b3);
-}
+.yly-state{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:520px;width:100%;margin:12px auto;padding:28px 22px 24px;border-radius:10px;color:var(--muted,#aba4b3)}
 .yly-state-ic{
   width:52px;height:52px;border-radius:50%;
   display:grid;place-items:center;

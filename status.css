@@ -1,7 +1,7 @@
 /* Bestellstatus (status.html), Admin (order-admin.html) und Tracking-Karte (success.html) */
 .st{max-width:760px}
-.st-card,.tr-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card,10px);padding:24px;margin:0 0 18px}
-.st-card h2,.tr-card h2{margin:0 0 6px;font:600 22px 'Archivo';letter-spacing:-.5px}
+.st-card,.tr-card{border-radius:var(--r-card,10px);padding:24px;margin:0 0 18px}
+.st-card h2,.tr-card h2{margin:0 0 6px;font:600 22px 'Archivo'}
 .st-card h3{margin:0 0 10px;font:600 16px 'Archivo'}
 .st-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;color:var(--muted);font-size:13px}
 .st-badge{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(188,160,233,.15);color:var(--purple);font-size:12px;font-weight:700}
@@ -12,10 +12,10 @@
 .tk li{position:relative;text-align:center;padding:0 4px}
 .tk li::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
 .tk li:first-child::before{display:none}
-.tk li.done::before,.tk li.now::before{background:linear-gradient(90deg,var(--purple),var(--pink));transform-origin:left;animation:tkLine .7s var(--smooth,ease) both}
+.tk li.done::before,.tk li.now::before{transform-origin:left;animation:tkLine .7s var(--smooth,ease) both}
 .tk .dot{position:relative;z-index:1;width:40px;height:40px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--line);color:var(--muted)}
 .tk li.done .dot{background:var(--purple);border-color:var(--purple);color:#231c2a}
-.tk li.now .dot{border-color:var(--purple);color:var(--purple);box-shadow:0 0 0 0 rgba(188,160,233,.6);animation:tkPulse 2s infinite}
+.tk li.now .dot{border-color:var(--purple);color:var(--purple)}
 .tk li.rev .dot{border-color:var(--pink);color:var(--pink)}
 .tk .lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .tk li.done .lbl,.tk li.now .lbl{color:var(--text)}
@@ -24,7 +24,6 @@
 .tk li:nth-child(2){animation-delay:.12s}.tk li:nth-child(3){animation-delay:.24s}.tk li:nth-child(4){animation-delay:.36s}
 @keyframes tkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes tkLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes tkPulse{0%{box-shadow:0 0 0 0 rgba(188,160,233,.55)}70%{box-shadow:0 0 0 12px rgba(188,160,233,0)}100%{box-shadow:0 0 0 0 rgba(188,160,233,0)}}
 .st-loop{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(222,182,238,.1);color:var(--pink);font-size:14px}
 .st-note{position:relative;margin:18px 0 0;padding:14px 16px;border-radius:10px 10px 10px 4px;background:var(--panel2);border:1px solid var(--line);line-height:1.6;white-space:pre-wrap}
 .st-note small{display:block;color:var(--muted);margin-bottom:4px;font-weight:600}
@@ -49,7 +48,7 @@
 .st-stars label:hover{transform:scale(1.1)}
 .st-stars input:focus-visible + label{outline:2px solid var(--st-star);outline-offset:2px}
 .st-stars svg{width:34px;height:34px;display:block}
-.st-form input[type="text"]{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:15px 'DM Sans'}
+.st-form input[type="text"]{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;font:15px 'DM Sans'}
 .st-form input[type="text"]:focus{outline:2px solid var(--purple);outline-offset:1px}
 .st-lab{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:-4px}
 .st-consent{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
@@ -70,7 +69,7 @@
 .oa-sub{color:var(--muted);font-size:13px;line-height:1.6;margin:4px 0 0;overflow-wrap:anywhere}
 .oa-rev{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(222,182,238,.1);color:var(--pink);font-size:14px;white-space:pre-wrap}
 .oa-row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-.oa-row select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:14px 'DM Sans'}
+.oa-row select{background:var(--bg);color:var(--text);border:1px solid var(--line);padding:11px;font:14px 'DM Sans'}
 .oa-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .oa-file{display:none}
 .oa-cd{display:inline-block;padding:3px 10px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
@@ -88,7 +87,7 @@
   .tk .lbl{font-size:11.5px}.tk .ts{font-size:10px}
   .tk .dot{width:34px;height:34px}.tk li::before{top:16px}
 }
-@media(prefers-reduced-motion:reduce){.tk li,.tk li.done::before,.tk li.now::before,.tk li.now .dot{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.tk li,.tk li.done::before,.tk li.now::before{animation:none;opacity:1}.tk li.now .dot{opacity:1}}
 /* Order admin: Stats */
 .sx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .sx-kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}

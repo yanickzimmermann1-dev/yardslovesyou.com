@@ -1,7 +1,7 @@
 /* work.css - Work page (sketchbook / crate-digging gallery). Tokens from unslop.css (--surface, --line-strong, --accent). */
 
 .wk-head{padding:clamp(40px,6vw,56px) 0 clamp(18px,3vw,26px)}
-.wk-head h1{font-size:var(--h1-size,clamp(38px,5.6vw,60px));letter-spacing:-2.5px;line-height:1.02;margin:14px 0 12px}
+.wk-head h1{font-size:var(--h1-size,clamp(38px,5.6vw,60px));line-height:1.02;margin:14px 0 12px}
 .wk-head .muted{max-width:560px;margin:0}
 .wk-section{margin:0 0 var(--sec-gap,90px)}
 .wk-cta{margin:0 0 40px}

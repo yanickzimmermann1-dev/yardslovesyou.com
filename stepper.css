@@ -1,5 +1,5 @@
 /* Upload progress stepper */
-.up-stepper{position:sticky;top:78px;z-index:4;margin:0 0 20px;padding:10px 14px;background:#1b1620e6;border:1px solid var(--line,#372c41);border-radius:10px;backdrop-filter:blur(14px)}
+.up-stepper{position:sticky;top:78px;z-index:4;margin:0 0 20px;padding:10px 14px;border:1px solid var(--line,#372c41);border-radius:10px}
 .up-stepper ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
 .up-stepper li{display:flex;align-items:center;flex:1 1 0;min-width:0}
 .up-stepper li:not(:last-child)::after{content:"";flex:1 1 auto;height:2px;margin:0 8px;background:var(--line,#372c41);border-radius:2px;transition:background .4s}
@@ -12,17 +12,16 @@ li.done .up-step .n{background:var(--purple,#bca0e9);border-color:var(--purple,#
 li.done .up-step .n span{display:none}
 li.done .up-step .n svg{display:block}
 li.current .up-step{color:var(--text,#f5f2f9)}
-li.current .up-step .n{border-color:var(--purple,#bca0e9);color:var(--purple,#bca0e9);transform:scale(1.1);box-shadow:0 0 0 4px #bca0e926}
-li.current.busy .up-step .n{animation:upPulse 1.2s ease-in-out infinite}
+li.current .up-step .n{border-color:var(--purple,#bca0e9);color:var(--purple,#bca0e9);transform:scale(1.1)}
+
 .up-step:focus-visible{outline:2px solid var(--purple,#bca0e9);outline-offset:2px}
-@keyframes upPulse{50%{box-shadow:0 0 0 8px #bca0e910}}
 @media(max-width:600px){
   .up-stepper{top:64px;padding:8px 10px}
   .up-step .l{display:none}
   li.current .up-step .l{display:inline}
   .up-stepper li.current{flex:2 1 0}
 }
-@media(prefers-reduced-motion:reduce){.up-step .n,.up-stepper li::after{transition:none}li.current.busy .up-step .n{animation:none}}
+@media(prefers-reduced-motion:reduce){.up-stepper li::after{transition:none}}
 
 /* from mixcalc.css (finder removed 2026-11-30) */
 .upload-card{scroll-margin-top:80px}

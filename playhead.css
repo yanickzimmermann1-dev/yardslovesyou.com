@@ -2,10 +2,10 @@
    the headline is revealed right behind it, then subline + buttons rise in and "Play a beat" gets one highlight.
    Enabled only by html.ph-on (playhead-gate.js). No blur, no 3D, no glow, no loops. Done by ~1.4s. */
 @media (prefers-reduced-motion:no-preference){
-  /* win over unslop.css (.hero.hx .hx-tilt / .hx-cta>* / html.js-motion .hero ... animation:none!important) */
-  html.ph-on .hero.hx .hx-tilt{animation:none!important}
+  /* outranks the animation:none rules of styles.css (.hero.hx .hx-tilt / .hx-cta>* / html.js-motion .hero ...) by specificity */
+  html.ph-on .hero.hx .hx-tilt{animation:none}
   html.ph-on .hero.hx .hx-h1{position:relative;
-    animation:ph-clip 720ms cubic-bezier(.45,0,.25,1) 80ms backwards!important}
+    animation:ph-clip 720ms cubic-bezier(.45,0,.25,1) 80ms backwards}
   html.ph-on .hero.hx .hx-h1::before,
   html.ph-on .hero.hx .hx-h1::after{content:"";position:absolute;pointer-events:none;left:100%;
     animation:ph-move 720ms cubic-bezier(.45,0,.25,1) 80ms both,ph-fade 200ms ease-out 800ms forwards}
@@ -15,10 +15,10 @@
   html.ph-on .hero.hx .hx-h1::before{top:calc(-8% - 1px);width:0;height:0;margin-left:-4px;
     border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--accent);z-index:1}
 
-  html.ph-on .hero.hx .muted{animation:ph-rise 260ms ease-out 650ms backwards!important}
-  html.ph-on .hero.hx .hx-cta>*{animation:ph-rise 260ms ease-out 650ms backwards!important}
-  html.ph-on .hero.hx .hx-cta>*:nth-child(2){animation-delay:710ms!important}
-  html.ph-on .hero.hx .hx-cta>*:nth-child(3){animation-delay:770ms!important}
+  html.ph-on .hero.hx .muted{animation:ph-rise 260ms ease-out 650ms backwards}
+  html.ph-on .hero.hx .hx-cta>*{animation:ph-rise 260ms ease-out 650ms backwards}
+  html.ph-on .hero.hx .hx-cta>*:nth-child(2){animation-delay:710ms}
+  html.ph-on .hero.hx .hx-cta>*:nth-child(3){animation-delay:770ms}
 }
 @keyframes ph-clip{
   from{clip-path:inset(-14% calc(100% - 4px) -14% -10px)}

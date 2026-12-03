@@ -33,6 +33,3 @@ body::before{
 @media(pointer:fine){.hs-grab{cursor:grab}.hs-grab.is-grabbing{cursor:grabbing}}
 .hs-dia.hs-live .hs-pend,.hs-dia.hs-live .hs-gem{will-change:transform}
 
-@media(prefers-reduced-motion:reduce){
-  .hs-spk{display:none}
-}
