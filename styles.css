@@ -1208,8 +1208,29 @@ input[type="checkbox"],input[type="range"]{border-radius:0;box-shadow:none !impo
 .cm-note.ed{transition:box-shadow .2s}
 
 /* ---------- Einblenden beim Scrollen (motion.js) ---------- */
-html.js-motion .rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .28s var(--smooth,ease), transform .28s var(--smooth,ease)}
-html.js-motion .rv.in{opacity:1;transform:none}
+/* Karten/Tracks "rasten ein" wie ein Clip auf der Timeline: kurzer Versatz von links, kein Float/Scale */
+html.js-motion .rv:not(.section-head){transition:opacity 240ms cubic-bezier(.2,.9,.1,1), translate 240ms cubic-bezier(.2,.9,.1,1)}
+html.js-motion .rv:not(.in):not(.section-head){opacity:0;translate:-12px 0}
+html.js-motion .rv.in:not(.section-head){opacity:1}
+
+/* Section-Head: Container bleibt stehen, der Playhead faehrt einmal ueber die h2 (Look wie playhead.css, aber unabhaengig vom Hero) */
+html.js-motion .section-head.rv h2{position:relative;width:fit-content;max-width:100%;clip-path:inset(-14% calc(100% - 4px) -14% -10px)}
+html.js-motion .section-head.rv.in h2{clip-path:inset(-14% -4px -14% -10px);animation:rvph-clip 450ms cubic-bezier(.45,0,.25,1) backwards}
+html.js-motion .section-head.rv h2::before,
+html.js-motion .section-head.rv h2::after{content:"";position:absolute;pointer-events:none;left:100%;opacity:0;visibility:hidden}
+html.js-motion .section-head.rv.in h2::before,
+html.js-motion .section-head.rv.in h2::after{visibility:visible;animation:rvph-move 450ms cubic-bezier(.45,0,.25,1) both,rvph-fade 160ms ease-out 450ms forwards}
+html.js-motion .section-head.rv h2::after{top:-8%;bottom:-8%;width:2px;margin-left:-1px;background:var(--accent)}
+html.js-motion .section-head.rv h2::before{top:calc(-8% - 1px);width:0;height:0;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--accent);z-index:1}
+/* Eyebrow & Co. steigen kurz nach dem Sweep ein */
+html.js-motion .section-head.rv:not(.in) > :not(h2):not(div),
+html.js-motion .section-head.rv:not(.in) > div > :not(h2){opacity:0}
+html.js-motion .section-head.rv.in > :not(h2):not(div),
+html.js-motion .section-head.rv.in > div > :not(h2){animation:rvph-rise 200ms ease-out 450ms backwards}
+@keyframes rvph-clip{from{clip-path:inset(-14% calc(100% - 4px) -14% -10px)}to{clip-path:inset(-14% -4px -14% -10px)}}
+@keyframes rvph-move{from{left:0%;opacity:1}to{left:100%;opacity:1}}
+@keyframes rvph-fade{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes rvph-rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 
 @keyframes heroIn{from{opacity:0;transform:translateY(22px)}}
 
@@ -1221,7 +1242,10 @@ html.js-motion .rv.in{opacity:1;transform:none}
 
 /* Ruhige Version für „Bewegung reduzieren“ */
 @media(prefers-reduced-motion:reduce){
-  html.js-motion .rv{opacity:1;transform:none;transition:none}
+  html.js-motion .rv:not(.section-head),html.js-motion .rv:not(.in):not(.section-head){opacity:1;translate:none;transition:none}
+  html.js-motion .section-head.rv h2{clip-path:none;animation:none}
+  html.js-motion .section-head.rv h2::before,html.js-motion .section-head.rv h2::after{display:none}
+  html.js-motion .section-head.rv > *,html.js-motion .section-head.rv > div > *{opacity:1!important;animation:none!important}
   html.js-motion .hero *{animation:none!important}
   .live-pill.visible{animation:none}
 

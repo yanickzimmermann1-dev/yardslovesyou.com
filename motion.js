@@ -161,6 +161,8 @@
 
       /* ---------- Einblenden beim Scrollen ---------- */
       var RV_SEL = '.section-head, .product, .service-card, .track, .cp, .free-nav a, .pd-section, .product-detail, .mc, .drop, .free-kit, .acc-card, .steps li, .upload-card, .bl, .cm, .bl-cta, .about-box, .legal, .pf-head, .fineprint, .home-section > .section-head, .service-grid > *, .mc-tiles > *';
+      // Stagger-Raster: 16tel-Noten bei 140 BPM = 60000/140/4 = ~107 ms pro Schritt
+      var RV_STEP = 107;
       var RV_SKIP = '.pd-sticky, .live-pill, dialog, .cm-roll, .bl-grid';
 
       if (!reduce && 'IntersectionObserver' in window) {
@@ -211,7 +213,7 @@
               g.forEach(function (el, n) {
                 el.dataset.rv = '1';
                 el.classList.add('rv');
-                if (g.length > 1) el.style.transitionDelay = ((n % 4) * 25) + 'ms'; // short stagger: everything visible within ~0.35s
+                if (g.length > 1) el.style.transitionDelay = ((n % 4) * RV_STEP) + 'ms'; // quantisiert aufs 16tel-Raster (max. 3 Schritte = 321 ms)
                 io.observe(el);
               });
             });
