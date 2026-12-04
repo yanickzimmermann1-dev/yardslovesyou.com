@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://kmekgjllklwrxizqbrac.supabase.co wss://kmekgjllklwrxizqbrac.supabase.co https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://audio.yardslovesyou.com https://*.r2.cloudflarestorage.com https://kmekgjllklwrxizqbrac.supabase.co wss://kmekgjllklwrxizqbrac.supabase.co https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1620">
   <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
   <!-- css-src: styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css -->
-  <link rel="stylesheet" href="css/b-5a8b0df8d9.css" data-css="styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css">
+  <link rel="stylesheet" href="css/b-7868ff1cfc.css" data-css="styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body data-area="lab">
@@ -41,7 +41,7 @@
       <div class="hero compact">
         <p class="eyebrow"><span class="area-ico" aria-hidden="true"></span>Community</p>
         <h1>Join the <span>community.</span></h1>
-        <p class="muted">Publish your beats and chords, follow other producers and get likes on your ideas. No password – we'll send you a login link.</p>
+        <p class="muted">Your purchases, downloads and mixing orders in one place, plus a private slot for your own production. Publish beats in the Lab and follow other producers. No password – we'll send you a login link.</p>
       </div>
       <form class="acc-card" id="acc-login-form" novalidate>
         <label class="field"><span>Email address</span>
@@ -80,7 +80,7 @@
       </form>
     </section>
 
-    <!-- 3) Profil bearbeiten -->
+    <!-- 3) Dashboard -->
     <section id="acc-edit" class="hidden">
       <div class="hero compact acc-head">
         <div>
@@ -93,40 +93,100 @@
         </div>
       </div>
 
-      <div class="acc-card adm-hub hidden" id="admin" aria-labelledby="adm-title">
-        <h2 id="adm-title">Admin</h2>
-        <div class="adm-grid">
-          <a class="adm-tile" href="order-admin.html#reviews"><strong>Reviews<span class="rv-count" id="adm-rv-n" hidden></span></strong><span>Approve or reject new reviews</span></a>
-          <a class="adm-tile" href="order-admin.html"><strong>Orders</strong><span>Service orders, capacity, inquiries, stats</span></a>
-          <a class="adm-tile" href="product-admin.html"><strong>Products</strong><span>Edit shop products</span></a>
-          <a class="adm-tile" href="community-admin.html"><strong>Moderation</strong><span>Reported posts and profiles</span></a>
-          <a class="adm-tile" href="drop-admin.html"><strong>Sound Drop</strong><span>Send the newsletter drop</span></a>
+      <div class="dash">
+        <nav class="dash-nav" id="dash-nav" aria-label="Account sections">
+          <a href="#overview" data-tab="overview">Overview</a>
+          <a href="#purchases" data-tab="purchases">Purchases</a>
+          <a href="#orders" data-tab="orders">Service orders</a>
+          <a href="#productions" data-tab="productions">Production</a>
+          <a href="#updates" data-tab="updates">Updates<span class="dash-badge" id="dash-upd-n" hidden></span></a>
+          <a href="#profile" data-tab="profile">Profile</a>
+          <a href="#admin" data-tab="admin" class="hidden" id="dash-nav-admin">Admin</a>
+        </nav>
+
+        <div class="dash-main">
+          <section class="dash-pane" id="pane-overview" data-pane="overview" aria-labelledby="h-overview">
+            <h2 id="h-overview">Hi <span id="ov-handle">@you</span></h2>
+            <div class="dash-stats" id="ov-stats"></div>
+            <div class="acc-card">
+              <h3>Latest updates</h3>
+              <div id="ov-updates"></div>
+            </div>
+            <div class="acc-card">
+              <h3>Quick actions</h3>
+              <div class="hero-actions">
+                <a class="button" href="shop.html">Browse the shop</a>
+                <a class="outline" href="/mixing">Get a track mixed</a>
+                <a class="outline" href="#productions">Upload a production</a>
+                <a class="outline" href="/lab">Open the Lab</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-purchases" data-pane="purchases" aria-labelledby="h-purchases">
+            <h2 id="h-purchases">Purchases</h2>
+            <p class="muted dash-sub">Everything you bought in the shop with your login email. Download again any time.</p>
+            <div id="pu-body"></div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-orders" data-pane="orders" aria-labelledby="h-orders">
+            <h2 id="h-orders">Service orders</h2>
+            <p class="muted dash-sub">Mixing, mastering and mix feedback orders placed with your login email.</p>
+            <div id="or-body"></div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-productions" data-pane="productions" aria-labelledby="h-productions">
+            <h2 id="h-productions">Production</h2>
+            <p class="muted dash-sub">One slot. Private: only you can see it. Files are stored unlisted.</p>
+            <div id="pr-body"></div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-updates" data-pane="updates" aria-labelledby="h-updates">
+            <h2 id="h-updates">Updates</h2>
+            <div id="up-body"></div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-profile" data-pane="profile" aria-labelledby="h-profile">
+            <h2 id="h-profile" class="sr-only">Profile</h2>
+            <form class="acc-card" id="acc-edit-form" novalidate>
+              <h3>Profile</h3>
+              <label class="field"><span>Display name</span><input id="acc-dname" type="text" maxlength="40"></label>
+              <label class="field"><span>Bio <small id="acc-bio-count" class="hint">0/160</small></span>
+                <textarea id="acc-bio" rows="3" maxlength="160" placeholder="Producer from … – trap, drill, lo-fi"></textarea>
+              </label>
+              <div class="acc-links" id="acc-links"></div>
+              <button class="button" id="acc-save" type="submit">Save profile</button>
+              <p class="status" id="acc-edit-status" role="status"></p>
+            </form>
+
+            <div class="acc-card">
+              <h3>Your posts</h3>
+              <ul class="acc-posts" id="acc-posts"></ul>
+            </div>
+
+            <div class="acc-card acc-danger">
+              <h3>Account</h3>
+              <div class="hero-actions">
+                <button type="button" class="outline" id="acc-logout">Sign out</button>
+                <button type="button" class="outline danger-btn" id="acc-delete">Delete my account</button>
+              </div>
+              <p class="hint">Deleting your account removes your profile, posts, likes and follows permanently.</p>
+            </div>
+          </section>
+
+          <section class="dash-pane hidden" id="pane-admin" data-pane="admin" aria-labelledby="adm-title">
+            <div class="acc-card adm-hub" id="admin">
+              <h2 id="adm-title">Admin</h2>
+              <div class="adm-grid">
+                <a class="adm-tile" href="order-admin.html#reviews"><strong>Reviews<span class="rv-count" id="adm-rv-n" hidden></span></strong><span>Approve or reject new reviews</span></a>
+                <a class="adm-tile" href="order-admin.html"><strong>Orders</strong><span>Service orders, capacity, inquiries, stats</span></a>
+                <a class="adm-tile" href="product-admin.html"><strong>Products</strong><span>Edit shop products</span></a>
+                <a class="adm-tile" href="community-admin.html"><strong>Moderation</strong><span>Reported posts and profiles</span></a>
+                <a class="adm-tile" href="drop-admin.html"><strong>Sound Drop</strong><span>Send the newsletter drop</span></a>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
-
-      <form class="acc-card" id="acc-edit-form" novalidate>
-        <h2>Profile</h2>
-        <label class="field"><span>Display name</span><input id="acc-dname" type="text" maxlength="40"></label>
-        <label class="field"><span>Bio <small id="acc-bio-count" class="hint">0/160</small></span>
-          <textarea id="acc-bio" rows="3" maxlength="160" placeholder="Producer from … – trap, drill, lo-fi"></textarea>
-        </label>
-        <div class="acc-links" id="acc-links"></div>
-        <button class="button" id="acc-save" type="submit">Save profile</button>
-        <p class="status" id="acc-edit-status" role="status"></p>
-      </form>
-
-      <div class="acc-card">
-        <h2>Your posts</h2>
-        <ul class="acc-posts" id="acc-posts"></ul>
-      </div>
-
-      <div class="acc-card acc-danger">
-        <h2>Account</h2>
-        <div class="hero-actions">
-          <button type="button" class="outline" id="acc-logout">Sign out</button>
-          <button type="button" class="outline danger-btn" id="acc-delete">Delete my account</button>
-        </div>
-        <p class="hint">Deleting your account removes your profile, posts, likes and follows permanently.</p>
       </div>
     </section>
 
@@ -155,7 +215,11 @@
   <script defer src="products-map.js?v=20261117a"></script>
   <script defer src="media.js?v=20261119b"></script>
   <script defer src="community-core.js?v=20261126h"></script>
-  <script defer src="account.js?v=20261125y"></script>
+  <script defer src="vendor/mp4-muxer.min.js?v=20261122a"></script>
+  <script defer src="m4a-encode.js?v=20261125d"></script>
+  <script defer src="account-dash.js?v=20261204a"></script>
+  <script defer src="account-prod.js?v=20261204a"></script>
+  <script defer src="account.js?v=20261204a"></script>
   <script src="cart.js?v=20261117a" defer></script>
   <script src="nav.js?v=20261129n" defer></script>
   <script src="motion.js?v=20261204a" defer></script>

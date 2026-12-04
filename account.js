@@ -94,6 +94,7 @@
   // ---------- Eigene Beiträge ----------
   async function myPosts(uid) {
     const { data } = await db.from("posts").select("id,type,title,created_at,like_count,hidden").eq("user_id", uid).order("created_at", { ascending: false }).limit(100);
+    if (window.AccDash) window.AccDash.set("posts", data || []);
     $("acc-posts").innerHTML = (data || []).length ? data.map(p => `
       <li>
         <span class="cp-type ${esc(p.type)}">${p.type === "beat" ? "Beat" : "Chords"}</span>
@@ -106,7 +107,8 @@
     const b = e.target.closest("[data-del]"); if (!b) return;
     if (!confirm("Delete this post? This can't be undone.")) return;
     const { error } = await db.from("posts").delete().eq("id", b.dataset.del);
-    if (error) toast(error.message, true); else b.closest("li").remove();
+    if (error) toast(error.message, true);
+    else { b.closest("li").remove(); if (window.AccDash) { const m = await me(); if (m) myPosts(m.user.id); } }
   });
 
   // ---------- Abmelden & Konto löschen ----------
@@ -137,12 +139,9 @@
     $("acc-dname").value = p.display_name || "";
     $("acc-bio").value = p.bio || ""; $("acc-bio-count").textContent = `${(p.bio || "").length}/160`;
     for (const [k] of LINKS) $("acc-link-" + k).value = (p.links && p.links[k]) || "";
-    $("admin").classList.toggle("hidden", !m.admin);
     $("acc-admin-jump").classList.toggle("hidden", !m.admin);
-    if (m.admin) {
-      adminCount();
-      if (location.hash === "#admin") $("admin").scrollIntoView({ block: "start" });
-    }
+    if (m.admin) adminCount();
+    if (window.AccDash) window.AccDash.init(m);   // Tabs, Uebersicht, Kaeufe, Bestellungen, Produktion, Updates
     myPosts(m.user.id);
   }
 

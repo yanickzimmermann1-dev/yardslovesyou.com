@@ -9,11 +9,17 @@
 //   -> { uploadUrl, publicUrl, key, headers }   (client then PUTs the file to uploadUrl)
 // POST { action: "delete", url: "<public url>" }
 //   -> { ok: true }   (only the owner of the file or an admin)
+// POST { action: "production-upload", contentType: "audio/mp4", size: 5000000 }
+//   -> same shape as "upload"; private production library (account dashboard), key prod/<userId>/<uuid>.m4a
+//   (max 12 MB, max 5 per 24 h via rate_hit (31-abuse-limits.sql, fails open); one production slot per user, a new upload replaces the old)
+// "delete" also accepts prod/<userId>/<uuid>.m4a keys (owner or admin).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const MAX_BYTES = 1.5 * 1024 * 1024;   // 1.5 MB
 const MAX_PER_DAY = 10;                // uploads per user per 24 h
+const PROD_MAX_BYTES = 12 * 1024 * 1024;  // private productions: 12 MB (8 min of AAC 128k is about 7.7 MB)
+const PROD_MAX_PER_DAY = 5;               // production uploads per user per 24 h (rate_hit)
 const EXPIRES = 300;                   // presigned URL valid for 5 minutes
 const REGION = "auto";
 const SERVICE = "s3";
@@ -164,14 +170,34 @@ Deno.serve(async (req: Request) => {
       return json({ uploadUrl, publicUrl: r2.publicBase + "/" + key, key, headers: { "Content-Type": contentType } }, 200, origin);
     }
 
+    // 2a-2. Production upload (private, single slot): own limits
+    if (action === "production-upload") {
+      const contentType = String(body.contentType || "");
+      const size = Number(body.size || 0);
+      if (contentType !== "audio/mp4") return json({ error: "Only audio/mp4 (.m4a) files are accepted." }, 400, origin);
+      if (!(size > 0) || size > PROD_MAX_BYTES) return json({ error: "The file is too large (max 12 MB)." }, 400, origin);
+
+      // Rows are replaced (one slot), so count with the rate_hit() RPC (service role). Fails open.
+      try {
+        const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+        const { data: ok, error: rerr } = await admin.rpc("rate_hit", { p_kind: "prod-upload", p_key: userId, p_window_seconds: 86400, p_max: PROD_MAX_PER_DAY });
+        if (rerr) console.error("rate_hit error:", rerr.message);
+        else if (ok === false) return json({ error: "You have reached today's upload limit (5). Please try again tomorrow." }, 429, origin);
+      } catch (e) { console.error("rate_hit failed:", e instanceof Error ? e.message : e); }
+
+      const key = "prod/" + userId + "/" + uuid() + ".m4a";
+      const uploadUrl = await presignPut(r2, key, contentType, size);
+      return json({ uploadUrl, publicUrl: r2.publicBase + "/" + key, key, headers: { "Content-Type": contentType } }, 200, origin);
+    }
+
     // 2b. Delete: only the owner (key contains the user id) or an admin
     if (action === "delete") {
       const url = String(body.url || "");
       const prefix = r2.publicBase + "/";
       if (!url.startsWith(prefix)) return json({ error: "Unknown file." }, 400, origin);
       const key = url.slice(prefix.length);
-      if (!/^lab\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.m4a$/i.test(key)) return json({ error: "Unknown file." }, 400, origin);
-      let allowed = key.startsWith("lab/" + userId + "/");
+      if (!/^(lab|prod)\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.m4a$/i.test(key)) return json({ error: "Unknown file." }, 400, origin);
+      let allowed = key.startsWith("lab/" + userId + "/") || key.startsWith("prod/" + userId + "/");
       if (!allowed) {
         const { data: isAdmin } = await supabase.rpc("is_admin");   // same check the site uses
         allowed = isAdmin === true;
