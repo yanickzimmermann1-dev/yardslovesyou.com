@@ -1,4 +1,31 @@
-/* acct.css - admin hub tiles on the account page (account.html#admin). */
+/* acct.css - account link in the top bar (.acct-link, nav.js fills in "Sign in" / "@handle") + admin hub tiles on the account page.
+   Desktop: compact button (icon + text) just left of the cart button, same fill/border as .cart-btn. Phone: round icon button at the right edge of the bar. */
+.acct-link{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:8px;
+  color:var(--muted,#c5c0cb);font:500 13.5px 'DM Sans',system-ui,sans-serif;white-space:nowrap;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);box-shadow:none;transition:border-color .2s,color .2s,background .2s}
+.acct-link svg{display:block;width:19px;height:19px;flex:none}
+.acct-link .acct-t{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.acct-link:hover{color:var(--purple,#bca0e9);border-color:var(--purple,#bca0e9);background:var(--surface-hi)}
+.acct-link:focus-visible{outline:2px solid var(--purple,#bca0e9);outline-offset:2px}
+.acct-link.is-in{color:var(--text,#f4f0fc)}
+.acct-link.is-in svg,.acct-link[aria-current="page"]{color:var(--purple,#bca0e9)}
+
+/* Desktop: sit close to the cart button (the cart is absolutely placed in the 98px reserved by .topbar::after) */
+@media(min-width:721px){
+  .topbar>.acct-link{margin-left:-14px;margin-right:-18px}
+}
+/* Narrow desktop: icon only, same size and shape as the cart button */
+@media(min-width:721px) and (max-width:1100px){
+  .topbar>.acct-link{width:44px;padding:0;justify-content:center;margin-left:-6px;margin-right:-6px;border-radius:50%}
+  .topbar>.acct-link .acct-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Phone: round icon button at the right edge (the cart floats above the tab bar) */
+@media(max-width:720px){
+  .topbar>.acct-link{width:44px;height:44px;padding:0;justify-content:center;margin-left:auto;border-radius:50%}
+  .topbar>.acct-link .acct-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.acct-link{transition:none}}
+
 
 .adm-hub{scroll-margin-top:80px}
 .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
