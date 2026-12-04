@@ -17,6 +17,12 @@
 .qv-stage img{max-width:100%;max-height:420px;object-fit:contain;display:block}
 .qv-stage .qv-emoji{font-size:90px}
 .qv-3d{position:relative;width:100%;height:380px}
+/* Desktop: the info column (pads, beat maker) is much taller than the visual. Keep the visual at the top and visible while the dialog scrolls
+   (overflow:clip instead of hidden, so the stage is not a scroll container and sticky works against .qv-dlg). */
+@media (min-width:721px){
+  .qv-stage{align-items:flex-start;overflow:clip}
+  .qv-stage>*{position:sticky;top:20px}
+}
 .qv-info{padding:30px 28px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .qv-cat{margin:0;font:700 11px 'DM Sans',sans-serif}
 .qv-title{margin:0;font:700 24px/1.2 'Archivo','DM Sans',sans-serif;overflow-wrap:anywhere;padding-right:36px}
