@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://audio.yardslovesyou.com https://*.r2.cloudflarestorage.com https://kmekgjllklwrxizqbrac.supabase.co wss://kmekgjllklwrxizqbrac.supabase.co https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1620">
-  <title>Gumball: Free One-Shot Finder & Field Recording Pack Builder · YARDSLOVESYOU</title>
-  <meta name="description" content="Drop your stems and Gumball finds the kicks, snares, hats and more. Or switch to Field mode: remove noise from field recordings, find impacts, textures and tonal sounds with their key, and download a pack. Free, in your browser.">
+  <title>Gumball: Free One-Shot Finder &amp; Sample Pack Builder · YARDSLOVESYOU</title>
+  <meta name="description" content="Gumball finds kicks, snares and hats in your stems, or builds a field recording pack with noise removal, impacts, textures and keys. Free, in your browser.">
   <link rel="canonical" href="https://yardslovesyou.com/gumball.html">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="favicon.png?v=4" type="image/png" sizes="192x192">
@@ -16,13 +16,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="YARDSLOVESYOU">
-  <meta property="og:title" content="Gumball: free one-shot finder & field recording pack builder · YARDSLOVESYOU">
-  <meta property="og:description" content="Turn your stems or field recordings into a sample pack. Free, private, in your browser.">
+  <meta property="og:title" content="Gumball: Free One-Shot Finder &amp; Sample Pack Builder · YARDSLOVESYOU">
+  <meta property="og:description" content="Gumball finds kicks, snares and hats in your stems, or builds a field recording pack with noise removal, impacts, textures and keys. Free, in your browser.">
   <meta property="og:url" content="https://yardslovesyou.com/gumball.html">
   <meta property="og:image" content="https://yardslovesyou.com/og-image-v2.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gumball: free one-shot finder & field recording pack builder · YARDSLOVESYOU">
-  <meta name="twitter:description" content="Turn your stems or field recordings into a sample pack. Free, private, in your browser.">
+  <meta name="twitter:title" content="Gumball: Free One-Shot Finder &amp; Sample Pack Builder · YARDSLOVESYOU">
+  <meta name="twitter:description" content="Gumball finds kicks, snares and hats in your stems, or builds a field recording pack with noise removal, impacts, textures and keys. Free, in your browser.">
   <meta name="twitter:image" content="https://yardslovesyou.com/og-image-v2.jpg">
   <script type="application/ld+json">
   {
@@ -58,8 +58,56 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
-  <!-- css-src: styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css -->
-  <link rel="stylesheet" href="css/b-9d1b97349f.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I extract drums from stems?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your drum stems or loop bounces into Gumball and press Find sounds. It lists the kicks, snares, claps and hats it finds as separate one-shots. Tick the ones you like, or press Pick best to take the best of each group, then download them as WAV files. It works best on stems and loops with clear single hits, not on a finished song."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Gumball free, and are my files uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gumball is free. Your files are not uploaded: the analysis and the pack are built in your browser. The first download asks for your email once and sends you Essentials Lite, a free starter kit. After that, packs download right away. Sharing a short preview to the Lab community is optional and needs a free account."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What file formats and limits does it have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WAV, MP3, AIFF and M4A, up to 8 tracks at up to 3 minutes each. Gumball works best on a computer, since that is where your stems are and the analysis needs some memory and time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a flavour?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A flavour is a processed variant of a sound you found. Press the dice on a sound to roll one. Each has a name and a rarity: common, rare, epic or legendary. You can put the original, a flavour, or both in your pack."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Field recordings mode do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It cleans up recordings of a place and turns them into sounds. You add a room tone so Gumball can learn the noise, and it removes that noise from every recording. It then finds impacts, ticks, tonal sounds, textures and whooshes, and lets you compare before and after for each sound."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- css-src: styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css seo-content.css -->
+  <link rel="stylesheet" href="css/b-ee27b9a1eb.css" data-css="styles.css states.css cart.css stepper.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css gumball.css lab-rack.css mobile.css seo-content.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body data-area="lab">
@@ -363,6 +411,28 @@
       <p class="sr-only" id="gb-live" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="seo" aria-labelledby="seo-h">
+      <h2 id="seo-h">How Gumball finds one-shots in your stems</h2>
+      <p>Gumball is a free one-shot finder. Drop in up to 8 stems or recordings, each up to 3 minutes, as WAV, MP3, AIFF or M4A. It scans them for single hits and sorts what it finds into kicks, 808s, snares, claps, hats, open hats, percs, FX, melodies and vocals. It is built for single sounds, not for full songs. The analysis runs on your device in your browser.</p>
+      <h3>Three steps</h3>
+      <ul>
+        <li><strong>Add your tracks.</strong> Drop the files and press Find sounds. No stems at hand? The demo loads 8 sounds from Clouds Vol. 01.</li>
+        <li><strong>Pick your sounds.</strong> Preview each hit, filter by type, or let Pick best choose from each group. The dice on a sound rolls a flavour: a processed variant with a name and a rarity from common to legendary.</li>
+        <li><strong>Download the pack.</strong> You get a ZIP of WAV files in numbered folders such as 01 Kicks, 02 808s and 03 Snares &amp; Claps, so it sorts cleanly in your DAW browser.</li>
+      </ul>
+      <h3>Field recordings mode</h3>
+      <p>Switch to Field recordings to turn a place into a pack. Add a room tone, which is at least 10 seconds of the place with nothing happening, plus up to 8 recordings. Gumball learns the noise from the room tone and removes it, then finds impacts, ticks, tonal sounds, textures and whooshes. For tonal sounds it tells you the note or key. A slider sets how strong the noise removal is.</p>
+      <h2>Gumball FAQ</h2>
+      <div class="pd-faq">
+        <details><summary>How do I extract drums from stems?</summary><p>Drop your drum stems or loop bounces into Gumball and press Find sounds. It lists the kicks, snares, claps and hats it finds as separate one-shots. Tick the ones you like, or press Pick best to take the best of each group, then download them as WAV files. It works best on stems and loops with clear single hits, not on a finished song.</p></details>
+        <details><summary>Is Gumball free, and are my files uploaded?</summary><p>Gumball is free. Your files are not uploaded: the analysis and the pack are built in your browser. The first download asks for your email once and sends you Essentials Lite, a free starter kit. After that, packs download right away. Sharing a short preview to the Lab community is optional and needs a free account.</p></details>
+        <details><summary>What file formats and limits does it have?</summary><p>WAV, MP3, AIFF and M4A, up to 8 tracks at up to 3 minutes each. Gumball works best on a computer, since that is where your stems are and the analysis needs some memory and time.</p></details>
+        <details><summary>What is a flavour?</summary><p>A flavour is a processed variant of a sound you found. Press the dice on a sound to roll one. Each has a name and a rarity: common, rare, epic or legendary. You can put the original, a flavour, or both in your pack.</p></details>
+        <details><summary>What does Field recordings mode do?</summary><p>It cleans up recordings of a place and turns them into sounds. You add a room tone so Gumball can learn the noise, and it removes that noise from every recording. It then finds impacts, ticks, tonal sounds, textures and whooshes, and lets you compare before and after for each sound.</p></details>
+      </div>
+      <h2>Next steps</h2>
+      <p>Put your new sounds over a progression from the <a href="chords.html">Chord Starter</a>. If you want ready-made sounds, browse the <a href="shop.html">sound kits in the shop</a>.</p>
+    </section>
   </main>
 
   <!-- Pack bar: fixed to the bottom of the viewport during steps 2 and 3 -->
@@ -385,6 +455,7 @@
     <p class="footer-copy">© <span id="year">2026</span> YARDSLOVESYOU &lt;3</p>
     <nav class="footer-links" aria-label="Legal">
     <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
     <a href="imprint.html">Imprint</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>

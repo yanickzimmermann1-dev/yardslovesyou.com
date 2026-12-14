@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://kmekgjllklwrxizqbrac.supabase.co wss://kmekgjllklwrxizqbrac.supabase.co https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1620">
+  <title>Mixing and Mastering Workflow, Step by Step · YARDSLOVESYOU</title>
+  <meta name="description" content="A repeatable mixing and mastering workflow for beats and songs: session template, gain staging, mix order, bus processing, loudness targets and final checks.">
+  <link rel="canonical" href="https://yardslovesyou.com/blog-mixing-and-mastering-workflow.html">
+  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="favicon.png?v=4" type="image/png" sizes="192x192">
+  <link rel="icon" href="favicon-32.png?v=4" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="YARDSLOVESYOU">
+  <meta property="og:title" content="Mixing and Mastering Workflow, Step by Step · YARDSLOVESYOU">
+  <meta property="og:description" content="A repeatable mixing and mastering workflow for beats and songs: session template, gain staging, mix order, bus processing, loudness targets and final checks.">
+  <meta property="og:url" content="https://yardslovesyou.com/blog-mixing-and-mastering-workflow.html">
+  <meta property="og:image" content="https://yardslovesyou.com/og-image-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Mixing and Mastering Workflow You Can Repeat","description":"A repeatable mixing and mastering workflow for beats and songs: session template, gain staging, mix order, bus processing, loudness targets and final checks.","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"yards","url":"https://yardslovesyou.com/about.html"},"publisher":{"@type":"Organization","name":"YARDSLOVESYOU","url":"https://yardslovesyou.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://yardslovesyou.com/blog-mixing-and-mastering-workflow.html"},"image":"https://yardslovesyou.com/og-image-v2.jpg","inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yardslovesyou.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yardslovesyou.com/blog.html"},{"@type":"ListItem","position":3,"name":"A Mixing and Mastering Workflow You Can Repeat","item":"https://yardslovesyou.com/blog-mixing-and-mastering-workflow.html"}]}</script>
+  <link rel="preload" href="font-dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="font-archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
+  <!-- css-src: styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css blog.css -->
+  <link rel="stylesheet" href="css/b-0c6286c418.css" data-css="styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css blog.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body data-area="mix">
+  <header class="topbar">
+    <a class="brand" href="/">YARDS<span>LOVESYOU</span></a>
+    <nav aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+      <a href="work.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Work</span></a>
+      <a href="/mixing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="9" r="2"/></svg><span>Mixing</span></a>
+      <a href="shop.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a>
+      <a href="/lab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5"/><path d="M10.5 3.5v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6"/><path d="M7.5 15h9"/></svg><span>Lab</span></a>
+    </nav>
+    <a class="acct-link" href="account.html" data-acct title="Sign in or create an account"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span class="acct-t">Sign in</span></a>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">mixing and mastering workflow</span></nav>
+    <article class="bl-article">
+      <header class="bl-head">
+        <p class="eyebrow">Guide</p>
+        <h1>A Mixing and Mastering Workflow You Can Repeat</h1>
+        <p class="bl-meta">by yards · <time datetime="2026-12-14">14 December 2026</time></p>
+      </header>
+      <div class="bl-body">
+<p>A good mixing and mastering workflow is a fixed order of steps you repeat on every track: set up the session, balance levels, shape with EQ and compression, add space, check, bounce, then master and test. Repeating the order frees your head for the creative choices. This is the order I follow. Adjust it to your genre and your DAW.</p>
+
+<h2>Step 1: Build a session template</h2>
+<p>Set up your routing once and save it. Mine has buses for drums, music and vocals, a few send effects (a short reverb, a longer reverb and a delay), and a master chain with only metering. Color and name tracks. A template saves time on every session, and it keeps your results consistent.</p>
+
+<h2>Step 2: Prepare and gain stage</h2>
+<ol>
+<li>Import or bounce all parts at the same sample rate. Make sure nothing clips.</li>
+<li>Trim clip gain so each track peaks roughly between -18 and -10 dBFS. This keeps plugins in a good range and leaves headroom on the master.</li>
+<li>Remove clicks, noise and dead space. Fade edits.</li>
+<li>Check phase on layered sounds. Flip polarity if the low end gets thinner when you add a layer.</li>
+</ol>
+
+<h2>Step 3: Rough balance</h2>
+<p>Set the faders before you reach for EQ. Start with the elements that carry the song, usually the drums and low end, then the vocal or lead. Pan with intent. Aim for a mix that already feels right with no plugins. This is the most important step, and it takes only a few minutes.</p>
+
+<h2>Step 4: Subtractive EQ</h2>
+<p>Remove what you do not need, then boost what you do. Typical starting moves:</p>
+<ul>
+<li>High-pass vocals and melodies roughly 80 to 150 Hz.</li>
+<li>Cut boxiness around 200 to 400 Hz where several sounds overlap.</li>
+<li>Pull harsh resonances in the 2 to 5 kHz area with narrow cuts.</li>
+</ul>
+<p>Do this in context with the whole mix playing. A cut that sounds right solo may be wrong in the mix.</p>
+
+<h2>Step 5: Dynamics</h2>
+<p>Use compression to control level and shape punch, not to make everything loud. For drums, a slower attack lets the transient through. For vocals, 3 to 6 dB of gain reduction on a first compressor is a common start, as in my <a href="blog-trap-vocal-chain.html">trap vocal chain</a>. Add parallel compression on drums if they need weight. Limit total gain reduction by ear. If a part loses life, back off.</p>
+
+<h2>Step 6: Space and depth</h2>
+<p>Use two or three sends rather than a reverb on every track. A short room or plate for presence, a longer one for depth and a delay for movement. High-pass and low-pass the returns so the effects stay out of the low end and the harsh top. Then use automation to move things as the song moves: raise the vocal in the hook, open a filter on a build, pull the reverb back in a dense part.</p>
+
+<h2>Step 7: Mix bus and a first check</h2>
+<p>Keep bus processing light. A gentle compressor with 1 to 2 dB of reduction can glue the mix. If you add a limiter while mixing, bypass it when you judge balance. Then run the checklist:</p>
+<ul>
+<li>Listen in mono. Does anything vanish?</li>
+<li>Listen quietly. Can you still hear the vocal and the kick?</li>
+<li>Play it on earbuds, a phone speaker and a car if you can.</li>
+<li>Compare it to a reference at the same loudness.</li>
+</ul>
+<p>The beat-specific side of this step is covered in <a href="blog-how-to-mix-trap-beats.html">how to mix trap beats</a>.</p>
+
+<h2>Step 8: Bounce for mastering</h2>
+<p>Export a 24-bit WAV at your session sample rate with the master peaks around -6 dBFS or lower. Do not normalise to zero, and leave the limiter off if someone else will master it. Name the file with a version number.</p>
+
+<h2>Step 9: Master</h2>
+<p>Mastering is a small number of careful moves: a gentle EQ for tonal balance, light compression if needed, and a limiter to reach the loudness you want.</p>
+<ul>
+<li><strong>Loudness:</strong> Spotify and YouTube normalise playback to about -14 LUFS integrated. A louder master is turned down, so chasing extra loudness gives you less dynamic range with no gain in playback level. Many hip-hop masters still sit louder, and that is a creative choice.</li>
+<li><strong>True peak:</strong> keep it around -1 dBTP so lossy encoding does not clip.</li>
+<li><strong>Tonal balance:</strong> compare with two or three reference tracks at matched loudness.</li>
+</ul>
+<p>You can measure integrated loudness, true peak and stereo image in the free <a href="mixcheck.html">Mix Check</a> tool.</p>
+
+<h2>Step 10: Final quality check</h2>
+<p>Listen to the whole track from start to end with fresh ears the next day. Check the start and end for clicks, and check the fades. Listen to the loudest section and the quietest section. Keep a master, a clean version, an instrumental and, if needed, stems, named clearly.</p>
+
+<h2>Mixing and mastering are different jobs</h2>
+<p>Mixing balances the individual parts of a track. Mastering prepares the finished stereo mix for release, with a final tonal polish, consistent loudness and format checks. Do the mix first. If the mix is balanced, the master needs very little. If you master your own tracks, take a break between the two, because fresh ears matter.</p>
+
+<h2>When a second pair of ears helps</h2>
+<p>After many tracks you start to hear the same blind spots. A fresh listener catches harsh vocals, muddy lows or an unbalanced master quickly. If you want that, you can send me a track through the <a href="/mixing">mixing service</a>. Even without it, exporting a reference bounce and playing it for someone you trust, on their speakers, tells you a lot.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Skipping the template.</strong> You rebuild the same routing and make different decisions each time.</li>
+<li><strong>Fixing the mix in mastering.</strong> If the vocal is too quiet, change the mix.</li>
+<li><strong>Mixing into a limiter.</strong> It hides balance problems and distorts transients.</li>
+<li><strong>Mastering immediately.</strong> Take a break. Your ears adapt to a sound within minutes.</li>
+<li><strong>Chasing numbers.</strong> LUFS and peak values are guides. The track still has to sound good.</li>
+</ul>
+<p>A clear structure also makes mixing easier. If your beat feels flat from start to finish, read <a href="blog-trap-beat-arrangement.html">trap beat arrangement</a> before you start the mix.</p>
+
+      </div>
+      <aside class="bl-cta" aria-labelledby="bl-cta-h">
+        <p class="eyebrow">The full guide</p>
+        <h2 id="bl-cta-h">Mixing &amp; Mastering Workflow</h2>
+        <p class="muted">Mixing &amp; Mastering Workflow gives you one session template and one repeatable order of work in seven print-ready sheets, from signal flow to delivery and a final quality check.</p>
+        <div class="bl-cta-row"><a class="button pink" href="guide-mixing-and-mastering-workflow.html">Get Mixing &amp; Mastering Workflow · CHF 9</a><a class="outline" href="short-guides-bundle.html">All six guides · CHF 29</a></div>
+        <p class="bl-cta-sub">Free: use the <a href="mixcheck.html">Mix Check</a> to measure LUFS, true peak and stereo image of your bounce for free.</p>
+      </aside>
+      <section class="bl-more" aria-labelledby="bl-more-h">
+        <h2 id="bl-more-h">Keep reading</h2>
+        <ul><li><a href="blog-how-to-mix-trap-beats.html">How to Mix Trap Beats: 808s, Kick, Hats and Melody</a></li><li><a href="blog-trap-vocal-chain.html">How to Build a Trap Vocal Chain (Step by Step)</a></li><li><a href="blog.html">All articles</a></li></ul>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-copy">© <span id="year">2026</span> YARDSLOVESYOU &lt;3</p>
+    <nav class="footer-links" aria-label="Legal">
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="imprint.html">Imprint</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="license.html">License</a>
+    <a href="account.html">Account</a>
+    </nav>
+    <nav class="footer-social" aria-label="Social media">
+      <a href="https://www.instagram.com/yardslovesyou/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/@yardslovesyou" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </footer>
+
+  <script defer src="states.js?v=20261113q"></script>
+  <script defer src="config.js?v=20261114zl"></script>
+  <script defer src="products-map.js?v=20261117a"></script>
+  <script src="cart.js?v=20261117a" defer></script>
+  <script src="nav.js?v=20261129n" defer></script>
+  <script src="motion.js?v=20261204a" defer></script>
+  <script src="nextstep.js?v=20261130d" defer></script>
+  <script src="reveal.js?v=20261130a" defer></script>
+</body>
+</html>

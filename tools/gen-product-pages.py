@@ -42,6 +42,20 @@ def fetch_products():
 PAGE_OVERRIDES = {
     "clouds-vol-01": {"images": ["https://kmekgjllklwrxizqbrac.supabase.co/storage/v1/object/public/coverart-products/clouds-vol-01.jpg"]},
 }
+# SEO-Titel (ohne " · YARDSLOVESYOU") und Meta-Description je Seitenname; gilt fuer <title>, description, og:*, twitter:*.
+# JSON-LD "description" bleibt die Produktbeschreibung aus der DB.
+SEO_OVERRIDES = {
+    "essentials": {"title": "Essentials – 96 Percussion One-Shots Kit", "desc": "Essentials is a kit of 96 percussive one-shots for hip-hop and trap producers. Every sound is shaped by hand for groove, texture and character in your beats."},
+    "clouds-vol-01": {"title": "Clouds Vol. 01 – Trap Drum Kit, 808s & MIDI", "desc": "Clouds Vol. 01 is a kit of drum one-shots, 808s and MIDI files for soft, floating trap and melodic hip-hop. Every sound is shaped by hand to sit together."},
+    "the-last-yards": {"title": "The Last Yards – Mixing & Mastering Guide", "desc": "The Last Yards is a practical guide to mixing and mastering your own music: clear steps, exercises and printable sheets, from first listen to release day."},
+    "short-guides-bundle": {"title": "Short Guides Bundle – 6 Producer Guides", "desc": "All six short guides in one download: trap mixing, vocal chains, FL Studio workflow, beat arrangement, beat business and mixing & mastering workflow. Save CHF 25."},
+    "guide-beat-arrangement-blueprints": {"title": "Beat Arrangement Blueprints – Beat Structures", "desc": "Nine bar-by-bar song structures for hip-hop and trap beats, plus a toolbox of transitions and variations that keep a beat interesting for two to three minutes."},
+    "guide-beat-business-playbook": {"title": "Beat Business Playbook – How to Sell Beats", "desc": "The business side of selling beats in a few pages: license tiers, pricing, where to sell, how to get artists to listen, plus five message templates to copy."},
+    "guide-fl-studio-workflow-guide": {"title": "FL Studio Workflow Guide – Make Beats Faster", "desc": "Set FL Studio up once so a finished, organised beat takes about 30 minutes. Eight cheat sheets: setup, template, shortcuts, speed tips, export and a checklist."},
+    "guide-mixing-and-mastering-workflow": {"title": "Mixing & Mastering Workflow – Session Template", "desc": "One session template and one repeatable order of work that takes a beat or song from rough to release-ready. Seven print-ready sheets, signal flow to delivery."},
+    "guide-trap-mixing-cheat-sheets": {"title": "Trap Mixing Cheat Sheets – Trap Beat Mixing", "desc": "Starting-point settings for every element of a trap or hip-hop beat: levels, EQ, compression, 808 and kick, top end, stereo. Seven sheets, stock plugins only."},
+    "guide-vocal-chain-recipes": {"title": "Vocal Chain Recipes – Rap & Trap Vocal Mixing", "desc": "Nine vocal chains for modern rap and melodic trap with EQ, compression, de-esser and send settings you can copy, then tweak by ear. Stock-type plugins only."},
+}
 SAMPLE_TAG = re.compile(r'[ \t]*<script src="sample\.js[^"]*" defer></script>\n')
 
 
@@ -94,7 +108,9 @@ def money(cents, cur):
 def build_page(tpl, p, slug, files):
     title = p["title"]
     e = html.escape
+    seo = SEO_OVERRIDES.get(slug, {})
     desc = short_desc(p)
+    ptitle, pdesc = seo.get("title", title), seo.get("desc", desc)
     url = "%s/%s.html" % (SITE, slug)
     imgs = PAGE_OVERRIDES.get(slug, {}).get("images") or image_urls(p, files)
     img = imgs[0] if imgs else SITE + "/og-image.jpg"
@@ -121,7 +137,7 @@ def build_page(tpl, p, slug, files):
         '  <meta name="twitter:title" content="%s · YARDSLOVESYOU">\n'
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="twitter:image" content="%s">\n'
-    ) % (e(title), e(desc), url, e(title), e(desc), url, e(img), e(title), e(desc), e(img))
+    ) % (e(ptitle), e(pdesc), url, e(ptitle), e(pdesc), url, e(img), e(ptitle), e(pdesc), e(img))
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": title, "description": desc,
         "image": ld_imgs, "sku": p["id"], "url": url,
@@ -130,6 +146,11 @@ def build_page(tpl, p, slug, files):
                    "availability": "https://schema.org/InStock"},
     }
     head += '  <script type="application/ld+json" id="ld-product">%s</script>\n' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Shop", "item": SITE + "/shop.html"},
+        {"@type": "ListItem", "position": 3, "name": title, "item": url}]}
+    head += '  <script type="application/ld+json" id="ld-crumbs">%s</script>\n' % json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/")
     pat = re.compile(r'<title>.*?<meta name="twitter:image"[^>]*>\n', re.S)
     if not pat.search(tpl):
         sys.exit("product.html: Head-Block nicht gefunden")

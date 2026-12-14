@@ -1,0 +1,34 @@
+/* blog.css – Blog-Index und Artikel. Nutzt die Variablen aus styles.css. */
+.bl-hero{padding:56px 0 30px;max-width:720px}
+.bl-hero h1,.bl-head h1{font-family:'Archivo',sans-serif;font-weight:600;line-height:1.05;margin:14px 0}
+.bl-hero h1{font-size:clamp(38px,6vw,64px)}
+.bl-grid{list-style:none;margin:0 0 70px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.bl-card{display:flex;flex-direction:column;gap:8px;height:100%;padding:22px;border-radius:var(--r-card,10px);background:rgba(35,29,42,.78);border:1px solid var(--line);color:var(--text)}
+.bl-card:hover{border-color:#5c506c;box-shadow:0 18px 40px -26px #000}
+.bl-card time{font-size:12px;color:var(--muted)}
+.bl-card h2{font:600 21px/1.2 'Archivo',sans-serif;margin:0}
+.bl-card p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.bl-card-more{margin-top:auto;padding-top:8px;font-weight:600;font-size:13px;color:var(--purple)}
+.crumbs span[aria-hidden]{margin:0 2px}
+
+.bl-article{max-width:720px;margin:0 auto 70px}
+.bl-head{padding:26px 0 8px}
+.bl-head h1{font-size:clamp(32px,5vw,50px)}
+.bl-meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+.bl-body{font-size:17px;line-height:1.7;color:var(--text)}
+.bl-body h2{font:600 clamp(23px,3vw,28px)/1.2 'Archivo',sans-serif;margin:38px 0 12px}
+.bl-body p{margin:0 0 16px}
+.bl-body ul,.bl-body ol{margin:0 0 18px;padding-left:22px}
+.bl-body li{margin:0 0 8px}
+.bl-body a,.bl-more a,.bl-cta-sub a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+.bl-body strong{font-weight:600}
+
+.bl-cta{margin:44px 0 30px;padding:26px;border-radius:var(--r-card,10px);background:var(--panel2);border:1px solid var(--purple)}
+.bl-cta .eyebrow{margin:0}
+.bl-cta h2{font:600 26px 'Archivo',sans-serif;margin:8px 0 10px}
+.bl-cta .muted{margin:0 0 18px}
+.bl-cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.bl-cta-sub{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.bl-more h2{font:600 20px 'Archivo',sans-serif;margin:0 0 10px}
+.bl-more ul{margin:0;padding-left:20px;line-height:1.8}
+@media(max-width:600px){.bl-body{font-size:16px}.bl-cta{padding:20px}}

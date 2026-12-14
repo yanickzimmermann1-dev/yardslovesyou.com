@@ -34,8 +34,56 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://kmekgjllklwrxizqbrac.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://kmekgjllklwrxizqbrac.supabase.co">
-  <!-- css-src: styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css -->
-  <link rel="stylesheet" href="css/b-7868ff1cfc.css" data-css="styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What LUFS should my master be for Spotify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Spotify normalizes playback to about -14 LUFS integrated by default. YouTube lands in a similar range and Apple Music is around -16 LUFS. Louder tracks get turned down to match, so pushing far past -14 mostly costs you dynamics, not volume. Plenty of trap and hip-hop masters still sit louder on purpose. In master mode, Mix Check treats about -12 to -8 LUFS as a good range and flags anything above -8 as hot. These are conventions, not rules. Choose the loudness that fits the track, then leave true peak headroom."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is true peak (dBTP)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sample peak is the highest stored sample. True peak estimates the highest level of the reconstructed waveform between the samples, which can be higher. Mix Check measures it with 4x oversampling and shows it in dBTP. A ceiling of around -1 dBTP is common advice, because lossy conversion for streaming can push peaks up a little. In master mode, Mix Check marks anything above -1 as tight and anything above 0 as over."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between LUFS and peak level?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Peak level shows how high the loudest instant goes. LUFS shows how loud the track feels on average, weighted to match how we hear. Two masters can share the same peak and have very different LUFS. The gap between the two is the PLR that Mix Check shows as dynamics. A small gap means a dense, squashed master."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my file uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your audio is decoded and analysed in your browser, on your device. Files can be up to 12 minutes and 250 MB. If you ask for the free email report, Mix Check sends your email address, the check results and the file name so the report can be written. It does not send the audio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Mix Check test the low end in mono?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Phones, small speakers and some club systems play bass in mono or close to it. If the left and right channels of your kick and bass fight each other, the low end can thin out or disappear. Mix Check filters your track below about 120 Hz and measures how well left and right match. Under 0.8 it flags the low end. Keeping the sub centered is the usual fix."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- css-src: styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css seo-content.css -->
+  <link rel="stylesheet" href="css/b-61260e279c.css" data-css="styles.css states.css cart.css skeleton.css footerword.css sections.css nextstep.css trust.css acct.css logo-area.css mobile.css seo-content.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body data-area="lab">
@@ -127,12 +175,39 @@
     </section>
 
 
+    <section class="seo" aria-labelledby="seo-h">
+      <h2 id="seo-h">What Mix Check measures</h2>
+      <p>Mix Check is a free online LUFS meter and mix analyzer. Drop in a WAV, MP3, AIFF or FLAC file up to 12 minutes long and it reads the whole track in your browser. You get a score from 0 to 100 and a short list of what to look at first.</p>
+      <h3>Loudness (LUFS)</h3>
+      <p>Integrated loudness, measured the ITU-R BS.1770 way: K-weighted, in 400 ms blocks, with the usual gates that ignore silence. It is the average loudness of the full track, not its loudest moment.</p>
+      <h3>True peak and clipping</h3>
+      <p>The highest level after 4x oversampling, in dBTP. Mix Check also counts the spots where the signal sits flat against the ceiling.</p>
+      <h3>Dynamics</h3>
+      <p>The gap between true peak and integrated loudness (PLR). In master mode, under 6 dB reads as squashed and roughly 8 to 14 dB as healthy.</p>
+      <h3>Tonal balance</h3>
+      <p>The low end (20 to 250 Hz) and the highs (6 to 20 kHz), each compared with the mids (250 Hz to 6 kHz). It flags a thin or boomy low end and dull or harsh highs.</p>
+      <h3>Stereo image</h3>
+      <p>How well left and right match, plus a separate look at everything below about 120 Hz. Mono files are recognised as mono.</p>
+      <h3>Master or mix</h3>
+      <p>Use the switch at the top. Master mode judges your track as a finished release: loudness and true peak ceiling matter. Mix mode is for checking before mastering. It wants headroom instead: loudness roughly between -24 and -12 LUFS and peaks between about -12 and -3 dBFS. It does not ask you to be loud.</p>
+      <h2>Mix Check FAQ</h2>
+      <div class="pd-faq">
+        <details><summary>What LUFS should my master be for Spotify?</summary><p>Spotify normalizes playback to about -14 LUFS integrated by default. YouTube lands in a similar range and Apple Music is around -16 LUFS. Louder tracks get turned down to match, so pushing far past -14 mostly costs you dynamics, not volume. Plenty of trap and hip-hop masters still sit louder on purpose. In master mode, Mix Check treats about -12 to -8 LUFS as a good range and flags anything above -8 as hot. These are conventions, not rules. Choose the loudness that fits the track, then leave true peak headroom.</p></details>
+        <details><summary>What is true peak (dBTP)?</summary><p>Sample peak is the highest stored sample. True peak estimates the highest level of the reconstructed waveform between the samples, which can be higher. Mix Check measures it with 4x oversampling and shows it in dBTP. A ceiling of around -1 dBTP is common advice, because lossy conversion for streaming can push peaks up a little. In master mode, Mix Check marks anything above -1 as tight and anything above 0 as over.</p></details>
+        <details><summary>What is the difference between LUFS and peak level?</summary><p>Peak level shows how high the loudest instant goes. LUFS shows how loud the track feels on average, weighted to match how we hear. Two masters can share the same peak and have very different LUFS. The gap between the two is the PLR that Mix Check shows as dynamics. A small gap means a dense, squashed master.</p></details>
+        <details><summary>Is my file uploaded?</summary><p>No. Your audio is decoded and analysed in your browser, on your device. Files can be up to 12 minutes and 250 MB. If you ask for the free email report, Mix Check sends your email address, the check results and the file name so the report can be written. It does not send the audio.</p></details>
+        <details><summary>Why does Mix Check test the low end in mono?</summary><p>Phones, small speakers and some club systems play bass in mono or close to it. If the left and right channels of your kick and bass fight each other, the low end can thin out or disappear. Mix Check filters your track below about 120 Hz and measures how well left and right match. Under 0.8 it flags the low end. Keeping the sub centered is the usual fix.</p></details>
+      </div>
+      <h2>Next steps</h2>
+      <p>Meters only tell you so much. If you want a second pair of ears, yards mixes and masters hip-hop and trap tracks: see <a href="/mixing">online mixing and mastering</a>. To learn the process yourself, read the <a href="guide-mixing-and-mastering-workflow.html">Mixing &amp; Mastering Workflow</a> guide and the <a href="guide-trap-mixing-cheat-sheets.html">Trap Mixing Cheat Sheets</a>.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p class="footer-copy">© <span id="year">2026</span> YARDSLOVESYOU &lt;3</p>
     <nav class="footer-links" aria-label="Legal">
     <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
     <a href="imprint.html">Imprint</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
